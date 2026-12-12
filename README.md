@@ -21,6 +21,11 @@ See [`decompiled/LEVEL_FORMAT.md`](decompiled/LEVEL_FORMAT.md) for the format an
 
 **Compilation passes with zero errors.** A clean Java 8 target check compiles all game sources and the MIDP stubs, then runs 481 focused comparisons against the original JAR. Repairs and verification scope are recorded in [the compilation recovery notes](docs/TODO-compile-errors.md).
 
+[Easter eggs and hidden developer features](docs/easter-eggs.md) documents the
+inventory and episode-skip cheats, invisible touch shortcuts, and likely
+references to *Back to the Future* and paleontologist Victor Van Straelen.
+The findings distinguish original-bytecode evidence from inferred references.
+
 ## Repository layout
 
 ```text
@@ -58,6 +63,7 @@ docs/
   workflow.md              Analysis commands and recovery priorities
   TODO-compile-errors.md   Completed compilation repairs and verification
   map-analysis.md          World area format, rendering and evidence
+  easter-eggs.md           Hidden cheats, touch shortcuts, and likely references
 analysis/maps/             Decoded world data and local interactive viewer
 ```
 
