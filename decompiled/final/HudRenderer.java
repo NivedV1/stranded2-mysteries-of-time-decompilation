@@ -33,22 +33,22 @@ public final class HudRenderer {
         var_boolean_a = false;
         c = 0;
         d = 0;
-        e = k.var_int_b;
-        f = k.var_int_a;
+        e = DisplayManager.var_int_b;
+        f = DisplayManager.var_int_a;
         i = 0;
         var_p_a = null;
         var_java_lang_Object_arr_a = null;
         var_char_arr_arr_a = null;
         var_int_b = 0;
-        h.b(null, null);
+        HudRenderer.b(null, null);
     }
 
     public static void a(String[] objectArray, int n2, String string, String string2) {
-        h.a((int)1);
+        HudRenderer.a((int)1);
         int n3 = Math.min((int)objectArray.length, (int)32);
         int n4 = 0;
         for (int i2 = 0; i2 < n3; ++i2) {
-            int n5 = j.a[i2];
+            int n5 = BitMasks.a[i2];
             if ((n2 & n5) != n5) continue;
             ++n4;
         }
@@ -56,17 +56,16 @@ public final class HudRenderer {
         int[] nArray = new int[n4];
         n4 = 0;
         for (int i3 = 0; i3 < n3; ++i3) {
-            int n6 = j.a[i3];
+            int n6 = BitMasks.a[i3];
             if ((n2 & n6) != n6) continue;
             objectArray2[n4] = objectArray[i3];
             nArray[n4++] = i3;
         }
-        objectArray = new Object[]{objectArray2, (Object)nArray};
-        var_java_lang_Object_arr_a = (Object[])objectArray[0];
-        var_int_arr_a = (int[])objectArray[1];
+        var_java_lang_Object_arr_a = objectArray2;
+        var_int_arr_a = nArray;
         g = 0;
-        h.b((String)string, (String)string2);
-        h.void_a();
+        HudRenderer.b((String)string, (String)string2);
+        HudRenderer.void_a();
     }
 
     private static void b(String string, String string2) {
@@ -81,29 +80,29 @@ public final class HudRenderer {
     }
 
     public static void a(String string, String string2) {
-        h.a((int)2);
+        HudRenderer.a((int)2);
         var_java_lang_Object_arr_a = new String[]{string};
-        h.b((String)string2, null);
-        h.void_a();
+        HudRenderer.b((String)string2, null);
+        HudRenderer.void_a();
         if (var_ad_arr_a[0] == null) {
             MapData.void_a((int)96, (int)0);
-            h.var_ad_arr_a[0] = new PathNode((int)96, (int)0);
+            HudRenderer.var_ad_arr_a[0] = new PathNode((int)96, (int)0);
             var_ad_arr_a[0].a((int)0, (boolean)true);
-            h.var_ad_arr_a[1] = new PathNode((int)96, (int)0);
+            HudRenderer.var_ad_arr_a[1] = new PathNode((int)96, (int)0);
             var_ad_arr_a[1].a((int)1, (boolean)true);
         }
     }
 
     public static void a(String string) {
-        h.a((int)3);
-        h.b((String)string, null);
-        h.void_a();
+        HudRenderer.a((int)3);
+        HudRenderer.b((String)string, null);
+        HudRenderer.void_a();
     }
 
     public static void a(SpriteImage p2) {
-        h.a((int)4);
+        HudRenderer.a((int)4);
         var_p_a = p2;
-        h.void_a();
+        HudRenderer.void_a();
         TimerBank.void_a((int)0, (int)2000);
     }
 
@@ -123,15 +122,15 @@ public final class HudRenderer {
                 break;
             }
             case 4: {
-                h.a((int)var_p_a.int_a(), (int)var_p_a.b());
+                HudRenderer.a((int)var_p_a.int_a(), (int)var_p_a.b());
                 break;
             }
             case 3: {
-                h.a((int)e, (int)f);
+                HudRenderer.a((int)e, (int)f);
             }
         }
         if (charSequence != null) {
-            h.b(charSequence);
+            HudRenderer.b((String)charSequence);
         }
         var_boolean_a = true;
     }
@@ -139,9 +138,9 @@ public final class HudRenderer {
     private static void b(String string) {
         if (string != null) {
             int n2;
-            var_char_arr_arr_a = var_ae_a.a((String)string, (int)h.b());
+            var_char_arr_arr_a = var_ae_a.a((String)string, (int)HudRenderer.b());
             int n3 = var_char_arr_arr_a[1].length;
-            j = Math.min((int)n3, (int)(h.c() / var_ae_a.a()));
+            j = Math.min((int)n3, (int)(HudRenderer.c() / var_ae_a.a()));
             k = n3 - j + 1;
             l = 0;
             n3 = 0;
@@ -153,7 +152,7 @@ public final class HudRenderer {
                 n3 = e;
             }
             n2 = j * var_ae_a.a();
-            h.a((int)(n3 + 6 + 4), (int)(n2 + 6));
+            HudRenderer.a((int)(n3 + 6 + 4), (int)(n2 + 6));
         }
     }
 
@@ -181,11 +180,11 @@ public final class HudRenderer {
         switch (var_int_a) {
             case 1: {
                 if (bl2) {
-                    h.b((int)(g - 1));
+                    HudRenderer.b((int)(g - 1));
                     return;
                 }
                 if (!bl3) break;
-                h.b((int)(g + 1));
+                HudRenderer.b((int)(g + 1));
                 return;
             }
             case 2: 
@@ -215,7 +214,7 @@ public final class HudRenderer {
             return;
         }
         if (!var_boolean_b) {
-            g.a((long)85L);
+            Rng.a((long)85L);
             return;
         }
         int n2 = c;
@@ -239,8 +238,8 @@ public final class HudRenderer {
         }
         n8 = Math.max((int)0, (int)(n2 - (n9 -= n4) / 2 - 3));
         int n11 = Math.max((int)0, (int)(n6 - 3));
-        n9 = Math.min((int)k.var_int_b, (int)(n4 + n9 + 6));
-        n10 = Math.min((int)k.var_int_a, (int)(n5 + n10 + 6));
+        n9 = Math.min((int)DisplayManager.var_int_b, (int)(n4 + n9 + 6));
+        n10 = Math.min((int)DisplayManager.var_int_a, (int)(n5 + n10 + 6));
         if (var_int_a != 3) {
             if (var_int_a == 6 && Engine.var_p_a == null || Engine.var_p_b == null) {
                 graphics.setClip((int)n8, (int)n11, (int)n9, (int)n10);
@@ -254,10 +253,10 @@ public final class HudRenderer {
         n7 = n6;
         Graphics graphics2 = graphics;
         if (var_char_arr_a != null) {
-            var_ae_a.a((Graphics)graphics2, (char[])var_char_arr_a, (int)k.var_int_d, (int)n7);
+            var_ae_a.a((Graphics)graphics2, (char[])var_char_arr_a, (int)DisplayManager.var_int_d, (int)n7);
         }
         if (var_char_arr_b != null) {
-            var_ae_a.a((Graphics)graphics2, (char[])var_char_arr_b, (int)k.var_int_d, (int)n8);
+            var_ae_a.a((Graphics)graphics2, (char[])var_char_arr_b, (int)DisplayManager.var_int_d, (int)n8);
         }
         switch (var_int_a) {
             case 1: {
@@ -272,7 +271,7 @@ public final class HudRenderer {
                     n7 += 2;
                 }
                 n9 = g - l;
-                graphics2.fillRect((int)(n7 + 3), (int)(n3 + 3 + n9 * var_ae_a.a()), (int)h.b(), (int)var_ae_a.a());
+                graphics2.fillRect((int)(n7 + 3), (int)(n3 + 3 + n9 * var_ae_a.a()), (int)HudRenderer.b(), (int)var_ae_a.a());
             }
             case 2: 
             case 5: {
@@ -288,7 +287,7 @@ public final class HudRenderer {
                         graphics2.setColor((int)0xFFFFFF);
                     }
                     if (k > 1) {
-                        n3 = h.c();
+                        n3 = HudRenderer.c();
                         n4 = Math.max((int)10, (int)(n3 / k));
                         n5 = n2 + n9 - 3 - 4 + 1;
                         n10 = n8 + 3 + (n3 - n4) * 100 * l / (k - 1) / 100;
@@ -315,7 +314,7 @@ public final class HudRenderer {
                                 }
                                 case '\f': {
                                     n4 = 24;
-                                    n3 += h.b();
+                                    n3 += HudRenderer.b();
                                     break;
                                 }
                                 case '\u0003': {
@@ -357,12 +356,12 @@ public final class HudRenderer {
             case 4: {
                 var_p_a.a((Graphics)graphics, (int)n2, (int)n3);
                 if (TimerBank.boolean_a()) break;
-                n2 = k.var_int_d;
-                n3 = (k.var_int_a << 1) / 3;
-                n4 = k.var_int_b;
-                n5 = Engine.var_ae_a.a() * (k.var_boolean_arr_a[2] ? 4 : 3);
+                n2 = DisplayManager.var_int_d;
+                n3 = (DisplayManager.var_int_a << 1) / 3;
+                n4 = DisplayManager.var_int_b;
+                n5 = Engine.var_ae_a.a() * (DisplayManager.var_boolean_arr_a[2] ? 4 : 3);
                 Engine.a((Graphics)graphics, (int)0, (int)(n3 - 10), (int)n4, (int)n5, null, (int)0x77000000);
-                if (k.var_boolean_arr_a[2]) {
+                if (DisplayManager.var_boolean_arr_a[2]) {
                     Engine.var_ae_a.a((Graphics)graphics, (String)ResourceManager.java_lang_String_a((int)570360835), (int)n2, (int)n3, (int)17);
                     n3 += Engine.var_ae_a.a() * 3 / 2;
                 }
@@ -398,20 +397,20 @@ public final class HudRenderer {
         e = n4;
         f = n5;
         i = n6;
-        h.a((int)c, (int)e, (int)k.var_int_b, ((i & 0x10) != 0 ? 1 : 0) != 0, ((i & 2) != 0 ? 1 : 0) != 0, ((i & 0x100) != 0 ? 1 : 0) != 0, ((i & 0x40) != 0 ? 1 : 0) != 0);
+        HudRenderer.a((int)c, (int)e, (int)DisplayManager.var_int_b, ((i & 0x10) != 0 ? 1 : 0) != 0, ((i & 2) != 0 ? 1 : 0) != 0, ((i & 0x100) != 0 ? 1 : 0) != 0, ((i & 0x40) != 0 ? 1 : 0) != 0);
         c = var_int_arr_b[0];
         e = var_int_arr_b[1];
-        h.a((int)d, (int)f, (int)k.var_int_a, ((i & 0x20) != 0 ? 1 : 0) != 0, ((i & 8) != 0 ? 1 : 0) != 0, ((i & 0x200) != 0 ? 1 : 0) != 0, ((i & 0x80) != 0 ? 1 : 0) != 0);
+        HudRenderer.a((int)d, (int)f, (int)DisplayManager.var_int_a, ((i & 0x20) != 0 ? 1 : 0) != 0, ((i & 8) != 0 ? 1 : 0) != 0, ((i & 0x200) != 0 ? 1 : 0) != 0, ((i & 0x80) != 0 ? 1 : 0) != 0);
         d = var_int_arr_b[0];
         f = var_int_arr_b[1];
-        h.void_a();
+        HudRenderer.void_a();
     }
 
     private static void a(int n2, int n3) {
-        h.a((int)c, (int)e, (int)n2, ((i & 0x10) != 0 ? 1 : 0) != 0, ((i & 2) != 0 ? 1 : 0) != 0, ((i & 0x40) != 0 ? 1 : 0) != 0);
+        HudRenderer.a((int)c, (int)e, (int)n2, ((i & 0x10) != 0 ? 1 : 0) != 0, ((i & 2) != 0 ? 1 : 0) != 0, ((i & 0x40) != 0 ? 1 : 0) != 0);
         c = var_int_arr_b[0];
         e = var_int_arr_b[1];
-        h.a((int)d, (int)f, (int)n3, ((i & 0x20) != 0 ? 1 : 0) != 0, ((i & 8) != 0 ? 1 : 0) != 0, ((i & 0x80) != 0 ? 1 : 0) != 0);
+        HudRenderer.a((int)d, (int)f, (int)n3, ((i & 0x20) != 0 ? 1 : 0) != 0, ((i & 8) != 0 ? 1 : 0) != 0, ((i & 0x80) != 0 ? 1 : 0) != 0);
         d = var_int_arr_b[0];
         f = var_int_arr_b[1];
         i = 0;
@@ -426,8 +425,8 @@ public final class HudRenderer {
         } else if (bl2) {
             n2 -= n3;
         }
-        h.var_int_arr_b[0] = n2;
-        h.var_int_arr_b[1] = n3;
+        HudRenderer.var_int_arr_b[0] = n2;
+        HudRenderer.var_int_arr_b[1] = n3;
     }
 
     private static void a(int n2, int n3, int n4, boolean bl, boolean bl2, boolean bl3) {
@@ -439,8 +438,8 @@ public final class HudRenderer {
             }
             n3 = n4;
         }
-        h.var_int_arr_b[0] = n2;
-        h.var_int_arr_b[1] = n3;
+        HudRenderer.var_int_arr_b[0] = n2;
+        HudRenderer.var_int_arr_b[1] = n3;
     }
 
     static {

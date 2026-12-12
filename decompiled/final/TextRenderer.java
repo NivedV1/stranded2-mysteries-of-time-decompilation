@@ -29,7 +29,7 @@ public final class TextRenderer {
         int n2 = Rng.int_a(null, (int)c2, (int)-1, (int)-1);
         c2 = (char)n2;
         if (n2 >= 0) {
-            return (int)null[c2];
+            return (int)((int[])null)[c2];
         }
         return 0;
     }
@@ -38,20 +38,16 @@ public final class TextRenderer {
         return this.c;
     }
 
-    public final int a(String object) {
-        int n2 = ((String)object).length();
-        String string = object;
-        object = this;
-        if (((TextRenderer)object).var_javax_microedition_lcdui_Font_a != null) {
-            return ((TextRenderer)object).var_javax_microedition_lcdui_Font_a.substringWidth((String)string, (int)0, (int)n2);
+    public final int a(String string) {
+        int length = string.length();
+        if (this.var_javax_microedition_lcdui_Font_a != null) {
+            return this.var_javax_microedition_lcdui_Font_a.substringWidth(string, 0, length);
         }
-        int n3 = 0;
-        if (string != null) {
-            for (int i2 = 0; i2 < n2; ++i2) {
-                n3 += super.b((char)string.charAt((int)i2));
-            }
+        int width = 0;
+        for (int index = 0; index < length; ++index) {
+            width += this.b(string.charAt(index));
         }
-        return n3;
+        return width;
     }
 
     private int b(char c2) {
@@ -68,10 +64,10 @@ public final class TextRenderer {
         int n3 = TextRenderer.a((char)c2);
         c2 = (char)n3;
         if (n3 > 0) {
-            n2 = null[c2 - '\u0001'];
+            n2 = ((int[])null)[c2 - '\u0001'];
         } else if (c2 < '\u0000') {
             c2 = (char)(-1 - c2);
-            n2 = null[c2];
+            n2 = ((int[])null)[c2];
         }
         return n2;
     }
@@ -152,11 +148,11 @@ public final class TextRenderer {
                         } else {
                             n3 = TextRenderer.a((char)cArray[n2]);
                             if (n3 > 0) {
-                                n12 = null[--n3];
-                                int n13 = null[n3];
-                                int var14_15 = null[n3];
-                                int var15_16 = null[n3];
-                                int var16_17 = null[n3];
+                                n12 = ((int[])null)[--n3];
+                                int n13 = ((int[])null)[n3];
+                                int var14_15 = ((int[])null)[n3];
+                                int var15_16 = ((int[])null)[n3];
+                                int var16_17 = ((int[])null)[n3];
                                 int n14 = n4 + var14_15;
                                 int n15 = n5 + var15_16;
                                 int n16 = Math.max((int)n14, (int)n6);
@@ -165,12 +161,12 @@ public final class TextRenderer {
                                 n13 = (n9 < 0 ? n15 + n13 : Math.min((int)(n15 + n13), (int)(n7 + n9))) - n17;
                                 if (n12 > 0 && n13 > 0) {
                                     graphics.setClip((int)n16, (int)n17, (int)n12, (int)n13);
-                                    ((SpriteImage)null).a((Graphics)graphics, (int)(n4 + var14_15 - null[n3]), (int)(n5 + var15_16 - null[n3]));
+                                    ((SpriteImage)null).a((Graphics)graphics, (int)(n4 + var14_15 - ((int[])null)[n3]), (int)(n5 + var15_16 - ((int[])null)[n3]));
                                 }
                                 n4 += var16_17;
                             } else if (n3 < 0) {
                                 n3 = -1 - n3;
-                                n4 += null[n3];
+                                n4 += ((int[])null)[n3];
                             }
                         }
                     }

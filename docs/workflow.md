@@ -12,9 +12,9 @@ Compare the checksum with [input provenance](provenance.md) before comparing ana
 
 ## Inspect recovered source
 
-Start with `decompiled/renamed/GameMIDletSTRANDED2.java` and trace its references into the other classes. Use `decompiled/classes/` to compare the initial decompiler output. Both trees retain the obfuscated class names.
+Start with `decompiled/final/Stranded2MIDlet.java` and trace its references into the other classes. `decompiled/classes/` and `decompiled/renamed/` preserve the imported CFR output. The curated sources include recorded compilation repairs.
 
-The summaries identify incomplete recovery in these methods.
+The imported CFR summaries originally identified incomplete recovery in these methods. The curated output includes their recorded repairs.
 
 | Class | Method |
 | --- | --- |
@@ -23,6 +23,21 @@ The summaries identify incomplete recovery in these methods.
 | `u` | `t()` |
 
 Record each symbol interpretation with its original name, proposed meaning, and supporting bytecode or runtime evidence.
+
+## Verify recovered source
+
+```sh
+python3 tools/verify_rename.py
+python3 tools/verify_compile.py
+```
+
+The checks reproduce all 33 Java files, perform a clean compilation with the MIDP stubs, and compare 453 focused outcomes with the original JAR. [The compilation recovery notes](TODO-compile-errors.md) record their scope.
+
+To regenerate the repaired tree in a scratch directory, run the following command.
+
+```sh
+python3 tools/rename.py --output scratch/recovered
+```
 
 ## Reproduce decompiler output
 
@@ -49,8 +64,7 @@ The current container interpretation uses big-endian flags and a count, optional
 
 ## Recovery priorities
 
-1. Resolve the methods flagged by CFR using bytecode inspection.
-2. Map class and member names with evidence from their callers and resource references.
-3. Establish the required J2ME APIs and a reproducible compilation process.
-4. Verify resource classifications and document additional formats.
-5. Record an emulator configuration and compare recovered behavior with the original JAR.
+1. Establish J2ME SDK configuration, device packaging, and preverification.
+2. Record an emulator configuration and compare gameplay with the original JAR.
+3. Extend method and member names with evidence from their callers and resources.
+4. Recover story-dependent world changes and additional resource semantics.

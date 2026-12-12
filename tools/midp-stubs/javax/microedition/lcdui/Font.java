@@ -9,6 +9,7 @@ public class Font {
     public static Font getFont(int face, int style, int size) { return null; }
     public int getHeight() { return 0; }
     public int stringWidth(String s) { return 0; }
+    public int substringWidth(String text, int offset, int length) { return 0; }
     public int charWidth(char c) { return 0; }
     public int getBaselinePosition() { return 0; }
 }

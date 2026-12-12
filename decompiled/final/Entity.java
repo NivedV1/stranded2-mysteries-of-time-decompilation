@@ -51,23 +51,23 @@ public final class Entity {
         this.var_int_a = n2;
         this.c((int)12, (int)12);
         Entity b2 = this;
-        if (i.var_byte_arr_h[b2.var_int_a] > 0) {
-            b2.var_byte_arr_a = new byte[i.var_byte_arr_h[b2.var_int_a]];
+        if (AssetTable.var_byte_arr_h[b2.var_int_a] > 0) {
+            b2.var_byte_arr_a = new byte[AssetTable.var_byte_arr_h[b2.var_int_a]];
         }
-        if (i.var_byte_arr_f[b2.var_int_a] > 0) {
-            b2.var_int_arr_a = new int[i.var_byte_arr_f[b2.var_int_a]];
+        if (AssetTable.var_byte_arr_f[b2.var_int_a] > 0) {
+            b2.var_int_arr_a = new int[AssetTable.var_byte_arr_f[b2.var_int_a]];
         }
-        if (i.var_byte_arr_d[b2.var_int_a] > 0) {
-            b2.var_int_arr_arr_a = (int[][])new int[i.var_byte_arr_d[b2.var_int_a]][];
+        if (AssetTable.var_byte_arr_d[b2.var_int_a] > 0) {
+            b2.var_int_arr_arr_a = (int[][])new int[AssetTable.var_byte_arr_d[b2.var_int_a]][];
         }
-        if (i.var_byte_arr_e[b2.var_int_a] > 0) {
-            b2.var_int_arr_arr_arr_a = (int[][][])new int[i.var_byte_arr_e[b2.var_int_a]][][];
+        if (AssetTable.var_byte_arr_e[b2.var_int_a] > 0) {
+            b2.var_int_arr_arr_arr_a = (int[][][])new int[AssetTable.var_byte_arr_e[b2.var_int_a]][][];
         }
-        if (i.i[b2.var_int_a] > 0) {
-            b2.var_boolean_arr_a = new boolean[i.i[b2.var_int_a]];
+        if (AssetTable.i[b2.var_int_a] > 0) {
+            b2.var_boolean_arr_a = new boolean[AssetTable.i[b2.var_int_a]];
         }
-        if (i.var_byte_arr_a[b2.var_int_a] > 0) {
-            b2.var_char_arr_arr_arr_a = (char[][][])new char[i.var_byte_arr_a[b2.var_int_a]][][];
+        if (AssetTable.var_byte_arr_a[b2.var_int_a] > 0) {
+            b2.var_char_arr_arr_arr_a = (char[][][])new char[AssetTable.var_byte_arr_a[b2.var_int_a]][][];
         }
     }
 
@@ -79,34 +79,34 @@ public final class Entity {
 
     public final void void_a() {
         byte by = this.var_byte_arr_a[7];
-        if (i.var_byte_arr_arr_c[by].length == 1) {
+        if (AssetTable.var_byte_arr_arr_c[by].length == 1) {
             this.var_ad_a.a((int)0, (boolean)false);
             return;
         }
-        int n2 = i.var_byte_arr_arr_c[by][1];
+        int n2 = AssetTable.var_byte_arr_arr_c[by][1];
         if (n2 == 0) {
-            this.var_ad_a.a((int)i.var_byte_arr_arr_c[by][2], (boolean)true);
+            this.var_ad_a.a((int)AssetTable.var_byte_arr_arr_c[by][2], (boolean)true);
             return;
         }
         if (n2 == 5 || n2 == 6) {
-            this.var_ad_a.a((int)i.var_byte_arr_arr_c[by][5], (boolean)true);
+            this.var_ad_a.a((int)AssetTable.var_byte_arr_arr_c[by][5], (boolean)true);
             return;
         }
         if (n2 == 1) {
-            this.var_ad_a.a((int)i.var_byte_arr_arr_c[by][2], (boolean)true);
+            this.var_ad_a.a((int)AssetTable.var_byte_arr_arr_c[by][2], (boolean)true);
             return;
         }
         if (n2 == 3) {
-            byte[] byArray = new byte[i.var_byte_arr_arr_c[by].length - 2];
-            for (int i2 = 2; i2 < i.var_byte_arr_arr_c[by].length; ++i2) {
-                byArray[i2 - 2] = i.var_byte_arr_arr_c[by][i2];
+            byte[] byArray = new byte[AssetTable.var_byte_arr_arr_c[by].length - 2];
+            for (int i2 = 2; i2 < AssetTable.var_byte_arr_arr_c[by].length; ++i2) {
+                byArray[i2 - 2] = AssetTable.var_byte_arr_arr_c[by][i2];
             }
             this.var_ad_a.a((int)byArray[0], (boolean)false);
             return;
         }
         if (n2 == 4) {
-            n2 = i.var_byte_arr_arr_c[by].length - 2;
-            byte by2 = i.var_byte_arr_arr_c[by][2 + g.a((int)0, (int)n2)];
+            n2 = AssetTable.var_byte_arr_arr_c[by].length - 2;
+            byte by2 = AssetTable.var_byte_arr_arr_c[by][2 + Rng.a((int)0, (int)n2)];
             this.var_ad_a.a((int)by2, (boolean)false);
         }
     }
@@ -185,7 +185,7 @@ public final class Entity {
             }
             object = (Object)byteArrayOutputStream.toByteArray();
             byteArrayOutputStream.close();
-            return object;
+            return (byte[])object;
         }
         catch (Exception exception) {
             return null;
@@ -220,8 +220,8 @@ public final class Entity {
         if (this == GameState.var_b_g && GameState.var_boolean_k) {
             if (n2 >> 10 < GameState.int_d((int)GameState.var_int_arr_c[0])) {
                 n2 = GameState.int_d((int)GameState.var_int_arr_c[0]) << 10;
-            } else if (n2 >> 10 >= GameState.int_d((int)(GameState.var_int_arr_c[0] + k.var_int_b))) {
-                n2 = GameState.int_d((int)(GameState.var_int_arr_c[0] + k.var_int_b)) << 10;
+            } else if (n2 >> 10 >= GameState.int_d((int)(GameState.var_int_arr_c[0] + DisplayManager.var_int_b))) {
+                n2 = GameState.int_d((int)(GameState.var_int_arr_c[0] + DisplayManager.var_int_b)) << 10;
             }
         }
         this.var_int_b = n2;
@@ -354,12 +354,12 @@ public final class Entity {
                             GameState.var_b_d.i = 0;
                             GameState.var_b_d.j = 0;
                             int n4 = -1;
-                            int n5 = g.a((int)0, (int)100);
+                            int n5 = Rng.a((int)0, (int)100);
                             int n6 = 1;
                             if (n5 >= 70) {
                                 if ((n5 -= 70) < 18) {
                                     n4 = n5 < 2 ? 18 : (n5 < 8 ? 17 : 16);
-                                    n6 = g.a((int)0, (int)1) + 1;
+                                    n6 = Rng.a((int)0, (int)1) + 1;
                                 } else {
                                     n4 = (n5 -= 18) < 4 ? 15 : 14;
                                 }
@@ -445,7 +445,7 @@ public final class Entity {
                         b5.d = 1;
                         boolean bl = false;
                         if (GameState.var_byte_a == 0) {
-                            boolean bl2 = bl = g.a((int)0, (int)100) < 30;
+                            boolean bl2 = bl = Rng.a((int)0, (int)100) < 30;
                         }
                         if (bl) {
                             Entity b6 = GameState.b_a((int)68, (int)n9, (int)n10);
@@ -594,12 +594,12 @@ public final class Entity {
             return;
         }
         this.var_boolean_arr_a[6] = GameState.boolean_c((int)this.int_a(), (int)this.int_b());
-        int n10 = this.var_boolean_arr_a[6];
+        int n10 = this.var_boolean_arr_a[6] ? 1 : 0;
         boolean bl2 = bl = !this.boolean_b() && this.var_byte_arr_a[7] != 34;
         if (this.var_int_arr_a[8] != 0 && n10 == 0) {
             this.var_int_arr_a[8] = 0;
         } else if (this.var_int_arr_a[8] == 0 && n10 != 0) {
-            this.var_int_arr_a[8] = g.a((int)250, (int)350);
+            this.var_int_arr_a[8] = Rng.a((int)250, (int)350);
         } else if (n10 != 0 && (this.var_int_arr_a[8] = this.var_int_arr_a[8] - n2) <= 0) {
             n10 = 6144;
             if (bl) {
@@ -609,10 +609,10 @@ public final class Entity {
             } else if (this.var_byte_arr_a[7] == 34) {
                 n10 = 18432;
             }
-            n8 = this.var_int_b + g.a((int)(-n10), (int)n10);
-            n10 = this.var_int_c + g.a((int)(-n10), (int)n10);
+            n8 = this.var_int_b + Rng.a((int)(-n10), (int)n10);
+            n10 = this.var_int_c + Rng.a((int)(-n10), (int)n10);
             GameState.void_a((int)n8, (int)n10, (int)63);
-            this.var_int_arr_a[8] = g.a((int)250, (int)350);
+            this.var_int_arr_a[8] = Rng.a((int)250, (int)350);
             if (bl) {
                 this.var_int_arr_a[8] = this.var_int_arr_a[8] << 2;
             }
@@ -625,7 +625,7 @@ public final class Entity {
         }
         n10 = Engine.var_int_a != 103 && Engine.var_int_a != 107 && GameState.var_b_g.var_byte_arr_a[0] == this.var_byte_arr_a[0] && !GameState.boolean_a() && !GameState.var_boolean_d ? 1 : 0;
         n8 = n10 != 0 && this.var_boolean_arr_a[7] && GameState.var_y_b.boolean_a((Entity)this) && GameState.var_b_g.var_int_arr_arr_a[0] == null && GameState.var_int_arr_a == null ? 1 : 0;
-        n10 = this.var_boolean_arr_a[7] && n10 != 0 && GameState.var_short_arr_a[i.var_short_arr_a[this.h * 10 + 5]] > 0 ? 1 : 0;
+        n10 = this.var_boolean_arr_a[7] && n10 != 0 && GameState.var_short_arr_a[AssetTable.var_short_arr_a[this.h * 10 + 5]] > 0 ? 1 : 0;
         bl = this.var_boolean_arr_a[8];
         this.var_boolean_arr_a[8] = false;
         if (this.var_boolean_arr_a[7] && this.var_int_arr_a[6] > 0 && (n8 != 0 && this.var_int_arr_a[7] == -1 || n10 != 0)) {
@@ -635,7 +635,7 @@ public final class Entity {
             }
             if (GameState.a((int)(n10 = this.var_int_b - 12288), (int)(n7 = this.var_int_c - 12288), (int)24576, (int)24576, (int)(GameState.var_b_g.var_int_b + GameState.var_b_g.i), (int)(GameState.var_b_g.var_int_c + GameState.var_b_g.j), (int)GameState.var_b_g.k, (int)GameState.var_b_g.l)) {
                 if ((this.m += n2) > 800) {
-                    n6 = i.var_short_arr_a[this.h * 10 + 7];
+                    n6 = AssetTable.var_short_arr_a[this.h * 10 + 7];
                     GameState.var_b_g.j((int)n6);
                     this.m = 0;
                     GameState.void_f();
@@ -649,8 +649,8 @@ public final class Entity {
                 Entity.var_int_arr_b[1] = this.f;
                 Entity.var_int_arr_c[0] = 0;
                 Entity.var_int_arr_c[1] = 0;
-                f.a((int[])var_int_arr_c, (int[])var_int_arr_b);
-                n6 = i.var_byte_arr_arr_c[this.var_byte_arr_a[7]][1] == 6 ? 35 : 55;
+                SoundBank.a((int[])var_int_arr_c, (int[])var_int_arr_b);
+                n6 = AssetTable.var_byte_arr_arr_c[this.var_byte_arr_a[7]][1] == 6 ? 35 : 55;
                 this.e = (int)((long)n6 * (long)var_int_arr_c[0] >> 10);
                 this.f = (int)((long)n6 * (long)var_int_arr_c[1] >> 10);
             }
@@ -663,7 +663,7 @@ public final class Entity {
                 n10 = this.int_a();
                 n5 = n7 = this.int_b();
                 n4 = n10;
-                n3 = n6 = g.a((int)0, (int)5);
+                n3 = n6 = Rng.a((int)0, (int)5);
                 do {
                     if (n6 == 0 || n6 == 2 || n6 == 4) {
                         n5 = Math.max((int)0, (int)(n7 - 2));
@@ -683,7 +683,7 @@ public final class Entity {
                 n4 = n10;
             }
             this.b((int)n4, (int)n5);
-            this.var_boolean_arr_a[5] = g.a((int)0, (int)3) == 0;
+            this.var_boolean_arr_a[5] = Rng.a((int)0, (int)3) == 0;
             n10 = 0;
             if (this.var_int_arr_arr_a[0] != null) {
                 if (this.var_int_arr_arr_a[0].length > 2 && this.var_int_arr_arr_a[0][this.var_int_arr_arr_a[0].length - 2] == this.var_int_arr_arr_a[0][this.var_int_arr_arr_a[0].length - 4]) {
@@ -692,7 +692,7 @@ public final class Entity {
                     n10 = 1;
                 }
             }
-            if (this.var_int_arr_arr_a[0] != null && n10 != 0 && g.a((int)0, (int)1) == 0 && i.var_byte_arr_arr_c[this.var_byte_arr_a[7]][1] == 6) {
+            if (this.var_int_arr_arr_a[0] != null && n10 != 0 && Rng.a((int)0, (int)1) == 0 && AssetTable.var_byte_arr_arr_c[this.var_byte_arr_a[7]][1] == 6) {
                 this.var_int_arr_arr_a[1] = new int[this.var_int_arr_arr_a[0].length / 2];
                 for (n7 = 0; n7 < this.var_int_arr_arr_a[1].length; ++n7) {
                     this.var_int_arr_arr_a[1][n7] = 4000;
@@ -709,7 +709,7 @@ public final class Entity {
                 this.var_int_arr_a[7] = -1;
                 this.var_int_arr_arr_a[4] = null;
             } else {
-                n10 = i.var_byte_arr_arr_c[this.var_byte_arr_a[7]][1] == 6 ? 35 : 55;
+                n10 = AssetTable.var_byte_arr_arr_c[this.var_byte_arr_a[7]][1] == 6 ? 35 : 55;
                 this.e = (int)((long)n10 * (long)this.var_int_arr_arr_a[4][0] >> 10);
                 this.f = (int)((long)n10 * (long)this.var_int_arr_arr_a[4][1] >> 10);
             }
@@ -718,7 +718,7 @@ public final class Entity {
             this.void_d();
         }
         this.var_byte_arr_a[3] = this.var_byte_arr_a[2];
-        this.var_byte_arr_a[2] = this.e < 0 ? (this.f < 0 ? 7 : (this.f > 0 ? 5 : 6)) : (this.e > 0 ? (this.f < 0 ? 1 : (this.f > 0 ? 3 : 2)) : (this.f < 0 ? 0 : (this.f > 0 ? 4 : -1)));
+        this.var_byte_arr_a[2] = (byte)(this.e < 0 ? (this.f < 0 ? 7 : (this.f > 0 ? 5 : 6)) : (this.e > 0 ? (this.f < 0 ? 1 : (this.f > 0 ? 3 : 2)) : (this.f < 0 ? 0 : (this.f > 0 ? 4 : -1))));
         if (this.var_boolean_arr_a[7] && this.var_int_arr_a[6] == 0) {
             return;
         }
@@ -731,7 +731,7 @@ public final class Entity {
                 if (this == GameState.var_b_g && GameState.var_b_b != null) {
                     n4 = GameState.var_b_b.var_int_b - this.var_int_b;
                     n6 = GameState.var_b_b.var_int_c - this.var_int_c;
-                    this.var_byte_arr_a[1] = Math.abs((int)n6) > Math.abs((int)n4) ? (n6 < 0 ? 0 : 4) : (n4 < 0 ? 6 : 2);
+                    this.var_byte_arr_a[1] = (byte)(Math.abs((int)n6) > Math.abs((int)n4) ? (n6 < 0 ? 0 : 4) : (n4 < 0 ? 6 : 2));
                 }
             } else if (this.var_byte_arr_a[3] == -1) {
                 this.var_byte_arr_a[1] = GameState.a((byte)this.var_byte_arr_a[2]);
@@ -739,7 +739,7 @@ public final class Entity {
             } else if (n10 != 0) {
                 this.var_byte_arr_a[4] = (byte)GameState.int_b((int)this.var_byte_arr_a[2]);
                 this.var_byte_arr_a[1] = GameState.byte_a((int)this.int_a(), (int)this.int_b(), (int)GameState.var_b_g.int_a(), (int)GameState.var_b_g.int_b());
-            } else if (n7 == 0 && GameState.a((byte[])i.var_byte_arr_arr_a[this.var_byte_arr_a[4]], (int)this.var_byte_arr_a[3]) != -1 && GameState.a((byte[])i.var_byte_arr_arr_a[this.var_byte_arr_a[4]], (int)this.var_byte_arr_a[2]) != -1) {
+            } else if (n7 == 0 && GameState.a((byte[])AssetTable.var_byte_arr_arr_a[this.var_byte_arr_a[4]], (int)this.var_byte_arr_a[3]) != -1 && GameState.a((byte[])AssetTable.var_byte_arr_arr_a[this.var_byte_arr_a[4]], (int)this.var_byte_arr_a[2]) != -1) {
                 n5 = 0;
             } else {
                 this.var_byte_arr_a[4] = (byte)GameState.int_b((int)this.var_byte_arr_a[2]);
@@ -810,7 +810,7 @@ public final class Entity {
                         Entity.var_int_arr_b[1] = n3;
                         Entity.var_int_arr_c[0] = 0;
                         Entity.var_int_arr_c[1] = 0;
-                        f.a((int[])var_int_arr_c, (int[])var_int_arr_b);
+                        SoundBank.a((int[])var_int_arr_c, (int[])var_int_arr_b);
                         this.e = GameState.int_b((int)var_int_arr_c[0], (int)n4);
                         this.f = GameState.int_b((int)var_int_arr_c[1], (int)n4);
                     }
@@ -835,7 +835,7 @@ public final class Entity {
                     }
                     if (nArray4[0] == 13 && nArray4[1] == 1) break;
                 }
-                this.var_byte_arr_a[8] = n3 != 0 ? 3 : 2;
+                this.var_byte_arr_a[8] = (byte)(n3 != 0 ? 3 : 2);
             }
         } else if (this.var_byte_arr_a[8] != 0) {
             this.var_byte_arr_a[8] = 0;
@@ -953,7 +953,7 @@ public final class Entity {
                 Entity.var_int_arr_b[1] = n3;
                 Entity.var_int_arr_c[0] = 0;
                 Entity.var_int_arr_c[1] = 0;
-                f.a((int[])var_int_arr_c, (int[])var_int_arr_b);
+                SoundBank.a((int[])var_int_arr_c, (int[])var_int_arr_b);
                 this.var_int_arr_a[3] = var_int_arr_c[0];
                 this.var_int_arr_a[4] = var_int_arr_c[1];
                 this.var_int_arr_a[0] = GameState.int_b((int)var_int_arr_c[0], (int)24576);
@@ -1001,7 +1001,7 @@ public final class Entity {
                     GameState.void_a((int)this.var_int_b, (int)this.var_int_c, (int)39);
                     GameState.var_short_arr_a[30] = (short)(GameState.var_short_arr_a[30] - 1);
                     this.var_byte_arr_a[1] = 2;
-                    this.var_int_arr_a[6] = g.a((int)1000, (int)2000);
+                    this.var_int_arr_a[6] = Rng.a((int)1000, (int)2000);
                     this.var_boolean_arr_a[1] = true;
                     this.f();
                     if (this.var_byte_arr_a[2] > 0) {
@@ -1015,12 +1015,12 @@ public final class Entity {
                 this.var_int_arr_a[6] = this.var_int_arr_a[6] - n2;
                 if (this.var_int_arr_a[6] <= 0) {
                     this.var_byte_arr_a[1] = 3;
-                    this.var_int_arr_a[6] = g.a((int)1000, (int)2000);
+                    this.var_int_arr_a[6] = Rng.a((int)1000, (int)2000);
                     this.var_boolean_arr_a[1] = false;
                     this.f();
                     return;
                 }
-                n2 = GameState.var_byte_b == -1 ? 1 : GameState.int_b((int)n2, (int)i.var_short_arr_b[8 * GameState.var_byte_b + 7]);
+                n2 = GameState.var_byte_b == -1 ? 1 : GameState.int_b((int)n2, (int)AssetTable.var_short_arr_b[8 * GameState.var_byte_b + 7]);
                 this.f((int)GameState.int_b((int)n2, (int)this.var_int_arr_a[3]));
                 this.g((int)GameState.int_b((int)n2, (int)this.var_int_arr_a[4]));
                 int n7 = Math.abs((int)(this.var_int_b - GameState.var_b_g.var_int_b)) + Math.abs((int)(this.var_int_c - GameState.var_b_g.var_int_c));
@@ -1034,8 +1034,8 @@ public final class Entity {
                     this.var_byte_arr_a[1] = 4;
                     this.var_int_arr_a[6] = 0;
                     String string = ResourceManager.java_lang_String_a((int)570360134);
-                    short s2 = i.var_short_arr_b[GameState.var_byte_b << 3];
-                    String string2 = ResourceManager.java_lang_String_a((int)i.var_int_arr_d[s2 * 6]);
+                    short s2 = AssetTable.var_short_arr_b[GameState.var_byte_b << 3];
+                    String string2 = ResourceManager.java_lang_String_a((int)AssetTable.var_int_arr_d[s2 * 6]);
                     GameState.a((String)TextFormat.a((String)string, (String[])new String[]{"" + GameState.var_byte_c, string2}));
                     n2 = this.var_ad_a.c;
                     n7 = this.var_ad_a.d;
@@ -1057,7 +1057,7 @@ public final class Entity {
                 if (this.var_int_arr_a[6] <= 0) {
                     GameState.void_a((int)this.var_int_b, (int)this.var_int_c, (int)39);
                     this.var_byte_arr_a[1] = 2;
-                    this.var_int_arr_a[6] = g.a((int)1000, (int)2000);
+                    this.var_int_arr_a[6] = Rng.a((int)1000, (int)2000);
                     this.var_boolean_arr_a[1] = true;
                     this.f();
                 }
@@ -1162,7 +1162,7 @@ public final class Entity {
         int n3;
         int n4;
         if (!this.var_boolean_arr_a[2]) {
-            this.var_int_arr_a[2] = this.var_byte_arr_a[5] == 1 ? k.var_int_b : (this.var_byte_arr_a[5] == 2 ? k.var_int_b - 10 : 3 * k.var_int_b / 4);
+            this.var_int_arr_a[2] = this.var_byte_arr_a[5] == 1 ? DisplayManager.var_int_b : (this.var_byte_arr_a[5] == 2 ? DisplayManager.var_int_b - 10 : 3 * DisplayManager.var_int_b / 4);
         }
         if (string != null) {
             n2 = this.var_int_arr_a[2] - 10;
@@ -1188,7 +1188,7 @@ public final class Entity {
                 }
                 this.var_int_arr_a[2] = n2 += 10;
             }
-            n2 = this.var_byte_arr_a[5] == 1 ? 4 : (this.var_byte_arr_a[5] == 2 || this.var_byte_arr_a[5] == 3 ? Math.min((int)(k.var_int_a / Engine.var_ae_a.a() - 2), (int)this.var_char_arr_arr_arr_a[0][1].length) : Math.min((int)4, (int)this.var_char_arr_arr_arr_a[0][1].length));
+            n2 = this.var_byte_arr_a[5] == 1 ? 4 : (this.var_byte_arr_a[5] == 2 || this.var_byte_arr_a[5] == 3 ? Math.min((int)(DisplayManager.var_int_a / Engine.var_ae_a.a() - 2), (int)this.var_char_arr_arr_arr_a[0][1].length) : Math.min((int)4, (int)this.var_char_arr_arr_arr_a[0][1].length));
             this.var_byte_arr_a[2] = (byte)n2;
             this.var_int_arr_a[3] = n2 * Engine.var_ae_a.a() + 10;
             this.var_int_arr_a[0] = 0;
@@ -1252,15 +1252,14 @@ public final class Entity {
             boolean bl2 = GameState.a((int)(this.var_int_b + this.i + this.k), (int)(this.var_int_c + this.j), (int)(((Entity)object).var_int_b + ((Entity)object).i), (int)(((Entity)object).var_int_c + ((Entity)object).j), (int)((Entity)object).k, (int)((Entity)object).l);
             boolean bl3 = GameState.a((int)(this.var_int_b + this.i), (int)(this.var_int_c + this.j + this.l), (int)(((Entity)object).var_int_b + ((Entity)object).i), (int)(((Entity)object).var_int_c + ((Entity)object).j), (int)((Entity)object).k, (int)((Entity)object).l);
             boolean bl4 = GameState.a((int)(this.var_int_b + this.i + this.k), (int)(this.var_int_c + this.j + this.l), (int)(((Entity)object).var_int_b + ((Entity)object).i), (int)(((Entity)object).var_int_c + ((Entity)object).j), (int)((Entity)object).k, (int)((Entity)object).l);
-            object = (Object)new int[]{bl ? 1 : 0, ((Entity)object).var_int_b + ((Entity)object).i, ((Entity)object).var_int_c + ((Entity)object).j, ((Entity)object).k, ((Entity)object).l, bl2 ? 1 : 0, ((Entity)object).var_int_b + ((Entity)object).i, ((Entity)object).var_int_c + ((Entity)object).j, ((Entity)object).k, ((Entity)object).l, bl3 ? 1 : 0, ((Entity)object).var_int_b + ((Entity)object).i, ((Entity)object).var_int_c + ((Entity)object).j, ((Entity)object).k, ((Entity)object).l, bl4 ? 1 : 0, ((Entity)object).var_int_c + ((Entity)object).j, ((Entity)object).k, ((Entity)object).l};
+            return new int[]{bl ? 1 : 0, ((Entity)object).var_int_b + ((Entity)object).i, ((Entity)object).var_int_c + ((Entity)object).j, ((Entity)object).k, ((Entity)object).l, bl2 ? 1 : 0, ((Entity)object).var_int_b + ((Entity)object).i, ((Entity)object).var_int_c + ((Entity)object).j, ((Entity)object).k, ((Entity)object).l, bl3 ? 1 : 0, ((Entity)object).var_int_b + ((Entity)object).i, ((Entity)object).var_int_c + ((Entity)object).j, ((Entity)object).k, ((Entity)object).l, bl4 ? 1 : 0, ((Entity)object).var_int_c + ((Entity)object).j, ((Entity)object).k, ((Entity)object).l};
         } else {
             boolean bl = !GameState.boolean_a((int)GameState.int_a((int)(this.var_int_c + this.j)), (int)GameState.int_a((int)(this.var_int_b + this.i)));
             boolean bl5 = !GameState.boolean_a((int)GameState.int_a((int)(this.var_int_c + this.j)), (int)GameState.int_a((int)(this.var_int_b + this.i + this.k)));
             boolean bl6 = !GameState.boolean_a((int)GameState.int_a((int)(this.var_int_c + this.j + this.l)), (int)GameState.int_a((int)(this.var_int_b + this.i)));
             boolean bl7 = !GameState.boolean_a((int)GameState.int_a((int)(this.var_int_c + this.j + this.l)), (int)GameState.int_a((int)(this.var_int_b + this.i + this.k)));
-            object = (Object)new int[]{bl ? 1 : 0, GameState.int_a((int)(this.var_int_b + this.i)) * 24 << 10, GameState.int_a((int)(this.var_int_c + this.j)) * 24 << 10, 24576, 24576, bl5 ? 1 : 0, GameState.int_a((int)(this.var_int_b + this.i + this.k)) * 24 << 10, GameState.int_a((int)(this.var_int_c + this.j)) * 24 << 10, 24576, 24576, bl6 ? 1 : 0, GameState.int_a((int)(this.var_int_b + this.i)) * 24 << 10, GameState.int_a((int)(this.var_int_c + this.j + this.l)) * 24 << 10, 24576, 24576, bl7 ? 1 : 0, GameState.int_a((int)(this.var_int_b + this.i + this.k)) * 24 << 10, GameState.int_a((int)(this.var_int_c + this.j + this.l)) * 24 << 10, 24576, 24576};
+            return new int[]{bl ? 1 : 0, GameState.int_a((int)(this.var_int_b + this.i)) * 24 << 10, GameState.int_a((int)(this.var_int_c + this.j)) * 24 << 10, 24576, 24576, bl5 ? 1 : 0, GameState.int_a((int)(this.var_int_b + this.i + this.k)) * 24 << 10, GameState.int_a((int)(this.var_int_c + this.j)) * 24 << 10, 24576, 24576, bl6 ? 1 : 0, GameState.int_a((int)(this.var_int_b + this.i)) * 24 << 10, GameState.int_a((int)(this.var_int_c + this.j + this.l)) * 24 << 10, 24576, 24576, bl7 ? 1 : 0, GameState.int_a((int)(this.var_int_b + this.i + this.k)) * 24 << 10, GameState.int_a((int)(this.var_int_c + this.j + this.l)) * 24 << 10, 24576, 24576};
         }
-        return object;
     }
 
     private int[] int_arr_a() {
@@ -1335,13 +1334,13 @@ public final class Entity {
     }
 
     private static void k() {
-        for (int i2 = 0; i2 < i.var_byte_arr_arr_f.length; ++i2) {
+        for (int i2 = 0; i2 < AssetTable.var_byte_arr_arr_f.length; ++i2) {
             byte by;
             byte by2;
             byte by3;
             byte by4;
             byte by5;
-            if (GameState.var_boolean_arr_a[i2] || (by5 = i.var_byte_arr_arr_f[i2][0]) != GameState.var_int_m || !GameState.boolean_a((int)(by4 = i.var_byte_arr_arr_f[i2][2]), (int)(by3 = i.var_byte_arr_arr_f[i2][1]), (int)(by2 = i.var_byte_arr_arr_f[i2][4]), (int)(by = i.var_byte_arr_arr_f[i2][3]))) continue;
+            if (GameState.var_boolean_arr_a[i2] || (by5 = AssetTable.var_byte_arr_arr_f[i2][0]) != GameState.var_int_m || !GameState.boolean_a((int)(by4 = AssetTable.var_byte_arr_arr_f[i2][2]), (int)(by3 = AssetTable.var_byte_arr_arr_f[i2][1]), (int)(by2 = AssetTable.var_byte_arr_arr_f[i2][4]), (int)(by = AssetTable.var_byte_arr_arr_f[i2][3]))) continue;
             boolean bl = true;
             Enumeration enumeration = GameState.var_java_util_Hashtable_c.elements();
             while (enumeration.hasMoreElements()) {
@@ -1357,7 +1356,6 @@ public final class Entity {
     }
 
     private void d(int n2, int n3) {
-        Object[] objectArray;
         int n4;
         int n5;
         int[] nArray = null;
@@ -1378,13 +1376,13 @@ public final class Entity {
         }
         int n6 = n5 = nArray[0] == 1 || nArray[5] == 1 || nArray[10] == 1 || nArray[15] == 1 ? 1 : 0;
         if (n3 == 0) {
-            objectArray = this.int_arr_a();
-            int n7 = n4 = objectArray[0] == 1 || objectArray[3] == 1 || objectArray[6] == 1 || objectArray[9] == 1 ? 1 : 0;
+            int[] tileCorners = this.int_arr_a();
+            int n7 = n4 = tileCorners[0] == 1 || tileCorners[3] == 1 || tileCorners[6] == 1 || tileCorners[9] == 1 ? 1 : 0;
             if (n5 != 0 && n4 == 0) {
                 n5 = 0;
             } else if (n4 != 0) {
                 n5 = 1;
-                if (objectArray[0] == 1) {
+                if (tileCorners[0] == 1) {
                     nArray[0] = 1;
                     nArray[1] = GameState.int_a((int)(this.var_int_b + this.i)) * 24 << 10;
                     nArray[2] = GameState.int_a((int)(this.var_int_c + this.j)) * 24 << 10;
@@ -1396,7 +1394,7 @@ public final class Entity {
                     nArray[8] = 24576;
                     nArray[9] = 24576;
                 }
-                if (objectArray[3] == 1) {
+                if (tileCorners[3] == 1) {
                     nArray[5] = 1;
                     nArray[6] = GameState.int_a((int)(this.var_int_b + this.i + this.k)) * 24 << 10;
                     nArray[7] = GameState.int_a((int)(this.var_int_c + this.j)) * 24 << 10;
@@ -1408,7 +1406,7 @@ public final class Entity {
                     nArray[18] = 24576;
                     nArray[19] = 24576;
                 }
-                if (objectArray[6] == 1) {
+                if (tileCorners[6] == 1) {
                     nArray[10] = 1;
                     nArray[11] = GameState.int_a((int)(this.var_int_b + this.i)) * 24 << 10;
                     nArray[12] = GameState.int_a((int)(this.var_int_c + this.j + this.l)) * 24 << 10;
@@ -1420,7 +1418,7 @@ public final class Entity {
                     nArray[18] = 24576;
                     nArray[19] = 24576;
                 }
-                if (objectArray[9] == 1) {
+                if (tileCorners[9] == 1) {
                     nArray[0] = 1;
                     nArray[1] = GameState.int_a((int)(this.var_int_b + this.i)) * 24 << 10;
                     nArray[2] = GameState.int_a((int)(this.var_int_c + this.j)) * 24 << 10;
@@ -1438,18 +1436,18 @@ public final class Entity {
             if (n3 == 0 && GameState.var_int_d == -1) {
                 Entity.k();
             }
-            objectArray = (Object[])new boolean[]{nArray[0] == 1, nArray[5] == 1, nArray[10] == 1, nArray[15] == 1};
+            boolean[] blockedCorners = new boolean[]{nArray[0] == 1, nArray[5] == 1, nArray[10] == 1, nArray[15] == 1};
             if (n2 == 2 || n2 == 0) {
-                if (this.e < 0 && (objectArray[0] != 0 || objectArray[2] != 0)) {
+                if (this.e < 0 && (blockedCorners[0] || blockedCorners[2])) {
                     this.b((int)(nArray[1] + nArray[3] - this.i + 1024), (boolean)true);
                     if (this.f == 0) {
-                        if (objectArray[0] != 0 && objectArray[2] == 0) {
+                        if (blockedCorners[0] && !blockedCorners[2]) {
                             n4 = this.var_int_c;
                             this.g((int)(GameState.int_b((int)(GameState.var_int_b << 10), (int)77) >> 1));
                             if (this.boolean_d()) {
                                 this.c((int)n4, (boolean)true);
                             }
-                        } else if (objectArray[2] != 0 && objectArray[0] == 0) {
+                        } else if (blockedCorners[2] && !blockedCorners[0]) {
                             n4 = this.var_int_c;
                             this.g((int)(-(GameState.int_b((int)(GameState.var_int_b << 10), (int)77) >> 1)));
                             if (this.boolean_d()) {
@@ -1457,16 +1455,16 @@ public final class Entity {
                             }
                         }
                     }
-                } else if (this.e > 0 && (objectArray[1] != 0 || objectArray[3] != 0)) {
+                } else if (this.e > 0 && (blockedCorners[1] || blockedCorners[3])) {
                     this.b((int)(nArray[6] + this.i - 1024), (boolean)true);
                     if (this.f == 0) {
-                        if (objectArray[1] != 0 && objectArray[3] == 0) {
+                        if (blockedCorners[1] && !blockedCorners[3]) {
                             n4 = this.var_int_c;
                             this.g((int)(GameState.int_b((int)(GameState.var_int_b << 10), (int)77) >> 1));
                             if (this.boolean_d()) {
                                 this.c((int)n4, (boolean)true);
                             }
-                        } else if (objectArray[3] != 0 && objectArray[1] == 0) {
+                        } else if (blockedCorners[3] && !blockedCorners[1]) {
                             n4 = this.var_int_c;
                             this.g((int)(-(GameState.int_b((int)(GameState.var_int_b << 10), (int)77) >> 1)));
                             if (this.boolean_d()) {
@@ -1477,16 +1475,16 @@ public final class Entity {
                 }
             }
             if (n2 == 2 || n2 == 1) {
-                if (this.f < 0 && (objectArray[0] != 0 || objectArray[1] != 0)) {
+                if (this.f < 0 && (blockedCorners[0] || blockedCorners[1])) {
                     this.c((int)(nArray[2] + nArray[4] - this.j + 1024), (boolean)true);
                     if (this.e == 0) {
-                        if (objectArray[0] != 0 && objectArray[1] == 0) {
+                        if (blockedCorners[0] && !blockedCorners[1]) {
                             n4 = this.var_int_b;
                             this.f((int)(GameState.int_b((int)(GameState.var_int_b << 10), (int)77) >> 1));
                             if (this.boolean_d()) {
                                 this.b((int)n4, (boolean)true);
                             }
-                        } else if (objectArray[1] != 0 && objectArray[0] == 0) {
+                        } else if (blockedCorners[1] && !blockedCorners[0]) {
                             n4 = this.var_int_b;
                             this.f((int)(-(GameState.int_b((int)(GameState.var_int_b << 10), (int)77) >> 1)));
                             if (this.boolean_d()) {
@@ -1494,16 +1492,16 @@ public final class Entity {
                             }
                         }
                     }
-                } else if (this.f > 0 && (objectArray[2] != 0 || objectArray[3] != 0)) {
+                } else if (this.f > 0 && (blockedCorners[2] || blockedCorners[3])) {
                     this.c((int)(nArray[12] + this.j - 1024), (boolean)true);
                     if (this.e == 0) {
-                        if (objectArray[2] != 0 && objectArray[3] == 0) {
+                        if (blockedCorners[2] && !blockedCorners[3]) {
                             n4 = this.var_int_b;
                             this.f((int)(GameState.int_b((int)(GameState.var_int_b << 10), (int)77) >> 1));
                             if (this.boolean_d()) {
                                 this.b((int)n4, (boolean)true);
                             }
-                        } else if (objectArray[3] != 0 && objectArray[2] == 0) {
+                        } else if (blockedCorners[3] && !blockedCorners[2]) {
                             n4 = this.var_int_b;
                             this.f((int)(-(GameState.int_b((int)(GameState.var_int_b << 10), (int)77) >> 1)));
                             if (this.boolean_d()) {
@@ -1579,7 +1577,7 @@ public final class Entity {
             return;
         }
         int n3 = n2 = this.var_ad_a.var_int_b;
-        byte[] byArray = i.var_byte_arr_arr_c[this.var_byte_arr_a[7]];
+        byte[] byArray = AssetTable.var_byte_arr_arr_c[this.var_byte_arr_a[7]];
         boolean bl2 = false;
         if (byArray[1] == 0) {
             if (this.boolean_b()) {
@@ -1723,7 +1721,7 @@ public final class Entity {
             n3 -= 144;
         }
         this.var_ad_a.void_a();
-        return PathNode.var_int_arr_a[0] + n2 <= k.var_int_b && PathNode.var_int_arr_a[2] + n2 >= 0 && PathNode.var_int_arr_a[1] + n3 <= k.var_int_a && PathNode.var_int_arr_a[3] + n3 >= 0;
+        return PathNode.var_int_arr_a[0] + n2 <= DisplayManager.var_int_b && PathNode.var_int_arr_a[2] + n2 >= 0 && PathNode.var_int_arr_a[1] + n3 <= DisplayManager.var_int_a && PathNode.var_int_arr_a[3] + n3 >= 0;
     }
 
     public final void a(Graphics object, int n2, int n3) {
@@ -1735,7 +1733,7 @@ public final class Entity {
             if (this.var_boolean_arr_a[6] && this.var_byte_arr_a[7] != 34) {
                 ScreenUtil.a((Graphics)object);
                 n4 = 1;
-                object.setClip((int)0, (int)0, (int)k.var_int_b, (int)(this.var_ad_a.d + (n3 += 3) - 3));
+                object.setClip((int)0, (int)0, (int)DisplayManager.var_int_b, (int)(this.var_ad_a.d + (n3 += 3) - 3));
             }
         }
         int n5 = GameState.int_c((int)this.d);
@@ -1748,18 +1746,16 @@ public final class Entity {
         }
         if (this.var_int_a == 2 && this.var_boolean_arr_a[1]) {
             Graphics graphics = object;
-            object = this;
-            n3 = object.var_int_b >> 10;
-            n4 = object.var_int_c >> 10;
-            GameState.a((Graphics)graphics, (int)n3, (int)n4, (int)object.var_int_arr_a[0], (int)object.var_int_arr_a[1], (char[][])object.var_char_arr_arr_arr_a[0], (int)object.var_byte_arr_a[2], (int)object.var_byte_arr_a[1], (int)object.var_int_arr_a[4], (object.var_byte_arr_a[0] == 2 || object.var_int_arr_a[0] == object.var_int_arr_a[2] && object.var_int_arr_a[1] == object.var_int_arr_a[3] ? 1 : 0) != 0, (int)(object.var_byte_arr_a[5] == 1 ? Entity.int_b((int)object.var_int_arr_a[5]) : -1));
+            n3 = this.var_int_b >> 10;
+            n4 = this.var_int_c >> 10;
+            GameState.a((Graphics)graphics, (int)n3, (int)n4, (int)this.var_int_arr_a[0], (int)this.var_int_arr_a[1], (char[][])this.var_char_arr_arr_arr_a[0], (int)this.var_byte_arr_a[2], (int)this.var_byte_arr_a[1], (int)this.var_int_arr_a[4], (this.var_byte_arr_a[0] == 2 || this.var_int_arr_a[0] == this.var_int_arr_a[2] && this.var_int_arr_a[1] == this.var_int_arr_a[3] ? 1 : 0) != 0, (int)(this.var_byte_arr_a[5] == 1 ? Entity.int_b((int)this.var_int_arr_a[5]) : -1));
             return;
         }
         if (this.var_int_a == 1 && this.var_byte_arr_a[8] != 0) {
             n4 = n3;
             n3 = n2;
             Object object2 = object;
-            object = this;
-            object.var_ad_b.a((Graphics)object2, (int)(object.var_ad_a.c + n3), (int)(object.var_ad_a.d + n4));
+            this.var_ad_b.a((Graphics)object2, (int)(this.var_ad_a.c + n3), (int)(this.var_ad_a.d + n4));
         }
     }
 

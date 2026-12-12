@@ -1,0 +1,3167 @@
+--- a/StreamIO.java
++++ b/StreamIO.java
+@@ -4,13 +4,13 @@
+ import java.io.DataInputStream;
+ 
+ public final class StreamIO {
+-    public static byte[] a(DataInputStream dataInputStream, int n2) {
++    public static byte[] a(DataInputStream dataInputStream, int n2) throws java.io.IOException {
+         byte[] byArray = new byte[n2];
+         dataInputStream.readFully((byte[])byArray);
+         return byArray;
+     }
+ 
+-    public static byte[] byte_arr_a(DataInputStream dataInputStream) {
++    public static byte[] byte_arr_a(DataInputStream dataInputStream) throws java.io.IOException {
+         int n2 = dataInputStream.readShort();
+         byte[] byArray = new byte[n2];
+         for (int i2 = 0; i2 < n2; ++i2) {
+@@ -19,7 +19,7 @@
+         return byArray;
+     }
+ 
+-    public static byte[][] byte_arr_arr_a(DataInputStream dataInputStream) {
++    public static byte[][] byte_arr_arr_a(DataInputStream dataInputStream) throws java.io.IOException {
+         int n2 = dataInputStream.readShort();
+         byte[][] byArrayArray = new byte[n2][];
+         for (int i2 = 0; i2 < n2; ++i2) {
+@@ -28,7 +28,7 @@
+         return byArrayArray;
+     }
+ 
+-    public static short[] short_arr_a(DataInputStream dataInputStream) {
++    public static short[] short_arr_a(DataInputStream dataInputStream) throws java.io.IOException {
+         int n2 = dataInputStream.readShort();
+         short[] sArray = new short[n2];
+         for (int i2 = 0; i2 < n2; ++i2) {
+@@ -37,7 +37,7 @@
+         return sArray;
+     }
+ 
+-    public static short[][] short_arr_arr_a(DataInputStream dataInputStream) {
++    public static short[][] short_arr_arr_a(DataInputStream dataInputStream) throws java.io.IOException {
+         int n2 = dataInputStream.readShort();
+         short[][] sArrayArray = new short[n2][];
+         for (int i2 = 0; i2 < n2; ++i2) {
+@@ -46,7 +46,7 @@
+         return sArrayArray;
+     }
+ 
+-    public static int[] int_arr_a(DataInputStream dataInputStream) {
++    public static int[] int_arr_a(DataInputStream dataInputStream) throws java.io.IOException {
+         int n2 = dataInputStream.readShort();
+         int[] nArray = new int[n2];
+         for (int i2 = 0; i2 < n2; ++i2) {
+@@ -55,7 +55,7 @@
+         return nArray;
+     }
+ 
+-    public static int[][] int_arr_arr_a(DataInputStream dataInputStream) {
++    public static int[][] int_arr_arr_a(DataInputStream dataInputStream) throws java.io.IOException {
+         int n2 = dataInputStream.readShort();
+         int[][] nArrayArray = new int[n2][];
+         for (int i2 = 0; i2 < n2; ++i2) {
+--- a/PathNode.java
++++ b/PathNode.java
+@@ -86,10 +86,8 @@
+     public final void a(Graphics object, int n2, int n3) {
+         this.c += n2;
+         this.d += n3;
+-        Graphics graphics = object;
+-        object = this;
+-        var_javax_microedition_lcdui_Graphics_a = graphics;
+-        super.c((int)0);
++        var_javax_microedition_lcdui_Graphics_a = object;
++        this.c((int)0);
+         var_javax_microedition_lcdui_Graphics_a = null;
+         this.c -= n2;
+         this.d -= n3;
+@@ -159,7 +157,7 @@
+                 short[] sArray = var_short_arr_arr_a[0];
+                 int n4 = n3;
+                 short[] sArray2 = sArray;
+-                sArray[0] = n4;
++                sArray[0] = (short)n4;
+                 sArray2[1] = 0;
+                 sArray2[2] = 0;
+                 short[][] sArray3 = var_short_arr_arr_a;
+--- a/TextRenderer.java
++++ b/TextRenderer.java
+@@ -29,7 +29,7 @@
+         int n2 = Rng.int_a(null, (int)c2, (int)-1, (int)-1);
+         c2 = (char)n2;
+         if (n2 >= 0) {
+-            return (int)null[c2];
++            return (int)((int[])null)[c2];
+         }
+         return 0;
+     }
+@@ -38,20 +38,16 @@
+         return this.c;
+     }
+ 
+-    public final int a(String object) {
+-        int n2 = ((String)object).length();
+-        String string = object;
+-        object = this;
+-        if (((TextRenderer)object).var_javax_microedition_lcdui_Font_a != null) {
+-            return ((TextRenderer)object).var_javax_microedition_lcdui_Font_a.substringWidth((String)string, (int)0, (int)n2);
+-        }
+-        int n3 = 0;
+-        if (string != null) {
+-            for (int i2 = 0; i2 < n2; ++i2) {
+-                n3 += super.b((char)string.charAt((int)i2));
+-            }
+-        }
+-        return n3;
++    public final int a(String string) {
++        int length = string.length();
++        if (this.var_javax_microedition_lcdui_Font_a != null) {
++            return this.var_javax_microedition_lcdui_Font_a.substringWidth(string, 0, length);
++        }
++        int width = 0;
++        for (int index = 0; index < length; ++index) {
++            width += this.b(string.charAt(index));
++        }
++        return width;
+     }
+ 
+     private int b(char c2) {
+@@ -68,10 +64,10 @@
+         int n3 = TextRenderer.a((char)c2);
+         c2 = (char)n3;
+         if (n3 > 0) {
+-            n2 = null[c2 - '\u0001'];
++            n2 = ((int[])null)[c2 - '\u0001'];
+         } else if (c2 < '\u0000') {
+             c2 = (char)(-1 - c2);
+-            n2 = null[c2];
++            n2 = ((int[])null)[c2];
+         }
+         return n2;
+     }
+@@ -152,11 +148,11 @@
+                         } else {
+                             n3 = TextRenderer.a((char)cArray[n2]);
+                             if (n3 > 0) {
+-                                n12 = null[--n3];
+-                                int n13 = null[n3];
+-                                void var14_15 = null[n3];
+-                                void var15_16 = null[n3];
+-                                void var16_17 = null[n3];
++                                n12 = ((int[])null)[--n3];
++                                int n13 = ((int[])null)[n3];
++                                int var14_15 = ((int[])null)[n3];
++                                int var15_16 = ((int[])null)[n3];
++                                int var16_17 = ((int[])null)[n3];
+                                 int n14 = n4 + var14_15;
+                                 int n15 = n5 + var15_16;
+                                 int n16 = Math.max((int)n14, (int)n6);
+@@ -165,12 +161,12 @@
+                                 n13 = (n9 < 0 ? n15 + n13 : Math.min((int)(n15 + n13), (int)(n7 + n9))) - n17;
+                                 if (n12 > 0 && n13 > 0) {
+                                     graphics.setClip((int)n16, (int)n17, (int)n12, (int)n13);
+-                                    ((SpriteImage)null).a((Graphics)graphics, (int)(n4 + var14_15 - null[n3]), (int)(n5 + var15_16 - null[n3]));
++                                    ((SpriteImage)null).a((Graphics)graphics, (int)(n4 + var14_15 - ((int[])null)[n3]), (int)(n5 + var15_16 - ((int[])null)[n3]));
+                                 }
+                                 n4 += var16_17;
+                             } else if (n3 < 0) {
+                                 n3 = -1 - n3;
+-                                n4 += null[n3];
++                                n4 += ((int[])null)[n3];
+                             }
+                         }
+                     }
+--- a/Entity.java
++++ b/Entity.java
+@@ -51,23 +51,23 @@
+         this.var_int_a = n2;
+         this.c((int)12, (int)12);
+         Entity b2 = this;
+-        if (i.var_byte_arr_h[b2.var_int_a] > 0) {
+-            b2.var_byte_arr_a = new byte[i.var_byte_arr_h[b2.var_int_a]];
+-        }
+-        if (i.var_byte_arr_f[b2.var_int_a] > 0) {
+-            b2.var_int_arr_a = new int[i.var_byte_arr_f[b2.var_int_a]];
+-        }
+-        if (i.var_byte_arr_d[b2.var_int_a] > 0) {
+-            b2.var_int_arr_arr_a = (int[][])new int[i.var_byte_arr_d[b2.var_int_a]][];
+-        }
+-        if (i.var_byte_arr_e[b2.var_int_a] > 0) {
+-            b2.var_int_arr_arr_arr_a = (int[][][])new int[i.var_byte_arr_e[b2.var_int_a]][][];
+-        }
+-        if (i.i[b2.var_int_a] > 0) {
+-            b2.var_boolean_arr_a = new boolean[i.i[b2.var_int_a]];
+-        }
+-        if (i.var_byte_arr_a[b2.var_int_a] > 0) {
+-            b2.var_char_arr_arr_arr_a = (char[][][])new char[i.var_byte_arr_a[b2.var_int_a]][][];
++        if (AssetTable.var_byte_arr_h[b2.var_int_a] > 0) {
++            b2.var_byte_arr_a = new byte[AssetTable.var_byte_arr_h[b2.var_int_a]];
++        }
++        if (AssetTable.var_byte_arr_f[b2.var_int_a] > 0) {
++            b2.var_int_arr_a = new int[AssetTable.var_byte_arr_f[b2.var_int_a]];
++        }
++        if (AssetTable.var_byte_arr_d[b2.var_int_a] > 0) {
++            b2.var_int_arr_arr_a = (int[][])new int[AssetTable.var_byte_arr_d[b2.var_int_a]][];
++        }
++        if (AssetTable.var_byte_arr_e[b2.var_int_a] > 0) {
++            b2.var_int_arr_arr_arr_a = (int[][][])new int[AssetTable.var_byte_arr_e[b2.var_int_a]][][];
++        }
++        if (AssetTable.i[b2.var_int_a] > 0) {
++            b2.var_boolean_arr_a = new boolean[AssetTable.i[b2.var_int_a]];
++        }
++        if (AssetTable.var_byte_arr_a[b2.var_int_a] > 0) {
++            b2.var_char_arr_arr_arr_a = (char[][][])new char[AssetTable.var_byte_arr_a[b2.var_int_a]][][];
+         }
+     }
+ 
+@@ -79,34 +79,34 @@
+ 
+     public final void void_a() {
+         byte by = this.var_byte_arr_a[7];
+-        if (i.var_byte_arr_arr_c[by].length == 1) {
++        if (AssetTable.var_byte_arr_arr_c[by].length == 1) {
+             this.var_ad_a.a((int)0, (boolean)false);
+             return;
+         }
+-        int n2 = i.var_byte_arr_arr_c[by][1];
++        int n2 = AssetTable.var_byte_arr_arr_c[by][1];
+         if (n2 == 0) {
+-            this.var_ad_a.a((int)i.var_byte_arr_arr_c[by][2], (boolean)true);
++            this.var_ad_a.a((int)AssetTable.var_byte_arr_arr_c[by][2], (boolean)true);
+             return;
+         }
+         if (n2 == 5 || n2 == 6) {
+-            this.var_ad_a.a((int)i.var_byte_arr_arr_c[by][5], (boolean)true);
++            this.var_ad_a.a((int)AssetTable.var_byte_arr_arr_c[by][5], (boolean)true);
+             return;
+         }
+         if (n2 == 1) {
+-            this.var_ad_a.a((int)i.var_byte_arr_arr_c[by][2], (boolean)true);
++            this.var_ad_a.a((int)AssetTable.var_byte_arr_arr_c[by][2], (boolean)true);
+             return;
+         }
+         if (n2 == 3) {
+-            byte[] byArray = new byte[i.var_byte_arr_arr_c[by].length - 2];
+-            for (int i2 = 2; i2 < i.var_byte_arr_arr_c[by].length; ++i2) {
+-                byArray[i2 - 2] = i.var_byte_arr_arr_c[by][i2];
++            byte[] byArray = new byte[AssetTable.var_byte_arr_arr_c[by].length - 2];
++            for (int i2 = 2; i2 < AssetTable.var_byte_arr_arr_c[by].length; ++i2) {
++                byArray[i2 - 2] = AssetTable.var_byte_arr_arr_c[by][i2];
+             }
+             this.var_ad_a.a((int)byArray[0], (boolean)false);
+             return;
+         }
+         if (n2 == 4) {
+-            n2 = i.var_byte_arr_arr_c[by].length - 2;
+-            byte by2 = i.var_byte_arr_arr_c[by][2 + g.a((int)0, (int)n2)];
++            n2 = AssetTable.var_byte_arr_arr_c[by].length - 2;
++            byte by2 = AssetTable.var_byte_arr_arr_c[by][2 + Rng.a((int)0, (int)n2)];
+             this.var_ad_a.a((int)by2, (boolean)false);
+         }
+     }
+@@ -185,7 +185,7 @@
+             }
+             object = (Object)byteArrayOutputStream.toByteArray();
+             byteArrayOutputStream.close();
+-            return object;
++            return (byte[])object;
+         }
+         catch (Exception exception) {
+             return null;
+@@ -220,8 +220,8 @@
+         if (this == GameState.var_b_g && GameState.var_boolean_k) {
+             if (n2 >> 10 < GameState.int_d((int)GameState.var_int_arr_c[0])) {
+                 n2 = GameState.int_d((int)GameState.var_int_arr_c[0]) << 10;
+-            } else if (n2 >> 10 >= GameState.int_d((int)(GameState.var_int_arr_c[0] + k.var_int_b))) {
+-                n2 = GameState.int_d((int)(GameState.var_int_arr_c[0] + k.var_int_b)) << 10;
++            } else if (n2 >> 10 >= GameState.int_d((int)(GameState.var_int_arr_c[0] + DisplayManager.var_int_b))) {
++                n2 = GameState.int_d((int)(GameState.var_int_arr_c[0] + DisplayManager.var_int_b)) << 10;
+             }
+         }
+         this.var_int_b = n2;
+@@ -354,12 +354,12 @@
+                             GameState.var_b_d.i = 0;
+                             GameState.var_b_d.j = 0;
+                             int n4 = -1;
+-                            int n5 = g.a((int)0, (int)100);
++                            int n5 = Rng.a((int)0, (int)100);
+                             int n6 = 1;
+                             if (n5 >= 70) {
+                                 if ((n5 -= 70) < 18) {
+                                     n4 = n5 < 2 ? 18 : (n5 < 8 ? 17 : 16);
+-                                    n6 = g.a((int)0, (int)1) + 1;
++                                    n6 = Rng.a((int)0, (int)1) + 1;
+                                 } else {
+                                     n4 = (n5 -= 18) < 4 ? 15 : 14;
+                                 }
+@@ -445,7 +445,7 @@
+                         b5.d = 1;
+                         boolean bl = false;
+                         if (GameState.var_byte_a == 0) {
+-                            boolean bl2 = bl = g.a((int)0, (int)100) < 30;
++                            boolean bl2 = bl = Rng.a((int)0, (int)100) < 30;
+                         }
+                         if (bl) {
+                             Entity b6 = GameState.b_a((int)68, (int)n9, (int)n10);
+@@ -594,12 +594,12 @@
+             return;
+         }
+         this.var_boolean_arr_a[6] = GameState.boolean_c((int)this.int_a(), (int)this.int_b());
+-        int n10 = this.var_boolean_arr_a[6];
++        int n10 = this.var_boolean_arr_a[6] ? 1 : 0;
+         boolean bl2 = bl = !this.boolean_b() && this.var_byte_arr_a[7] != 34;
+         if (this.var_int_arr_a[8] != 0 && n10 == 0) {
+             this.var_int_arr_a[8] = 0;
+         } else if (this.var_int_arr_a[8] == 0 && n10 != 0) {
+-            this.var_int_arr_a[8] = g.a((int)250, (int)350);
++            this.var_int_arr_a[8] = Rng.a((int)250, (int)350);
+         } else if (n10 != 0 && (this.var_int_arr_a[8] = this.var_int_arr_a[8] - n2) <= 0) {
+             n10 = 6144;
+             if (bl) {
+@@ -609,10 +609,10 @@
+             } else if (this.var_byte_arr_a[7] == 34) {
+                 n10 = 18432;
+             }
+-            n8 = this.var_int_b + g.a((int)(-n10), (int)n10);
+-            n10 = this.var_int_c + g.a((int)(-n10), (int)n10);
++            n8 = this.var_int_b + Rng.a((int)(-n10), (int)n10);
++            n10 = this.var_int_c + Rng.a((int)(-n10), (int)n10);
+             GameState.void_a((int)n8, (int)n10, (int)63);
+-            this.var_int_arr_a[8] = g.a((int)250, (int)350);
++            this.var_int_arr_a[8] = Rng.a((int)250, (int)350);
+             if (bl) {
+                 this.var_int_arr_a[8] = this.var_int_arr_a[8] << 2;
+             }
+@@ -625,7 +625,7 @@
+         }
+         n10 = Engine.var_int_a != 103 && Engine.var_int_a != 107 && GameState.var_b_g.var_byte_arr_a[0] == this.var_byte_arr_a[0] && !GameState.boolean_a() && !GameState.var_boolean_d ? 1 : 0;
+         n8 = n10 != 0 && this.var_boolean_arr_a[7] && GameState.var_y_b.boolean_a((Entity)this) && GameState.var_b_g.var_int_arr_arr_a[0] == null && GameState.var_int_arr_a == null ? 1 : 0;
+-        n10 = this.var_boolean_arr_a[7] && n10 != 0 && GameState.var_short_arr_a[i.var_short_arr_a[this.h * 10 + 5]] > 0 ? 1 : 0;
++        n10 = this.var_boolean_arr_a[7] && n10 != 0 && GameState.var_short_arr_a[AssetTable.var_short_arr_a[this.h * 10 + 5]] > 0 ? 1 : 0;
+         bl = this.var_boolean_arr_a[8];
+         this.var_boolean_arr_a[8] = false;
+         if (this.var_boolean_arr_a[7] && this.var_int_arr_a[6] > 0 && (n8 != 0 && this.var_int_arr_a[7] == -1 || n10 != 0)) {
+@@ -635,7 +635,7 @@
+             }
+             if (GameState.a((int)(n10 = this.var_int_b - 12288), (int)(n7 = this.var_int_c - 12288), (int)24576, (int)24576, (int)(GameState.var_b_g.var_int_b + GameState.var_b_g.i), (int)(GameState.var_b_g.var_int_c + GameState.var_b_g.j), (int)GameState.var_b_g.k, (int)GameState.var_b_g.l)) {
+                 if ((this.m += n2) > 800) {
+-                    n6 = i.var_short_arr_a[this.h * 10 + 7];
++                    n6 = AssetTable.var_short_arr_a[this.h * 10 + 7];
+                     GameState.var_b_g.j((int)n6);
+                     this.m = 0;
+                     GameState.void_f();
+@@ -649,8 +649,8 @@
+                 Entity.var_int_arr_b[1] = this.f;
+                 Entity.var_int_arr_c[0] = 0;
+                 Entity.var_int_arr_c[1] = 0;
+-                f.a((int[])var_int_arr_c, (int[])var_int_arr_b);
+-                n6 = i.var_byte_arr_arr_c[this.var_byte_arr_a[7]][1] == 6 ? 35 : 55;
++                SoundBank.a((int[])var_int_arr_c, (int[])var_int_arr_b);
++                n6 = AssetTable.var_byte_arr_arr_c[this.var_byte_arr_a[7]][1] == 6 ? 35 : 55;
+                 this.e = (int)((long)n6 * (long)var_int_arr_c[0] >> 10);
+                 this.f = (int)((long)n6 * (long)var_int_arr_c[1] >> 10);
+             }
+@@ -663,7 +663,7 @@
+                 n10 = this.int_a();
+                 n5 = n7 = this.int_b();
+                 n4 = n10;
+-                n3 = n6 = g.a((int)0, (int)5);
++                n3 = n6 = Rng.a((int)0, (int)5);
+                 do {
+                     if (n6 == 0 || n6 == 2 || n6 == 4) {
+                         n5 = Math.max((int)0, (int)(n7 - 2));
+@@ -683,7 +683,7 @@
+                 n4 = n10;
+             }
+             this.b((int)n4, (int)n5);
+-            this.var_boolean_arr_a[5] = g.a((int)0, (int)3) == 0;
++            this.var_boolean_arr_a[5] = Rng.a((int)0, (int)3) == 0;
+             n10 = 0;
+             if (this.var_int_arr_arr_a[0] != null) {
+                 if (this.var_int_arr_arr_a[0].length > 2 && this.var_int_arr_arr_a[0][this.var_int_arr_arr_a[0].length - 2] == this.var_int_arr_arr_a[0][this.var_int_arr_arr_a[0].length - 4]) {
+@@ -692,7 +692,7 @@
+                     n10 = 1;
+                 }
+             }
+-            if (this.var_int_arr_arr_a[0] != null && n10 != 0 && g.a((int)0, (int)1) == 0 && i.var_byte_arr_arr_c[this.var_byte_arr_a[7]][1] == 6) {
++            if (this.var_int_arr_arr_a[0] != null && n10 != 0 && Rng.a((int)0, (int)1) == 0 && AssetTable.var_byte_arr_arr_c[this.var_byte_arr_a[7]][1] == 6) {
+                 this.var_int_arr_arr_a[1] = new int[this.var_int_arr_arr_a[0].length / 2];
+                 for (n7 = 0; n7 < this.var_int_arr_arr_a[1].length; ++n7) {
+                     this.var_int_arr_arr_a[1][n7] = 4000;
+@@ -709,7 +709,7 @@
+                 this.var_int_arr_a[7] = -1;
+                 this.var_int_arr_arr_a[4] = null;
+             } else {
+-                n10 = i.var_byte_arr_arr_c[this.var_byte_arr_a[7]][1] == 6 ? 35 : 55;
++                n10 = AssetTable.var_byte_arr_arr_c[this.var_byte_arr_a[7]][1] == 6 ? 35 : 55;
+                 this.e = (int)((long)n10 * (long)this.var_int_arr_arr_a[4][0] >> 10);
+                 this.f = (int)((long)n10 * (long)this.var_int_arr_arr_a[4][1] >> 10);
+             }
+@@ -718,7 +718,7 @@
+             this.void_d();
+         }
+         this.var_byte_arr_a[3] = this.var_byte_arr_a[2];
+-        this.var_byte_arr_a[2] = this.e < 0 ? (this.f < 0 ? 7 : (this.f > 0 ? 5 : 6)) : (this.e > 0 ? (this.f < 0 ? 1 : (this.f > 0 ? 3 : 2)) : (this.f < 0 ? 0 : (this.f > 0 ? 4 : -1)));
++        this.var_byte_arr_a[2] = (byte)(this.e < 0 ? (this.f < 0 ? 7 : (this.f > 0 ? 5 : 6)) : (this.e > 0 ? (this.f < 0 ? 1 : (this.f > 0 ? 3 : 2)) : (this.f < 0 ? 0 : (this.f > 0 ? 4 : -1))));
+         if (this.var_boolean_arr_a[7] && this.var_int_arr_a[6] == 0) {
+             return;
+         }
+@@ -731,7 +731,7 @@
+                 if (this == GameState.var_b_g && GameState.var_b_b != null) {
+                     n4 = GameState.var_b_b.var_int_b - this.var_int_b;
+                     n6 = GameState.var_b_b.var_int_c - this.var_int_c;
+-                    this.var_byte_arr_a[1] = Math.abs((int)n6) > Math.abs((int)n4) ? (n6 < 0 ? 0 : 4) : (n4 < 0 ? 6 : 2);
++                    this.var_byte_arr_a[1] = (byte)(Math.abs((int)n6) > Math.abs((int)n4) ? (n6 < 0 ? 0 : 4) : (n4 < 0 ? 6 : 2));
+                 }
+             } else if (this.var_byte_arr_a[3] == -1) {
+                 this.var_byte_arr_a[1] = GameState.a((byte)this.var_byte_arr_a[2]);
+@@ -739,7 +739,7 @@
+             } else if (n10 != 0) {
+                 this.var_byte_arr_a[4] = (byte)GameState.int_b((int)this.var_byte_arr_a[2]);
+                 this.var_byte_arr_a[1] = GameState.byte_a((int)this.int_a(), (int)this.int_b(), (int)GameState.var_b_g.int_a(), (int)GameState.var_b_g.int_b());
+-            } else if (n7 == 0 && GameState.a((byte[])i.var_byte_arr_arr_a[this.var_byte_arr_a[4]], (int)this.var_byte_arr_a[3]) != -1 && GameState.a((byte[])i.var_byte_arr_arr_a[this.var_byte_arr_a[4]], (int)this.var_byte_arr_a[2]) != -1) {
++            } else if (n7 == 0 && GameState.a((byte[])AssetTable.var_byte_arr_arr_a[this.var_byte_arr_a[4]], (int)this.var_byte_arr_a[3]) != -1 && GameState.a((byte[])AssetTable.var_byte_arr_arr_a[this.var_byte_arr_a[4]], (int)this.var_byte_arr_a[2]) != -1) {
+                 n5 = 0;
+             } else {
+                 this.var_byte_arr_a[4] = (byte)GameState.int_b((int)this.var_byte_arr_a[2]);
+@@ -810,7 +810,7 @@
+                         Entity.var_int_arr_b[1] = n3;
+                         Entity.var_int_arr_c[0] = 0;
+                         Entity.var_int_arr_c[1] = 0;
+-                        f.a((int[])var_int_arr_c, (int[])var_int_arr_b);
++                        SoundBank.a((int[])var_int_arr_c, (int[])var_int_arr_b);
+                         this.e = GameState.int_b((int)var_int_arr_c[0], (int)n4);
+                         this.f = GameState.int_b((int)var_int_arr_c[1], (int)n4);
+                     }
+@@ -835,7 +835,7 @@
+                     }
+                     if (nArray4[0] == 13 && nArray4[1] == 1) break;
+                 }
+-                this.var_byte_arr_a[8] = n3 != 0 ? 3 : 2;
++                this.var_byte_arr_a[8] = (byte)(n3 != 0 ? 3 : 2);
+             }
+         } else if (this.var_byte_arr_a[8] != 0) {
+             this.var_byte_arr_a[8] = 0;
+@@ -953,7 +953,7 @@
+                 Entity.var_int_arr_b[1] = n3;
+                 Entity.var_int_arr_c[0] = 0;
+                 Entity.var_int_arr_c[1] = 0;
+-                f.a((int[])var_int_arr_c, (int[])var_int_arr_b);
++                SoundBank.a((int[])var_int_arr_c, (int[])var_int_arr_b);
+                 this.var_int_arr_a[3] = var_int_arr_c[0];
+                 this.var_int_arr_a[4] = var_int_arr_c[1];
+                 this.var_int_arr_a[0] = GameState.int_b((int)var_int_arr_c[0], (int)24576);
+@@ -1001,7 +1001,7 @@
+                     GameState.void_a((int)this.var_int_b, (int)this.var_int_c, (int)39);
+                     GameState.var_short_arr_a[30] = (short)(GameState.var_short_arr_a[30] - 1);
+                     this.var_byte_arr_a[1] = 2;
+-                    this.var_int_arr_a[6] = g.a((int)1000, (int)2000);
++                    this.var_int_arr_a[6] = Rng.a((int)1000, (int)2000);
+                     this.var_boolean_arr_a[1] = true;
+                     this.f();
+                     if (this.var_byte_arr_a[2] > 0) {
+@@ -1015,12 +1015,12 @@
+                 this.var_int_arr_a[6] = this.var_int_arr_a[6] - n2;
+                 if (this.var_int_arr_a[6] <= 0) {
+                     this.var_byte_arr_a[1] = 3;
+-                    this.var_int_arr_a[6] = g.a((int)1000, (int)2000);
++                    this.var_int_arr_a[6] = Rng.a((int)1000, (int)2000);
+                     this.var_boolean_arr_a[1] = false;
+                     this.f();
+                     return;
+                 }
+-                n2 = GameState.var_byte_b == -1 ? 1 : GameState.int_b((int)n2, (int)i.var_short_arr_b[8 * GameState.var_byte_b + 7]);
++                n2 = GameState.var_byte_b == -1 ? 1 : GameState.int_b((int)n2, (int)AssetTable.var_short_arr_b[8 * GameState.var_byte_b + 7]);
+                 this.f((int)GameState.int_b((int)n2, (int)this.var_int_arr_a[3]));
+                 this.g((int)GameState.int_b((int)n2, (int)this.var_int_arr_a[4]));
+                 int n7 = Math.abs((int)(this.var_int_b - GameState.var_b_g.var_int_b)) + Math.abs((int)(this.var_int_c - GameState.var_b_g.var_int_c));
+@@ -1034,8 +1034,8 @@
+                     this.var_byte_arr_a[1] = 4;
+                     this.var_int_arr_a[6] = 0;
+                     String string = ResourceManager.java_lang_String_a((int)570360134);
+-                    short s2 = i.var_short_arr_b[GameState.var_byte_b << 3];
+-                    String string2 = ResourceManager.java_lang_String_a((int)i.var_int_arr_d[s2 * 6]);
++                    short s2 = AssetTable.var_short_arr_b[GameState.var_byte_b << 3];
++                    String string2 = ResourceManager.java_lang_String_a((int)AssetTable.var_int_arr_d[s2 * 6]);
+                     GameState.a((String)TextFormat.a((String)string, (String[])new String[]{"" + GameState.var_byte_c, string2}));
+                     n2 = this.var_ad_a.c;
+                     n7 = this.var_ad_a.d;
+@@ -1057,7 +1057,7 @@
+                 if (this.var_int_arr_a[6] <= 0) {
+                     GameState.void_a((int)this.var_int_b, (int)this.var_int_c, (int)39);
+                     this.var_byte_arr_a[1] = 2;
+-                    this.var_int_arr_a[6] = g.a((int)1000, (int)2000);
++                    this.var_int_arr_a[6] = Rng.a((int)1000, (int)2000);
+                     this.var_boolean_arr_a[1] = true;
+                     this.f();
+                 }
+@@ -1162,7 +1162,7 @@
+         int n3;
+         int n4;
+         if (!this.var_boolean_arr_a[2]) {
+-            this.var_int_arr_a[2] = this.var_byte_arr_a[5] == 1 ? k.var_int_b : (this.var_byte_arr_a[5] == 2 ? k.var_int_b - 10 : 3 * k.var_int_b / 4);
++            this.var_int_arr_a[2] = this.var_byte_arr_a[5] == 1 ? DisplayManager.var_int_b : (this.var_byte_arr_a[5] == 2 ? DisplayManager.var_int_b - 10 : 3 * DisplayManager.var_int_b / 4);
+         }
+         if (string != null) {
+             n2 = this.var_int_arr_a[2] - 10;
+@@ -1188,7 +1188,7 @@
+                 }
+                 this.var_int_arr_a[2] = n2 += 10;
+             }
+-            n2 = this.var_byte_arr_a[5] == 1 ? 4 : (this.var_byte_arr_a[5] == 2 || this.var_byte_arr_a[5] == 3 ? Math.min((int)(k.var_int_a / Engine.var_ae_a.a() - 2), (int)this.var_char_arr_arr_arr_a[0][1].length) : Math.min((int)4, (int)this.var_char_arr_arr_arr_a[0][1].length));
++            n2 = this.var_byte_arr_a[5] == 1 ? 4 : (this.var_byte_arr_a[5] == 2 || this.var_byte_arr_a[5] == 3 ? Math.min((int)(DisplayManager.var_int_a / Engine.var_ae_a.a() - 2), (int)this.var_char_arr_arr_arr_a[0][1].length) : Math.min((int)4, (int)this.var_char_arr_arr_arr_a[0][1].length));
+             this.var_byte_arr_a[2] = (byte)n2;
+             this.var_int_arr_a[3] = n2 * Engine.var_ae_a.a() + 10;
+             this.var_int_arr_a[0] = 0;
+@@ -1252,15 +1252,14 @@
+             boolean bl2 = GameState.a((int)(this.var_int_b + this.i + this.k), (int)(this.var_int_c + this.j), (int)(((Entity)object).var_int_b + ((Entity)object).i), (int)(((Entity)object).var_int_c + ((Entity)object).j), (int)((Entity)object).k, (int)((Entity)object).l);
+             boolean bl3 = GameState.a((int)(this.var_int_b + this.i), (int)(this.var_int_c + this.j + this.l), (int)(((Entity)object).var_int_b + ((Entity)object).i), (int)(((Entity)object).var_int_c + ((Entity)object).j), (int)((Entity)object).k, (int)((Entity)object).l);
+             boolean bl4 = GameState.a((int)(this.var_int_b + this.i + this.k), (int)(this.var_int_c + this.j + this.l), (int)(((Entity)object).var_int_b + ((Entity)object).i), (int)(((Entity)object).var_int_c + ((Entity)object).j), (int)((Entity)object).k, (int)((Entity)object).l);
+-            object = (Object)new int[]{bl ? 1 : 0, ((Entity)object).var_int_b + ((Entity)object).i, ((Entity)object).var_int_c + ((Entity)object).j, ((Entity)object).k, ((Entity)object).l, bl2 ? 1 : 0, ((Entity)object).var_int_b + ((Entity)object).i, ((Entity)object).var_int_c + ((Entity)object).j, ((Entity)object).k, ((Entity)object).l, bl3 ? 1 : 0, ((Entity)object).var_int_b + ((Entity)object).i, ((Entity)object).var_int_c + ((Entity)object).j, ((Entity)object).k, ((Entity)object).l, bl4 ? 1 : 0, ((Entity)object).var_int_c + ((Entity)object).j, ((Entity)object).k, ((Entity)object).l};
++            return new int[]{bl ? 1 : 0, ((Entity)object).var_int_b + ((Entity)object).i, ((Entity)object).var_int_c + ((Entity)object).j, ((Entity)object).k, ((Entity)object).l, bl2 ? 1 : 0, ((Entity)object).var_int_b + ((Entity)object).i, ((Entity)object).var_int_c + ((Entity)object).j, ((Entity)object).k, ((Entity)object).l, bl3 ? 1 : 0, ((Entity)object).var_int_b + ((Entity)object).i, ((Entity)object).var_int_c + ((Entity)object).j, ((Entity)object).k, ((Entity)object).l, bl4 ? 1 : 0, ((Entity)object).var_int_c + ((Entity)object).j, ((Entity)object).k, ((Entity)object).l};
+         } else {
+             boolean bl = !GameState.boolean_a((int)GameState.int_a((int)(this.var_int_c + this.j)), (int)GameState.int_a((int)(this.var_int_b + this.i)));
+             boolean bl5 = !GameState.boolean_a((int)GameState.int_a((int)(this.var_int_c + this.j)), (int)GameState.int_a((int)(this.var_int_b + this.i + this.k)));
+             boolean bl6 = !GameState.boolean_a((int)GameState.int_a((int)(this.var_int_c + this.j + this.l)), (int)GameState.int_a((int)(this.var_int_b + this.i)));
+             boolean bl7 = !GameState.boolean_a((int)GameState.int_a((int)(this.var_int_c + this.j + this.l)), (int)GameState.int_a((int)(this.var_int_b + this.i + this.k)));
+-            object = (Object)new int[]{bl ? 1 : 0, GameState.int_a((int)(this.var_int_b + this.i)) * 24 << 10, GameState.int_a((int)(this.var_int_c + this.j)) * 24 << 10, 24576, 24576, bl5 ? 1 : 0, GameState.int_a((int)(this.var_int_b + this.i + this.k)) * 24 << 10, GameState.int_a((int)(this.var_int_c + this.j)) * 24 << 10, 24576, 24576, bl6 ? 1 : 0, GameState.int_a((int)(this.var_int_b + this.i)) * 24 << 10, GameState.int_a((int)(this.var_int_c + this.j + this.l)) * 24 << 10, 24576, 24576, bl7 ? 1 : 0, GameState.int_a((int)(this.var_int_b + this.i + this.k)) * 24 << 10, GameState.int_a((int)(this.var_int_c + this.j + this.l)) * 24 << 10, 24576, 24576};
+-        }
+-        return object;
++            return new int[]{bl ? 1 : 0, GameState.int_a((int)(this.var_int_b + this.i)) * 24 << 10, GameState.int_a((int)(this.var_int_c + this.j)) * 24 << 10, 24576, 24576, bl5 ? 1 : 0, GameState.int_a((int)(this.var_int_b + this.i + this.k)) * 24 << 10, GameState.int_a((int)(this.var_int_c + this.j)) * 24 << 10, 24576, 24576, bl6 ? 1 : 0, GameState.int_a((int)(this.var_int_b + this.i)) * 24 << 10, GameState.int_a((int)(this.var_int_c + this.j + this.l)) * 24 << 10, 24576, 24576, bl7 ? 1 : 0, GameState.int_a((int)(this.var_int_b + this.i + this.k)) * 24 << 10, GameState.int_a((int)(this.var_int_c + this.j + this.l)) * 24 << 10, 24576, 24576};
++        }
+     }
+ 
+     private int[] int_arr_a() {
+@@ -1335,13 +1334,13 @@
+     }
+ 
+     private static void k() {
+-        for (int i2 = 0; i2 < i.var_byte_arr_arr_f.length; ++i2) {
++        for (int i2 = 0; i2 < AssetTable.var_byte_arr_arr_f.length; ++i2) {
+             byte by;
+             byte by2;
+             byte by3;
+             byte by4;
+             byte by5;
+-            if (GameState.var_boolean_arr_a[i2] || (by5 = i.var_byte_arr_arr_f[i2][0]) != GameState.var_int_m || !GameState.boolean_a((int)(by4 = i.var_byte_arr_arr_f[i2][2]), (int)(by3 = i.var_byte_arr_arr_f[i2][1]), (int)(by2 = i.var_byte_arr_arr_f[i2][4]), (int)(by = i.var_byte_arr_arr_f[i2][3]))) continue;
++            if (GameState.var_boolean_arr_a[i2] || (by5 = AssetTable.var_byte_arr_arr_f[i2][0]) != GameState.var_int_m || !GameState.boolean_a((int)(by4 = AssetTable.var_byte_arr_arr_f[i2][2]), (int)(by3 = AssetTable.var_byte_arr_arr_f[i2][1]), (int)(by2 = AssetTable.var_byte_arr_arr_f[i2][4]), (int)(by = AssetTable.var_byte_arr_arr_f[i2][3]))) continue;
+             boolean bl = true;
+             Enumeration enumeration = GameState.var_java_util_Hashtable_c.elements();
+             while (enumeration.hasMoreElements()) {
+@@ -1357,7 +1356,6 @@
+     }
+ 
+     private void d(int n2, int n3) {
+-        Object[] objectArray;
+         int n4;
+         int n5;
+         int[] nArray = null;
+@@ -1378,13 +1376,13 @@
+         }
+         int n6 = n5 = nArray[0] == 1 || nArray[5] == 1 || nArray[10] == 1 || nArray[15] == 1 ? 1 : 0;
+         if (n3 == 0) {
+-            objectArray = this.int_arr_a();
+-            int n7 = n4 = objectArray[0] == 1 || objectArray[3] == 1 || objectArray[6] == 1 || objectArray[9] == 1 ? 1 : 0;
++            int[] tileCorners = this.int_arr_a();
++            int n7 = n4 = tileCorners[0] == 1 || tileCorners[3] == 1 || tileCorners[6] == 1 || tileCorners[9] == 1 ? 1 : 0;
+             if (n5 != 0 && n4 == 0) {
+                 n5 = 0;
+             } else if (n4 != 0) {
+                 n5 = 1;
+-                if (objectArray[0] == 1) {
++                if (tileCorners[0] == 1) {
+                     nArray[0] = 1;
+                     nArray[1] = GameState.int_a((int)(this.var_int_b + this.i)) * 24 << 10;
+                     nArray[2] = GameState.int_a((int)(this.var_int_c + this.j)) * 24 << 10;
+@@ -1396,7 +1394,7 @@
+                     nArray[8] = 24576;
+                     nArray[9] = 24576;
+                 }
+-                if (objectArray[3] == 1) {
++                if (tileCorners[3] == 1) {
+                     nArray[5] = 1;
+                     nArray[6] = GameState.int_a((int)(this.var_int_b + this.i + this.k)) * 24 << 10;
+                     nArray[7] = GameState.int_a((int)(this.var_int_c + this.j)) * 24 << 10;
+@@ -1408,7 +1406,7 @@
+                     nArray[18] = 24576;
+                     nArray[19] = 24576;
+                 }
+-                if (objectArray[6] == 1) {
++                if (tileCorners[6] == 1) {
+                     nArray[10] = 1;
+                     nArray[11] = GameState.int_a((int)(this.var_int_b + this.i)) * 24 << 10;
+                     nArray[12] = GameState.int_a((int)(this.var_int_c + this.j + this.l)) * 24 << 10;
+@@ -1420,7 +1418,7 @@
+                     nArray[18] = 24576;
+                     nArray[19] = 24576;
+                 }
+-                if (objectArray[9] == 1) {
++                if (tileCorners[9] == 1) {
+                     nArray[0] = 1;
+                     nArray[1] = GameState.int_a((int)(this.var_int_b + this.i)) * 24 << 10;
+                     nArray[2] = GameState.int_a((int)(this.var_int_c + this.j)) * 24 << 10;
+@@ -1438,18 +1436,18 @@
+             if (n3 == 0 && GameState.var_int_d == -1) {
+                 Entity.k();
+             }
+-            objectArray = (Object[])new boolean[]{nArray[0] == 1, nArray[5] == 1, nArray[10] == 1, nArray[15] == 1};
++            boolean[] blockedCorners = new boolean[]{nArray[0] == 1, nArray[5] == 1, nArray[10] == 1, nArray[15] == 1};
+             if (n2 == 2 || n2 == 0) {
+-                if (this.e < 0 && (objectArray[0] != 0 || objectArray[2] != 0)) {
++                if (this.e < 0 && (blockedCorners[0] || blockedCorners[2])) {
+                     this.b((int)(nArray[1] + nArray[3] - this.i + 1024), (boolean)true);
+                     if (this.f == 0) {
+-                        if (objectArray[0] != 0 && objectArray[2] == 0) {
++                        if (blockedCorners[0] && !blockedCorners[2]) {
+                             n4 = this.var_int_c;
+                             this.g((int)(GameState.int_b((int)(GameState.var_int_b << 10), (int)77) >> 1));
+                             if (this.boolean_d()) {
+                                 this.c((int)n4, (boolean)true);
+                             }
+-                        } else if (objectArray[2] != 0 && objectArray[0] == 0) {
++                        } else if (blockedCorners[2] && !blockedCorners[0]) {
+                             n4 = this.var_int_c;
+                             this.g((int)(-(GameState.int_b((int)(GameState.var_int_b << 10), (int)77) >> 1)));
+                             if (this.boolean_d()) {
+@@ -1457,16 +1455,16 @@
+                             }
+                         }
+                     }
+-                } else if (this.e > 0 && (objectArray[1] != 0 || objectArray[3] != 0)) {
++                } else if (this.e > 0 && (blockedCorners[1] || blockedCorners[3])) {
+                     this.b((int)(nArray[6] + this.i - 1024), (boolean)true);
+                     if (this.f == 0) {
+-                        if (objectArray[1] != 0 && objectArray[3] == 0) {
++                        if (blockedCorners[1] && !blockedCorners[3]) {
+                             n4 = this.var_int_c;
+                             this.g((int)(GameState.int_b((int)(GameState.var_int_b << 10), (int)77) >> 1));
+                             if (this.boolean_d()) {
+                                 this.c((int)n4, (boolean)true);
+                             }
+-                        } else if (objectArray[3] != 0 && objectArray[1] == 0) {
++                        } else if (blockedCorners[3] && !blockedCorners[1]) {
+                             n4 = this.var_int_c;
+                             this.g((int)(-(GameState.int_b((int)(GameState.var_int_b << 10), (int)77) >> 1)));
+                             if (this.boolean_d()) {
+@@ -1477,16 +1475,16 @@
+                 }
+             }
+             if (n2 == 2 || n2 == 1) {
+-                if (this.f < 0 && (objectArray[0] != 0 || objectArray[1] != 0)) {
++                if (this.f < 0 && (blockedCorners[0] || blockedCorners[1])) {
+                     this.c((int)(nArray[2] + nArray[4] - this.j + 1024), (boolean)true);
+                     if (this.e == 0) {
+-                        if (objectArray[0] != 0 && objectArray[1] == 0) {
++                        if (blockedCorners[0] && !blockedCorners[1]) {
+                             n4 = this.var_int_b;
+                             this.f((int)(GameState.int_b((int)(GameState.var_int_b << 10), (int)77) >> 1));
+                             if (this.boolean_d()) {
+                                 this.b((int)n4, (boolean)true);
+                             }
+-                        } else if (objectArray[1] != 0 && objectArray[0] == 0) {
++                        } else if (blockedCorners[1] && !blockedCorners[0]) {
+                             n4 = this.var_int_b;
+                             this.f((int)(-(GameState.int_b((int)(GameState.var_int_b << 10), (int)77) >> 1)));
+                             if (this.boolean_d()) {
+@@ -1494,16 +1492,16 @@
+                             }
+                         }
+                     }
+-                } else if (this.f > 0 && (objectArray[2] != 0 || objectArray[3] != 0)) {
++                } else if (this.f > 0 && (blockedCorners[2] || blockedCorners[3])) {
+                     this.c((int)(nArray[12] + this.j - 1024), (boolean)true);
+                     if (this.e == 0) {
+-                        if (objectArray[2] != 0 && objectArray[3] == 0) {
++                        if (blockedCorners[2] && !blockedCorners[3]) {
+                             n4 = this.var_int_b;
+                             this.f((int)(GameState.int_b((int)(GameState.var_int_b << 10), (int)77) >> 1));
+                             if (this.boolean_d()) {
+                                 this.b((int)n4, (boolean)true);
+                             }
+-                        } else if (objectArray[3] != 0 && objectArray[2] == 0) {
++                        } else if (blockedCorners[3] && !blockedCorners[2]) {
+                             n4 = this.var_int_b;
+                             this.f((int)(-(GameState.int_b((int)(GameState.var_int_b << 10), (int)77) >> 1)));
+                             if (this.boolean_d()) {
+@@ -1579,7 +1577,7 @@
+             return;
+         }
+         int n3 = n2 = this.var_ad_a.var_int_b;
+-        byte[] byArray = i.var_byte_arr_arr_c[this.var_byte_arr_a[7]];
++        byte[] byArray = AssetTable.var_byte_arr_arr_c[this.var_byte_arr_a[7]];
+         boolean bl2 = false;
+         if (byArray[1] == 0) {
+             if (this.boolean_b()) {
+@@ -1723,7 +1721,7 @@
+             n3 -= 144;
+         }
+         this.var_ad_a.void_a();
+-        return PathNode.var_int_arr_a[0] + n2 <= k.var_int_b && PathNode.var_int_arr_a[2] + n2 >= 0 && PathNode.var_int_arr_a[1] + n3 <= k.var_int_a && PathNode.var_int_arr_a[3] + n3 >= 0;
++        return PathNode.var_int_arr_a[0] + n2 <= DisplayManager.var_int_b && PathNode.var_int_arr_a[2] + n2 >= 0 && PathNode.var_int_arr_a[1] + n3 <= DisplayManager.var_int_a && PathNode.var_int_arr_a[3] + n3 >= 0;
+     }
+ 
+     public final void a(Graphics object, int n2, int n3) {
+@@ -1735,7 +1733,7 @@
+             if (this.var_boolean_arr_a[6] && this.var_byte_arr_a[7] != 34) {
+                 ScreenUtil.a((Graphics)object);
+                 n4 = 1;
+-                object.setClip((int)0, (int)0, (int)k.var_int_b, (int)(this.var_ad_a.d + (n3 += 3) - 3));
++                object.setClip((int)0, (int)0, (int)DisplayManager.var_int_b, (int)(this.var_ad_a.d + (n3 += 3) - 3));
+             }
+         }
+         int n5 = GameState.int_c((int)this.d);
+@@ -1748,18 +1746,16 @@
+         }
+         if (this.var_int_a == 2 && this.var_boolean_arr_a[1]) {
+             Graphics graphics = object;
+-            object = this;
+-            n3 = object.var_int_b >> 10;
+-            n4 = object.var_int_c >> 10;
+-            GameState.a((Graphics)graphics, (int)n3, (int)n4, (int)object.var_int_arr_a[0], (int)object.var_int_arr_a[1], (char[][])object.var_char_arr_arr_arr_a[0], (int)object.var_byte_arr_a[2], (int)object.var_byte_arr_a[1], (int)object.var_int_arr_a[4], (object.var_byte_arr_a[0] == 2 || object.var_int_arr_a[0] == object.var_int_arr_a[2] && object.var_int_arr_a[1] == object.var_int_arr_a[3] ? 1 : 0) != 0, (int)(object.var_byte_arr_a[5] == 1 ? Entity.int_b((int)object.var_int_arr_a[5]) : -1));
++            n3 = this.var_int_b >> 10;
++            n4 = this.var_int_c >> 10;
++            GameState.a((Graphics)graphics, (int)n3, (int)n4, (int)this.var_int_arr_a[0], (int)this.var_int_arr_a[1], (char[][])this.var_char_arr_arr_arr_a[0], (int)this.var_byte_arr_a[2], (int)this.var_byte_arr_a[1], (int)this.var_int_arr_a[4], (this.var_byte_arr_a[0] == 2 || this.var_int_arr_a[0] == this.var_int_arr_a[2] && this.var_int_arr_a[1] == this.var_int_arr_a[3] ? 1 : 0) != 0, (int)(this.var_byte_arr_a[5] == 1 ? Entity.int_b((int)this.var_int_arr_a[5]) : -1));
+             return;
+         }
+         if (this.var_int_a == 1 && this.var_byte_arr_a[8] != 0) {
+             n4 = n3;
+             n3 = n2;
+             Object object2 = object;
+-            object = this;
+-            object.var_ad_b.a((Graphics)object2, (int)(object.var_ad_a.c + n3), (int)(object.var_ad_a.d + n4));
++            this.var_ad_b.a((Graphics)object2, (int)(this.var_ad_a.c + n3), (int)(this.var_ad_a.d + n4));
+         }
+     }
+ 
+--- a/GameCanvas.java
++++ b/GameCanvas.java
+@@ -44,24 +44,17 @@
+         }
+     }
+ 
+-    /*
+-     * Unable to fully structure code
+-     */
+     public final void keyPressed(int var1_1) {
+-        if (!GameCanvas.var_boolean_a) ** GOTO lbl-1000
+-        if (var1_1 == -1) {
+-            v0 = -4;
+-        } else if (var1_1 == -2) {
+-            v0 = -3;
+-        } else if (var1_1 == -3) {
+-            v0 = -1;
+-        } else if (var1_1 == -4) {
+-            v0 = -2;
+-        } else lbl-1000:
+-        // 2 sources
+-
+-        {
+-            v0 = var1_1 = var1_1;
++        if (GameCanvas.var_boolean_a) {
++            if (var1_1 == -1) {
++                var1_1 = -4;
++            } else if (var1_1 == -2) {
++                var1_1 = -3;
++            } else if (var1_1 == -3) {
++                var1_1 = -1;
++            } else if (var1_1 == -4) {
++                var1_1 = -2;
++            }
+         }
+         if (GameCanvas.var_int_a != 0) {
+             StringBufferUtil.a((int)GameCanvas.var_int_a, (boolean)false);
+--- a/Rng.java
++++ b/Rng.java
+@@ -11,11 +11,11 @@
+     }
+ 
+     public static int int_a(int[] nArray, int n2, int n3, int n4) {
+-        n4 = (null).length;
++        n4 = ((int[])null).length;
+         n3 = 0;
+         while (n3 <= n4) {
+             int n5 = n3 + n4 >> 1;
+-            void var4_5 = null[n5];
++            int var4_5 = ((int[])null)[n5];
+             if (var4_5 == n2) {
+                 return n5;
+             }
+--- a/HudRenderer.java
++++ b/HudRenderer.java
+@@ -33,22 +33,22 @@
+         var_boolean_a = false;
+         c = 0;
+         d = 0;
+-        e = k.var_int_b;
+-        f = k.var_int_a;
++        e = DisplayManager.var_int_b;
++        f = DisplayManager.var_int_a;
+         i = 0;
+         var_p_a = null;
+         var_java_lang_Object_arr_a = null;
+         var_char_arr_arr_a = null;
+         var_int_b = 0;
+-        h.b(null, null);
++        HudRenderer.b(null, null);
+     }
+ 
+     public static void a(String[] objectArray, int n2, String string, String string2) {
+-        h.a((int)1);
++        HudRenderer.a((int)1);
+         int n3 = Math.min((int)objectArray.length, (int)32);
+         int n4 = 0;
+         for (int i2 = 0; i2 < n3; ++i2) {
+-            int n5 = j.a[i2];
++            int n5 = BitMasks.a[i2];
+             if ((n2 & n5) != n5) continue;
+             ++n4;
+         }
+@@ -56,17 +56,16 @@
+         int[] nArray = new int[n4];
+         n4 = 0;
+         for (int i3 = 0; i3 < n3; ++i3) {
+-            int n6 = j.a[i3];
++            int n6 = BitMasks.a[i3];
+             if ((n2 & n6) != n6) continue;
+             objectArray2[n4] = objectArray[i3];
+             nArray[n4++] = i3;
+         }
+-        objectArray = new Object[]{objectArray2, (Object)nArray};
+-        var_java_lang_Object_arr_a = (Object[])objectArray[0];
+-        var_int_arr_a = (int[])objectArray[1];
++        var_java_lang_Object_arr_a = objectArray2;
++        var_int_arr_a = nArray;
+         g = 0;
+-        h.b((String)string, (String)string2);
+-        h.void_a();
++        HudRenderer.b((String)string, (String)string2);
++        HudRenderer.void_a();
+     }
+ 
+     private static void b(String string, String string2) {
+@@ -81,29 +80,29 @@
+     }
+ 
+     public static void a(String string, String string2) {
+-        h.a((int)2);
++        HudRenderer.a((int)2);
+         var_java_lang_Object_arr_a = new String[]{string};
+-        h.b((String)string2, null);
+-        h.void_a();
++        HudRenderer.b((String)string2, null);
++        HudRenderer.void_a();
+         if (var_ad_arr_a[0] == null) {
+             MapData.void_a((int)96, (int)0);
+-            h.var_ad_arr_a[0] = new PathNode((int)96, (int)0);
++            HudRenderer.var_ad_arr_a[0] = new PathNode((int)96, (int)0);
+             var_ad_arr_a[0].a((int)0, (boolean)true);
+-            h.var_ad_arr_a[1] = new PathNode((int)96, (int)0);
++            HudRenderer.var_ad_arr_a[1] = new PathNode((int)96, (int)0);
+             var_ad_arr_a[1].a((int)1, (boolean)true);
+         }
+     }
+ 
+     public static void a(String string) {
+-        h.a((int)3);
+-        h.b((String)string, null);
+-        h.void_a();
++        HudRenderer.a((int)3);
++        HudRenderer.b((String)string, null);
++        HudRenderer.void_a();
+     }
+ 
+     public static void a(SpriteImage p2) {
+-        h.a((int)4);
++        HudRenderer.a((int)4);
+         var_p_a = p2;
+-        h.void_a();
++        HudRenderer.void_a();
+         TimerBank.void_a((int)0, (int)2000);
+     }
+ 
+@@ -123,15 +122,15 @@
+                 break;
+             }
+             case 4: {
+-                h.a((int)var_p_a.int_a(), (int)var_p_a.b());
++                HudRenderer.a((int)var_p_a.int_a(), (int)var_p_a.b());
+                 break;
+             }
+             case 3: {
+-                h.a((int)e, (int)f);
++                HudRenderer.a((int)e, (int)f);
+             }
+         }
+         if (charSequence != null) {
+-            h.b(charSequence);
++            HudRenderer.b((String)charSequence);
+         }
+         var_boolean_a = true;
+     }
+@@ -139,9 +138,9 @@
+     private static void b(String string) {
+         if (string != null) {
+             int n2;
+-            var_char_arr_arr_a = var_ae_a.a((String)string, (int)h.b());
++            var_char_arr_arr_a = var_ae_a.a((String)string, (int)HudRenderer.b());
+             int n3 = var_char_arr_arr_a[1].length;
+-            j = Math.min((int)n3, (int)(h.c() / var_ae_a.a()));
++            j = Math.min((int)n3, (int)(HudRenderer.c() / var_ae_a.a()));
+             k = n3 - j + 1;
+             l = 0;
+             n3 = 0;
+@@ -153,7 +152,7 @@
+                 n3 = e;
+             }
+             n2 = j * var_ae_a.a();
+-            h.a((int)(n3 + 6 + 4), (int)(n2 + 6));
++            HudRenderer.a((int)(n3 + 6 + 4), (int)(n2 + 6));
+         }
+     }
+ 
+@@ -181,11 +180,11 @@
+         switch (var_int_a) {
+             case 1: {
+                 if (bl2) {
+-                    h.b((int)(g - 1));
++                    HudRenderer.b((int)(g - 1));
+                     return;
+                 }
+                 if (!bl3) break;
+-                h.b((int)(g + 1));
++                HudRenderer.b((int)(g + 1));
+                 return;
+             }
+             case 2: 
+@@ -215,7 +214,7 @@
+             return;
+         }
+         if (!var_boolean_b) {
+-            g.a((long)85L);
++            Rng.a((long)85L);
+             return;
+         }
+         int n2 = c;
+@@ -239,8 +238,8 @@
+         }
+         n8 = Math.max((int)0, (int)(n2 - (n9 -= n4) / 2 - 3));
+         int n11 = Math.max((int)0, (int)(n6 - 3));
+-        n9 = Math.min((int)k.var_int_b, (int)(n4 + n9 + 6));
+-        n10 = Math.min((int)k.var_int_a, (int)(n5 + n10 + 6));
++        n9 = Math.min((int)DisplayManager.var_int_b, (int)(n4 + n9 + 6));
++        n10 = Math.min((int)DisplayManager.var_int_a, (int)(n5 + n10 + 6));
+         if (var_int_a != 3) {
+             if (var_int_a == 6 && Engine.var_p_a == null || Engine.var_p_b == null) {
+                 graphics.setClip((int)n8, (int)n11, (int)n9, (int)n10);
+@@ -254,10 +253,10 @@
+         n7 = n6;
+         Graphics graphics2 = graphics;
+         if (var_char_arr_a != null) {
+-            var_ae_a.a((Graphics)graphics2, (char[])var_char_arr_a, (int)k.var_int_d, (int)n7);
++            var_ae_a.a((Graphics)graphics2, (char[])var_char_arr_a, (int)DisplayManager.var_int_d, (int)n7);
+         }
+         if (var_char_arr_b != null) {
+-            var_ae_a.a((Graphics)graphics2, (char[])var_char_arr_b, (int)k.var_int_d, (int)n8);
++            var_ae_a.a((Graphics)graphics2, (char[])var_char_arr_b, (int)DisplayManager.var_int_d, (int)n8);
+         }
+         switch (var_int_a) {
+             case 1: {
+@@ -272,7 +271,7 @@
+                     n7 += 2;
+                 }
+                 n9 = g - l;
+-                graphics2.fillRect((int)(n7 + 3), (int)(n3 + 3 + n9 * var_ae_a.a()), (int)h.b(), (int)var_ae_a.a());
++                graphics2.fillRect((int)(n7 + 3), (int)(n3 + 3 + n9 * var_ae_a.a()), (int)HudRenderer.b(), (int)var_ae_a.a());
+             }
+             case 2: 
+             case 5: {
+@@ -288,7 +287,7 @@
+                         graphics2.setColor((int)0xFFFFFF);
+                     }
+                     if (k > 1) {
+-                        n3 = h.c();
++                        n3 = HudRenderer.c();
+                         n4 = Math.max((int)10, (int)(n3 / k));
+                         n5 = n2 + n9 - 3 - 4 + 1;
+                         n10 = n8 + 3 + (n3 - n4) * 100 * l / (k - 1) / 100;
+@@ -315,7 +314,7 @@
+                                 }
+                                 case '\f': {
+                                     n4 = 24;
+-                                    n3 += h.b();
++                                    n3 += HudRenderer.b();
+                                     break;
+                                 }
+                                 case '\u0003': {
+@@ -357,12 +356,12 @@
+             case 4: {
+                 var_p_a.a((Graphics)graphics, (int)n2, (int)n3);
+                 if (TimerBank.boolean_a()) break;
+-                n2 = k.var_int_d;
+-                n3 = (k.var_int_a << 1) / 3;
+-                n4 = k.var_int_b;
+-                n5 = Engine.var_ae_a.a() * (k.var_boolean_arr_a[2] ? 4 : 3);
++                n2 = DisplayManager.var_int_d;
++                n3 = (DisplayManager.var_int_a << 1) / 3;
++                n4 = DisplayManager.var_int_b;
++                n5 = Engine.var_ae_a.a() * (DisplayManager.var_boolean_arr_a[2] ? 4 : 3);
+                 Engine.a((Graphics)graphics, (int)0, (int)(n3 - 10), (int)n4, (int)n5, null, (int)0x77000000);
+-                if (k.var_boolean_arr_a[2]) {
++                if (DisplayManager.var_boolean_arr_a[2]) {
+                     Engine.var_ae_a.a((Graphics)graphics, (String)ResourceManager.java_lang_String_a((int)570360835), (int)n2, (int)n3, (int)17);
+                     n3 += Engine.var_ae_a.a() * 3 / 2;
+                 }
+@@ -398,20 +397,20 @@
+         e = n4;
+         f = n5;
+         i = n6;
+-        h.a((int)c, (int)e, (int)k.var_int_b, ((i & 0x10) != 0 ? 1 : 0) != 0, ((i & 2) != 0 ? 1 : 0) != 0, ((i & 0x100) != 0 ? 1 : 0) != 0, ((i & 0x40) != 0 ? 1 : 0) != 0);
++        HudRenderer.a((int)c, (int)e, (int)DisplayManager.var_int_b, ((i & 0x10) != 0 ? 1 : 0) != 0, ((i & 2) != 0 ? 1 : 0) != 0, ((i & 0x100) != 0 ? 1 : 0) != 0, ((i & 0x40) != 0 ? 1 : 0) != 0);
+         c = var_int_arr_b[0];
+         e = var_int_arr_b[1];
+-        h.a((int)d, (int)f, (int)k.var_int_a, ((i & 0x20) != 0 ? 1 : 0) != 0, ((i & 8) != 0 ? 1 : 0) != 0, ((i & 0x200) != 0 ? 1 : 0) != 0, ((i & 0x80) != 0 ? 1 : 0) != 0);
++        HudRenderer.a((int)d, (int)f, (int)DisplayManager.var_int_a, ((i & 0x20) != 0 ? 1 : 0) != 0, ((i & 8) != 0 ? 1 : 0) != 0, ((i & 0x200) != 0 ? 1 : 0) != 0, ((i & 0x80) != 0 ? 1 : 0) != 0);
+         d = var_int_arr_b[0];
+         f = var_int_arr_b[1];
+-        h.void_a();
++        HudRenderer.void_a();
+     }
+ 
+     private static void a(int n2, int n3) {
+-        h.a((int)c, (int)e, (int)n2, ((i & 0x10) != 0 ? 1 : 0) != 0, ((i & 2) != 0 ? 1 : 0) != 0, ((i & 0x40) != 0 ? 1 : 0) != 0);
++        HudRenderer.a((int)c, (int)e, (int)n2, ((i & 0x10) != 0 ? 1 : 0) != 0, ((i & 2) != 0 ? 1 : 0) != 0, ((i & 0x40) != 0 ? 1 : 0) != 0);
+         c = var_int_arr_b[0];
+         e = var_int_arr_b[1];
+-        h.a((int)d, (int)f, (int)n3, ((i & 0x20) != 0 ? 1 : 0) != 0, ((i & 8) != 0 ? 1 : 0) != 0, ((i & 0x80) != 0 ? 1 : 0) != 0);
++        HudRenderer.a((int)d, (int)f, (int)n3, ((i & 0x20) != 0 ? 1 : 0) != 0, ((i & 8) != 0 ? 1 : 0) != 0, ((i & 0x80) != 0 ? 1 : 0) != 0);
+         d = var_int_arr_b[0];
+         f = var_int_arr_b[1];
+         i = 0;
+@@ -426,8 +425,8 @@
+         } else if (bl2) {
+             n2 -= n3;
+         }
+-        h.var_int_arr_b[0] = n2;
+-        h.var_int_arr_b[1] = n3;
++        HudRenderer.var_int_arr_b[0] = n2;
++        HudRenderer.var_int_arr_b[1] = n3;
+     }
+ 
+     private static void a(int n2, int n3, int n4, boolean bl, boolean bl2, boolean bl3) {
+@@ -439,8 +438,8 @@
+             }
+             n3 = n4;
+         }
+-        h.var_int_arr_b[0] = n2;
+-        h.var_int_arr_b[1] = n3;
++        HudRenderer.var_int_arr_b[0] = n2;
++        HudRenderer.var_int_arr_b[1] = n3;
+     }
+ 
+     static {
+--- a/AssetTable.java
++++ b/AssetTable.java
+@@ -40,7 +40,7 @@
+     public static int[][] var_int_arr_arr_b;
+     public static short[][] var_short_arr_arr_d;
+ 
+-    public static void a(int n2) {
++    public static void a(int n2) throws java.io.IOException {
+         DataInputStream dataInputStream = ResourceManager.java_io_DataInputStream_a((int)n2);
+         dataInputStream.readByte();
+         switch (n2) {
+--- a/EntityFactory.java
++++ b/EntityFactory.java
+@@ -26,7 +26,7 @@
+                 }
+                 objectArray3[3] = objectArray;
+                 objectArray3[4] = objectArray2;
+-                HudRenderer.a((String[])objectArray, (int)nArray[1], (String)(objectArray2 == null ? null : objectArray2[0]), objectArray2 == null ? null : objectArray2[1]);
++                HudRenderer.a((String[])objectArray, (int)nArray[1], (String)(objectArray2 == null ? null : objectArray2[0]), (String)(objectArray2 == null ? null : objectArray2[1]));
+                 for (n4 = 0; n4 < HudRenderer.var_int_arr_a.length && nArray[3] != HudRenderer.var_int_arr_a[n4]; ++n4) {
+                 }
+                 HudRenderer.b((int)n4);
+--- a/MapData.java
++++ b/MapData.java
+@@ -81,12 +81,14 @@
+                 MapData.var_boolean_arr_a[n2] = true;
+                 DataInputStream dataInputStream = ResourceManager.java_io_DataInputStream_a((int)(n2 + 50332843));
+                 ResourceManager.void_a((int)(n2 + 50332843));
+-                MapData.d[n2] = n7 = dataInputStream.readShort();
++                n7 = dataInputStream.readShort();
++                MapData.d[n2] = (short)n7;
+                 MapData.var_byte_arr_arr_a[n2] = new byte[n7];
+                 MapData.var_short_arr_arr_arr_a[n2] = (short[][])new short[n7][];
+                 MapData.var_int_arr_arr_arr_a[n2] = (int[][])new int[n7][];
+                 for (n6 = 0; n6 < n7; ++n6) {
+-                    MapData.var_byte_arr_arr_a[n2][n6] = n5 = (int)dataInputStream.readByte();
++                    n5 = dataInputStream.readByte();
++                    MapData.var_byte_arr_arr_a[n2][n6] = (byte)n5;
+                     MapData.var_short_arr_arr_arr_a[n2][n6] = new short[n5];
+                     MapData.var_int_arr_arr_arr_a[n2][n6] = new int[n5];
+                     for (n4 = 0; n4 < n5; ++n4) {
+@@ -94,7 +96,8 @@
+                         MapData.var_int_arr_arr_arr_a[n2][n6][n4] = dataInputStream.readShort() << 16 | 0xFFFF & dataInputStream.readShort();
+                     }
+                 }
+-                MapData.var_short_arr_a[n2] = n7 = dataInputStream.readShort();
++                n7 = dataInputStream.readShort();
++                MapData.var_short_arr_a[n2] = (short)n7;
+                 MapData.var_short_arr_arr_a[n2] = new short[n7];
+                 MapData.var_short_arr_arr_arr_b[n2] = (short[][])new short[n7][];
+                 MapData.var_int_arr_arr_arr_b[n2] = (int[][])new int[n7][];
+@@ -108,7 +111,8 @@
+                         MapData.var_int_arr_arr_arr_b[n2][n6][n4] = 10 * dataInputStream.readShort();
+                     }
+                 }
+-                MapData.var_byte_arr_b[n2] = n7 = (int)dataInputStream.readByte();
++                n7 = dataInputStream.readByte();
++                MapData.var_byte_arr_b[n2] = (byte)n7;
+                 MapData.var_boolean_arr_arr_a[n2] = new boolean[n7];
+                 MapData.var_byte_arr_arr_arr_a[n2] = (byte[][])new byte[n7][];
+                 for (n6 = 0; n6 < n7; ++n6) {
+@@ -134,7 +138,7 @@
+             for (n5 = 0; n5 < 2; ++n5) {
+                 int n10;
+                 for (n4 = 0; n4 < 1488; ++n4) {
+-                    if (!d.a((byte[])var_byte_arr_arr_arr_a[n9][0], (int)n4)) continue;
++                    if (!BitSetUtil.a((byte[])var_byte_arr_arr_arr_a[n9][0], (int)n4)) continue;
+                     int n11 = n4;
+                     n10 = c[n11];
+                     SpriteImage p2 = MapData.a((int)n4, (boolean)true);
+@@ -149,11 +153,11 @@
+                             n10 = 0;
+                             int n14 = 4 + n13 / 8;
+                             n12 = byArray4[n14];
+-                            if (!d.a((byte[])byArray4, (int)n13)) {
++                            if (!BitSetUtil.a((byte[])byArray4, (int)n13)) {
+                                 byArray4[n14] = (byte)(n12 | 1 << n13 % 8);
+                                 n10 = 1;
+                             }
+-                            StreamIO.a((byte[])byArray4, (int)2, (short)((short)(d.a((byte[])byArray4) + n10)));
++                            StreamIO.a((byte[])byArray4, (int)2, (short)((short)(BitSetUtil.a((byte[])byArray4) + n10)));
+                             continue;
+                         }
+                         p2.a(null, (int)n12);
+@@ -163,10 +167,10 @@
+                     p2.a((byte[])byArray5, (int)n12);
+                 }
+                 if (n5 == 0) {
+-                    nArray = new int[d.a((byte[])byArray3)];
++                    nArray = new int[BitSetUtil.a((byte[])byArray3)];
+                     n10 = 0;
+                     for (n4 = 0; n4 < 932; ++n4) {
+-                        if (!d.a((byte[])byArray3, (int)n4)) continue;
++                        if (!BitSetUtil.a((byte[])byArray3, (int)n4)) continue;
+                         nArray[n10++] = MapData.b((int)n4);
+                     }
+                     ResourceManager.void_a((int[])nArray);
+@@ -190,7 +194,7 @@
+                     block1: for (n4 = 0; n4 < 133 && n5 == 0; ++n4) {
+                         if (!var_boolean_arr_a[n4]) continue;
+                         for (int i2 = 0; i2 < var_byte_arr_b[n4]; ++i2) {
+-                            if (!var_boolean_arr_arr_a[n4][i2] || !d.a((byte[])var_byte_arr_arr_arr_a[n4][i2], (int)n3)) continue;
++                            if (!var_boolean_arr_arr_a[n4][i2] || !BitSetUtil.a((byte[])var_byte_arr_arr_arr_a[n4][i2], (int)n3)) continue;
+                             n5 = 1;
+                             continue block1;
+                         }
+--- a/HashUtil.java
++++ b/HashUtil.java
+@@ -83,8 +83,8 @@
+         for (int i2 = var_java_util_Vector_a.size() - 1; i2 >= 0; --i2) {
+             Object[] objectArray = (Object[])var_java_util_Vector_a.elementAt((int)i2);
+             for (int i3 = objectArray.length - 1; i3 >= 0; --i3) {
+-                Rect e2 = (e)objectArray[i3];
+-                boolean bl2 = !bl && e.a((e)e2, (int)var_int_a, (int)var_int_b);
++                Rect e2 = (Rect)objectArray[i3];
++                boolean bl2 = !bl && Rect.a((Rect)e2, (int)var_int_a, (int)var_int_b);
+                 if (bl2) {
+                     bl = true;
+                 }
+@@ -99,10 +99,10 @@
+                     }
+                 }
+                 if (var_boolean_a && bl2) {
+-                    e.b((e)e2, (int)0);
++                    Rect.b((Rect)e2, (int)0);
+                 }
+                 if (!var_boolean_c || !bl2) continue;
+-                e.b((e)e2, (int)1);
++                Rect.b((Rect)e2, (int)1);
+             }
+         }
+     }
+--- a/StringBufferUtil.java
++++ b/StringBufferUtil.java
+@@ -41,10 +41,10 @@
+         }
+         var_p_a = new SpriteImage((byte[])ResourceManager.byte_arr_a((int)33554732));
+         var_int_g = var_p_a.b();
+-        int e3 = k.var_int_a - var_int_g;
++        int e3 = DisplayManager.var_int_a - var_int_g;
+         int n2 = var_p_a.int_a() / 4;
+         Rect e2 = Rect.a((int)0, (int)e3, (int)n2, (int)var_int_g);
+-        Rect e4 = Rect.a((int)(k.var_int_b - n2), (int)e3, (int)n2, (int)var_int_g);
++        Rect e4 = Rect.a((int)(DisplayManager.var_int_b - n2), (int)e3, (int)n2, (int)var_int_g);
+         Rect.a((Rect)e2, (int)0x1400000);
+         Rect.a((Rect)e4, (int)0xA00000);
+         HashUtil.a((Object)AssetConstants.a, (Object[])new Rect[]{e2, e4});
+@@ -58,7 +58,8 @@
+      * Enabled force condition propagation
+      * Lifted jumps to return sites
+      */
+-    public static void a(int n2, boolean n3) {
++    public static void a(int n2, boolean pressed) {
++        int direction;
+         block5: {
+             int n4;
+             block8: {
+@@ -66,7 +67,7 @@
+                     int n5;
+                     block6: {
+                         n4 = StringBufferUtil.int_a((int)n2);
+-                        if (n3 == 0) break block5;
++                        if (!pressed) break block5;
+                         int n6 = 1;
+                         n5 = -1;
+                         if (var_boolean_a) {
+@@ -74,17 +75,17 @@
+                             n5 = 1;
+                         }
+                         if (n2 != var_int_d && n2 != -var_int_d) break block6;
+-                        n3 = n6;
++                        direction = n6;
+                         break block7;
+                     }
+                     if (n2 == var_int_e || n2 == -var_int_e) {
+-                        n3 = n5;
++                        direction = n5;
+                     }
+                     break block8;
+                 }
+                 Command command = var_javax_microedition_lcdui_Command_a;
+                 char[] cArray = var_char_arr_f;
+-                if (n3 == -1) {
++                if (direction == -1) {
+                     command = var_javax_microedition_lcdui_Command_b;
+                     cArray = var_char_arr_g;
+                 }
+@@ -148,7 +149,7 @@
+         }
+         int n3 = 0;
+         try {
+-            n3 = k.var_c_a.getGameAction((int)n2);
++            n3 = DisplayManager.var_c_a.getGameAction((int)n2);
+         }
+         catch (Exception exception) {}
+         switch (n3) {
+@@ -271,10 +272,10 @@
+             int n2 = var_p_a.int_a() / 4;
+             int n3 = var_boolean_a ? i : var_int_h;
+             if (n3 != -1) {
+-                var_p_a.a((Graphics)graphics, (int)(n2 * n3), (int)n2, (int)l, (int)0, (int)(k.var_int_a - l));
++                var_p_a.a((Graphics)graphics, (int)(n2 * n3), (int)n2, (int)l, (int)0, (int)(DisplayManager.var_int_a - l));
+             }
+             if ((n3 = var_boolean_a ? var_int_h : i) != -1) {
+-                var_p_a.a((Graphics)graphics, (int)(n2 * n3), (int)n2, (int)l, (int)(k.var_int_b - n2), (int)(k.var_int_a - l));
++                var_p_a.a((Graphics)graphics, (int)(n2 * n3), (int)n2, (int)l, (int)(DisplayManager.var_int_b - n2), (int)(DisplayManager.var_int_a - l));
+             }
+         }
+     }
+--- a/GameState.java
++++ b/GameState.java
+@@ -331,8 +331,8 @@
+             --((EntityList)object).var_int_a;
+         }
+         Object object2 = var_java_util_Hashtable_g.keys();
+-        while (object2.hasMoreElements()) {
+-            object = (Integer)object2.nextElement();
++        while (((Enumeration)object2).hasMoreElements()) {
++            object = (Integer)((Enumeration)object2).nextElement();
+             Vector vector = (Vector)var_java_util_Hashtable_g.get((Object)object);
+             int n5 = 0;
+             while (n5 < vector.size()) {
+@@ -346,8 +346,8 @@
+         }
+         object2 = new Vector();
+         object = var_java_util_Hashtable_a.keys();
+-        while (object.hasMoreElements()) {
+-            Integer n6 = (Integer)object.nextElement();
++        while (((Enumeration)object).hasMoreElements()) {
++            Integer n6 = (Integer)((Enumeration)object).nextElement();
+             Entity b2 = (Entity)var_java_util_Hashtable_a.get((Object)n6);
+             if (b2.var_int_a == 1 && (b2.var_int_arr_a[4] == var_int_e || b2.var_boolean_arr_a[9])) continue;
+             ((Vector)object2).addElement(n6);
+@@ -532,7 +532,7 @@
+         }
+         GameState.java_lang_Integer_a((int)R, (int)0, (boolean)false);
+         Vector<Integer> vector = new Vector<Integer>();
+-        Enumeration<Object> enumeration = var_java_util_Hashtable_c.keys();
++        Enumeration enumeration = var_java_util_Hashtable_c.keys();
+         while (enumeration.hasMoreElements()) {
+             n2 = (Integer)enumeration.nextElement();
+             if (((int[])var_java_util_Hashtable_c.get((Object)n2))[5] == 1) continue;
+@@ -583,7 +583,7 @@
+         var_ad_d = new PathNode((int)1, (int)0);
+         var_ad_d.a((int)11, (boolean)true);
+         var_ad_d.void_a();
+-        if (ad.var_int_arr_a[0] == Integer.MAX_VALUE) {
++        if (PathNode.var_int_arr_a[0] == Integer.MAX_VALUE) {
+             var_ad_d = null;
+         }
+     }
+@@ -659,8 +659,8 @@
+         int n6;
+         var_int_a = 0;
+         if (Engine.var_int_a == 101 && var_b_f == null && var_b_a == null) {
+-            n6 = StringBufferUtil.boolean_b((int)0x200000);
+-            n5 = StringBufferUtil.boolean_b((int)0x400000);
++            n6 = StringBufferUtil.boolean_b((int)0x200000) ? 1 : 0;
++            n5 = StringBufferUtil.boolean_b((int)0x400000) ? 1 : 0;
+             if (n6 != 0) {
+                 GameState.void_c((int)101);
+                 var_int_a = 31;
+@@ -1112,7 +1112,7 @@
+             int n5 = aj;
+             boolean bl = var_boolean_y;
+             boolean bl2 = var_boolean_x;
+-            int n6 = n2;
++            int n6 = n2 ? 1 : 0;
+             int n7 = var_int_q;
+             int n8 = var_int_p;
+             int n9 = n4;
+@@ -1277,7 +1277,7 @@
+                     object2 = object;
+                     n6 = n7;
+                 }
+-                var_b_b = object2;
++                var_b_b = (Entity)object2;
+                 var_boolean_j = false;
+                 var_boolean_g = false;
+                 var_boolean_h = false;
+@@ -1302,10 +1302,10 @@
+                 }
+                 if ((var_int_arr_g = var_b_g.int_arr_a((boolean)true)) == null) {
+                     object = var_java_util_Vector_b.elements();
+-                    while (object.hasMoreElements()) {
++                    while (((Enumeration)object).hasMoreElements()) {
+                         int[] nArray;
+                         boolean bl;
+-                        int[][] nArray2 = (int[][])object.nextElement();
++                        int[][] nArray2 = (int[][])((Enumeration)object).nextElement();
+                         int[] nArray3 = GameState.int_arr_a((int[][])nArray2);
+                         int[] nArray4 = GameState.b((int[][])nArray2);
+                         n3 = nArray3[0] == 7 && nArray3[1] == 2 ? 1 : 0;
+@@ -1613,26 +1613,26 @@
+             return GameState.int_e() + GameState.var_b_g.var_ad_a.c;
+         }
+         if (GameState.var_b_g.var_byte_arr_a[1] == 2) {
+-            return GameState.int_e() + GameState.var_b_g.var_ad_a.c + ad.var_int_arr_a[5] + (var_int_f > 0 ? 5 : 6);
++            return GameState.int_e() + GameState.var_b_g.var_ad_a.c + PathNode.var_int_arr_a[5] + (var_int_f > 0 ? 5 : 6);
+         }
+         if (GameState.var_b_g.var_byte_arr_a[1] == 4) {
+             return GameState.int_e() + GameState.var_b_g.var_ad_a.c - 1;
+         }
+-        return GameState.int_e() + GameState.var_b_g.var_ad_a.c - ad.var_int_arr_a[5] - (var_int_f > 0 ? 6 : 7);
++        return GameState.int_e() + GameState.var_b_g.var_ad_a.c - PathNode.var_int_arr_a[5] - (var_int_f > 0 ? 6 : 7);
+     }
+ 
+     public static int int_b() {
+         int n2 = -(GameState.var_b_g.d >> 10);
+         if (GameState.var_b_g.var_byte_arr_a[1] == 0) {
+-            return GameState.int_f() + GameState.var_b_g.var_ad_a.d - ad.var_int_arr_a[5] * 3 / 2 - (var_int_f > 0 ? 2 : 0) + n2;
++            return GameState.int_f() + GameState.var_b_g.var_ad_a.d - PathNode.var_int_arr_a[5] * 3 / 2 - (var_int_f > 0 ? 2 : 0) + n2;
+         }
+         if (GameState.var_b_g.var_byte_arr_a[1] == 2) {
+-            return GameState.int_f() + GameState.var_b_g.var_ad_a.d - ad.var_int_arr_a[5] * 3 / 2 + n2;
++            return GameState.int_f() + GameState.var_b_g.var_ad_a.d - PathNode.var_int_arr_a[5] * 3 / 2 + n2;
+         }
+         if (GameState.var_b_g.var_byte_arr_a[1] == 4) {
+-            return GameState.int_f() + GameState.var_b_g.var_ad_a.d - ad.var_int_arr_a[5] * 3 / 2 - (var_int_f > 0 ? 2 : 0) + n2;
+-        }
+-        return GameState.int_f() + GameState.var_b_g.var_ad_a.d - ad.var_int_arr_a[5] * 3 / 2 + n2;
++            return GameState.int_f() + GameState.var_b_g.var_ad_a.d - PathNode.var_int_arr_a[5] * 3 / 2 - (var_int_f > 0 ? 2 : 0) + n2;
++        }
++        return GameState.int_f() + GameState.var_b_g.var_ad_a.d - PathNode.var_int_arr_a[5] * 3 / 2 + n2;
+     }
+ 
+     public static int int_c() {
+@@ -1640,26 +1640,26 @@
+             return GameState.int_e() + GameState.var_b_g.var_ad_a.c;
+         }
+         if (GameState.var_b_g.var_byte_arr_a[1] == 2) {
+-            return GameState.int_e() + GameState.var_b_g.var_ad_a.c - ad.var_int_arr_a[4] / 4 + (var_int_f > 0 ? 5 : 6);
++            return GameState.int_e() + GameState.var_b_g.var_ad_a.c - PathNode.var_int_arr_a[4] / 4 + (var_int_f > 0 ? 5 : 6);
+         }
+         if (GameState.var_b_g.var_byte_arr_a[1] == 4) {
+             return GameState.int_e() + GameState.var_b_g.var_ad_a.c - 1;
+         }
+-        return GameState.int_e() + GameState.var_b_g.var_ad_a.c + ad.var_int_arr_a[4] / 4 - (var_int_f > 0 ? 6 : 7);
++        return GameState.int_e() + GameState.var_b_g.var_ad_a.c + PathNode.var_int_arr_a[4] / 4 - (var_int_f > 0 ? 6 : 7);
+     }
+ 
+     public static int int_d() {
+         int n2 = -(GameState.var_b_g.d >> 10);
+         if (GameState.var_b_g.var_byte_arr_a[1] == 0) {
+-            return GameState.int_f() + GameState.var_b_g.var_ad_a.d - ad.var_int_arr_a[5] / 2 - (var_int_f > 0 ? 2 : 0) + n2;
++            return GameState.int_f() + GameState.var_b_g.var_ad_a.d - PathNode.var_int_arr_a[5] / 2 - (var_int_f > 0 ? 2 : 0) + n2;
+         }
+         if (GameState.var_b_g.var_byte_arr_a[1] == 2) {
+-            return GameState.int_f() + GameState.var_b_g.var_ad_a.d - ad.var_int_arr_a[5] / 2 + n2;
++            return GameState.int_f() + GameState.var_b_g.var_ad_a.d - PathNode.var_int_arr_a[5] / 2 + n2;
+         }
+         if (GameState.var_b_g.var_byte_arr_a[1] == 4) {
+-            return GameState.int_f() + GameState.var_b_g.var_ad_a.d - ad.var_int_arr_a[5] / 2 - (var_int_f > 0 ? 2 : 0) + n2;
+-        }
+-        return GameState.int_f() + GameState.var_b_g.var_ad_a.d - ad.var_int_arr_a[5] / 2 + n2;
++            return GameState.int_f() + GameState.var_b_g.var_ad_a.d - PathNode.var_int_arr_a[5] / 2 - (var_int_f > 0 ? 2 : 0) + n2;
++        }
++        return GameState.int_f() + GameState.var_b_g.var_ad_a.d - PathNode.var_int_arr_a[5] / 2 + n2;
+     }
+ 
+     private static byte byte_b(int n2, int n3, int n4, int n5) {
+@@ -1756,6 +1756,10 @@
+      * Unable to fully structure code
+      */
+     public static void void_b(int var0) {
++        int var1_1, var3_3, var4_4, var5_5, v1;
++        boolean var2_2;
++        int[][] v0;
++        Entity var5_6;
+         GameState.var_int_a = 0;
+         var1_1 = Engine.var_int_a;
+         var2_2 = GameState.boolean_a();
+@@ -1910,19 +1914,18 @@
+             }
+             case 103: {
+                 var3_3 = var0;
++                dispatch: {
+                 switch (GameState.au) {
+                     case 0: {
+                         if (!GameState.var_b_n.var_ad_a.boolean_b()) break;
+-                        if (GameState.var_b_n.var_int_a != 1) ** GOTO lbl142
+-                        GameState.w((int)GameState.S);
+-                        GameState.au = -1;
+-                        GameState.var_b_n = null;
+-                        GameState.var_boolean_q = false;
+-                        v1 = 101;
+-                        ** GOTO lbl231
+-lbl142:
+-                        // 1 sources
+-
++                        if (GameState.var_b_n.var_int_a == 1) {
++                            GameState.w((int)GameState.S);
++                            GameState.au = -1;
++                            GameState.var_b_n = null;
++                            GameState.var_boolean_q = false;
++                            v1 = 101;
++                            break dispatch;
++                        }
+                         ++GameState.au;
+                         GameState.at = -1;
+                         GameState.ap = 0xFFFFFF;
+@@ -1938,9 +1941,9 @@
+                         if (GameState.ao == 3 && (GameState.at += var0) > 200) {
+                             if (GameState.var_short_arr_a[22] == 0) {
+                                 for (var4_4 = 0; var4_4 < GameState.var_short_arr_a.length; ++var4_4) {
+-                                    var5_5 = GameState.boolean_k((int)var4_4);
+-                                    var0 = (int)GameState.boolean_l((int)var4_4);
+-                                    var1_1 = (int)GameState.boolean_m((int)var4_4);
++                                    var5_5 = GameState.boolean_k((int)var4_4) ? 1 : 0;
++                                    var0 = (GameState.boolean_l((int)var4_4) ? 1 : 0);
++                                    var1_1 = (GameState.boolean_m((int)var4_4) ? 1 : 0);
+                                     if (GameState.var_short_arr_a[var4_4] <= 0 || var5_5 == 0 && var0 == 0 && var1_1 == 0) continue;
+                                     if (var5_5 != 0) {
+                                         GameState.var_short_arr_a[4] = (short)(GameState.var_short_arr_a[4] + GameState.var_short_arr_a[var4_4]);
+@@ -1960,7 +1963,7 @@
+                                     GameState.var_byte_g = 0;
+                                 }
+                             }
+-                            GameState.var_java_util_Hashtable_b = new Hashtable<K, V>();
++                            GameState.var_java_util_Hashtable_b = new Hashtable();
+                             if (GameState.var_b_n.g == 15) {
+                                 var4_4 = AssetTable.var_short_arr_arr_b[GameState.var_byte_f][0];
+                                 var5_5 = AssetTable.var_short_arr_arr_b[GameState.var_byte_f][2];
+@@ -1980,7 +1983,7 @@
+                             break;
+                         }
+                         if (GameState.ao == 3) break;
+-                        ** GOTO lbl220
++                        GameState.w();
+                     }
+                     case 2: {
+                         for (var4_4 = 0; var4_4 < GameState.var_y_a.var_int_a; ++var4_4) {
+@@ -2000,7 +2003,10 @@
+                         break;
+                     }
+                     case 3: {
+-                        if (GameState.ao != 0) ** GOTO lbl220
++                        if (GameState.ao != 0) {
++                            GameState.w();
++                            break;
++                        }
+                         if (!GameState.var_b_n.var_ad_a.boolean_b()) break;
+                         GameState.var_b_n.var_ad_a.a((int)0, (boolean)true);
+                         GameState.au = -1;
+@@ -2010,11 +2016,7 @@
+                         GameState.var_b_g.i((int)4);
+                         GameState.ap = 0;
+                         v1 = 101;
+-                        ** GOTO lbl231
+-lbl220:
+-                        // 2 sources
+-
+-                        GameState.w();
++                        break dispatch;
+                     }
+                 }
+                 if (GameState.var_int_m != -1) {
+@@ -2028,9 +2030,7 @@
+                 GameState.x();
+                 GameState.b((boolean)false);
+                 v1 = 0;
+-lbl231:
+-                // 3 sources
+-
++                }
+                 GameState.var_int_a = v1;
+                 break;
+             }
+@@ -2046,7 +2046,7 @@
+                 GameState.w();
+             }
+         }
+-        var3_3 = (int)GameState.boolean_a();
++        var3_3 = GameState.boolean_a() ? 1 : 0;
+         if (var2_2 && var3_3 == 0) {
+             HashUtil.a((Object)AssetConstants.c, (boolean)false);
+             HashUtil.a((Object)AssetConstants.b, (boolean)false);
+@@ -2550,10 +2550,10 @@
+             var_ad_arr_a[0].a((int)(var_byte_a << 1), (boolean)false);
+             var_ad_arr_a[1].a((int)((var_byte_a << 1) + 1), (boolean)false);
+             var_ad_arr_a[0].void_a();
+-            var_int_w = ad.var_int_arr_a[3];
++            var_int_w = PathNode.var_int_arr_a[3];
+             var_ad_arr_a[1].void_a();
+-            var_int_v = ad.var_int_arr_a[2];
+-            var_int_w = Math.max((int)var_int_w, (int)ad.var_int_arr_a[3]);
++            var_int_v = PathNode.var_int_arr_a[2];
++            var_int_w = Math.max((int)var_int_w, (int)PathNode.var_int_arr_a[3]);
+             var_int_x = var_int_v / 24 + 1;
+             var_int_y = var_int_x * 24;
+             var_int_z = var_int_w / 24 + 1;
+@@ -3327,7 +3327,7 @@
+             string = ResourceManager.java_lang_String_a((int)570360953);
+         }
+         if (string != null) {
+-            return ac.a((String)ResourceManager.java_lang_String_a((int)570360991), (String[])new String[]{string});
++            return TextFormat.a((String)ResourceManager.java_lang_String_a((int)570360991), (String[])new String[]{string});
+         }
+         return null;
+     }
+@@ -3351,7 +3351,7 @@
+         } else if (n2 == 570360315) {
+             stringArray = new String[]{ResourceManager.java_lang_String_a((int)n3)};
+         }
+-        String string2 = stringArray == null ? string : ac.a((String)string, stringArray);
++        String string2 = stringArray == null ? string : TextFormat.a((String)string, stringArray);
+         if (n2 == 570360708) {
+             string2 = string2 + ResourceManager.java_lang_String_a((int)570360375);
+             string2 = string2 + ResourceManager.java_lang_String_a((int)570360803);
+@@ -3579,7 +3579,8 @@
+         String string = ResourceManager.java_lang_String_a((int)AssetTable.var_int_arr_arr_a[var_byte_a][(var_int_B << 2) + 2]);
+         Engine.var_ae_a.a((Graphics)graphics, (String)string, (int)(DisplayManager.var_int_b / 2), (int)n6, (int)65);
+         n2 = AssetTable.var_int_arr_arr_a[var_byte_a][(var_int_B << 2) + 3];
+-        if ((n2 == 28 || n2 == 3 ? var_p_arr_c[0] : (n2 == 1 || n2 == 2 || n2 == 7 || n2 == 10 ? var_p_arr_c[1] : (n2 == 25 || n2 == 23 || n2 == 32 ? var_p_arr_c[2] : (n2 == 0 || n2 == 5 || n2 == 33 ? var_p_arr_c[3] : (p2 = n2 == 34 || n2 == 4 || n2 == 29 ? var_p_arr_c[4] : null))))) != null) {
++        p2 = n2 == 28 || n2 == 3 ? var_p_arr_c[0] : (n2 == 1 || n2 == 2 || n2 == 7 || n2 == 10 ? var_p_arr_c[1] : (n2 == 25 || n2 == 23 || n2 == 32 ? var_p_arr_c[2] : (n2 == 0 || n2 == 5 || n2 == 33 ? var_p_arr_c[3] : (n2 == 34 || n2 == 4 || n2 == 29 ? var_p_arr_c[4] : null))));
++        if (p2 != null) {
+             p2.b((Graphics)graphics, (int)(DisplayManager.var_int_b / 2 - Engine.var_ae_a.a((String)string) / 2 - 5), (int)(105 + var_int_A + 19 + 3), (int)40);
+         }
+         if ((n3 = 105 + var_int_A + 19 + Engine.var_ae_a.a()) > DisplayManager.var_int_a) {
+@@ -3855,8 +3856,8 @@
+             for (n6 = 0; n6 < by; ++n6) {
+                 n4 = dataInputStream.readShort();
+                 n3 = dataInputStream.readInt();
+-                byte by2 = dataInputStream.readBoolean();
+-                int n7 = dataInputStream.readBoolean();
++                int by2 = dataInputStream.readBoolean() ? 1 : 0;
++                int n7 = dataInputStream.readBoolean() ? 1 : 0;
+                 int n8 = dataInputStream.readInt();
+                 boolean bl = dataInputStream.readBoolean();
+                 byte by3 = dataInputStream.readByte();
+@@ -3886,7 +3887,7 @@
+                 object = (Object)nArrayArray;
+                 nArrayArray[0] = GameState.a(vector2);
+                 for (n3 = 0; n3 < n8; ++n3) {
+-                    object[n3 + 1] = GameState.b((DataInputStream)dataInputStream);
++                    ((int[][])object)[n3 + 1] = GameState.b((DataInputStream)dataInputStream);
+                 }
+                 n3 = 1;
+                 if (n7 != 0) {
+@@ -3901,7 +3902,7 @@
+                     }
+                 }
+                 if (n3 == 0) continue;
+-                vector.addElement(object);
++                vector.addElement((int[][])object);
+             }
+             dataInputStream.close();
+         }
+@@ -3917,7 +3918,7 @@
+                 n4 = var_int_arr_arr_arr_a[i2][0][0];
+                 for (n3 = 0; n3 < var_java_util_Vector_b.size(); ++n3) {
+                     object = (int[][])var_java_util_Vector_b.elementAt((int)n3);
+-                    if (n4 != object[0][0]) continue;
++                    if (n4 != ((int[][])object)[0][0]) continue;
+                     bl = false;
+                     break;
+                 }
+@@ -3958,7 +3959,7 @@
+             for (int i2 = 0; i2 < n5; ++i2) {
+                 int n6 = dataInputStream.readShort();
+                 int n7 = dataInputStream.readInt();
+-                byte by = dataInputStream.readBoolean();
++                boolean by = dataInputStream.readBoolean();
+                 boolean bl = dataInputStream.readBoolean();
+                 int n8 = dataInputStream.readInt();
+                 boolean bl2 = dataInputStream.readBoolean();
+@@ -3971,7 +3972,7 @@
+                 }
+                 Vector<Integer> vector = new Vector<Integer>();
+                 vector.addElement(new Integer((int)n6));
+-                vector.addElement(new Integer((int)(by != 0 ? 1 : 0)));
++                vector.addElement(new Integer((int)(by ? 1 : 0)));
+                 vector.addElement(new Integer((int)(bl ? 1 : 0)));
+                 vector.addElement(new Integer((int)n8));
+                 vector.addElement(new Integer((int)(bl2 ? 1 : 0)));
+@@ -3979,8 +3980,8 @@
+                 vector.addElement(new Integer((int)-1));
+                 vector.addElement(new Integer((int)0));
+                 vector.addElement(new Integer((int)by2));
+-                by = dataInputStream.readByte();
+-                for (n8 = 0; n8 < by; ++n8) {
++                byte dependencyCount = dataInputStream.readByte();
++                for (n8 = 0; n8 < dependencyCount; ++n8) {
+                     vector.addElement(new Integer((int)dataInputStream.readShort()));
+                 }
+                 byte by3 = dataInputStream.readByte();
+@@ -3988,7 +3989,7 @@
+                 int[][] nArrayArray = new int[by3 + 1][];
+                 int[][] nArrayArray2 = nArrayArray;
+                 nArrayArray[0] = GameState.a(vector);
+-                if (bl && by > 0) {
++                if (bl && dependencyCount > 0) {
+                     int n9 = 9;
+                     while (n9 < nArrayArray2[0].length) {
+                         int[] nArray = nArrayArray2[0];
+@@ -4009,7 +4010,7 @@
+         return null;
+     }
+ 
+-    private static int[] b(DataInputStream dataInputStream) {
++    private static int[] b(DataInputStream dataInputStream) throws java.io.IOException {
+         int n2 = dataInputStream.readByte();
+         int[] nArray = new int[AssetTable.var_byte_arr_g[n2] + 1];
+         int[] nArray2 = nArray;
+@@ -4036,7 +4037,7 @@
+             int[][] nArray2 = (int[][])enumeration.nextElement();
+             int[] nArray3 = nArray2[0];
+             int[] nArray4 = nArray3[5] > 0 ? nArray2[nArray3[5]] : null;
+-            Object object = nArray2[nArray3[5] + 1];
++            int[] object = nArray2[nArray3[5] + 1];
+             int[] nArray5 = nArray = nArray3[5] + 2 < nArray2.length ? nArray2[nArray3[5] + 2] : null;
+             if (nArray3[6] != -1) {
+                 nArray3 = object;
+@@ -4167,9 +4168,8 @@
+                     nArray3[6] = -1;
+                 } else if (nArray3[3] != -1) {
+                     Entity b3 = (Entity)var_java_util_Hashtable_a.get((Object)new Integer((int)nArray3[3]));
+-                    object = (Object)b3;
+                     if (b3 != null) {
+-                        object.var_int_arr_arr_arr_a[0] = null;
++                        b3.var_int_arr_arr_arr_a[0] = null;
+                     }
+                 }
+                 if (n5 > 0) {
+@@ -4191,7 +4191,7 @@
+             }
+         }
+         if (var_b_a != null && !var_boolean_u) {
+-            GameState.void_a(null);
++            GameState.void_a((int[][])null);
+         }
+         if (var_b_f != null && !var_boolean_v && (StringBufferUtil.boolean_b((int)0x400000) || StringBufferUtil.boolean_b((int)16))) {
+             if (!var_b_f.boolean_a()) {
+@@ -4247,9 +4247,9 @@
+         }
+         try {
+             var_d_a = new BitSetUtil(null, (int)n2, (int)n3, (int)0, (int)0);
+-            Hashtable<Short, d> hashtable = new Hashtable<Short, d>();
++            Hashtable<Short, BitSetUtil> hashtable = new Hashtable<Short, BitSetUtil>();
+             hashtable.put(new Short((short)((short)(n2 * var_int_o + n3))), var_d_a);
+-            Vector<d> vector = new Vector<d>();
++            Vector<BitSetUtil> vector = new Vector<BitSetUtil>();
+             for (int i2 = 0; i2 < 100; ++i2) {
+                 if (var_d_a == null) {
+                     return null;
+@@ -4413,7 +4413,7 @@
+             }
+             char[] cArray = object[0];
+             char[] cArray2 = object[1];
+-            object = (Object)object[2];
++            char[] lineLengths = object[2];
+             n3 += 5;
+             for (int i2 = 0; i2 < n6 && n7 < n10; ++n7, ++i2) {
+                 int n11 = 0;
+@@ -4421,7 +4421,7 @@
+                     n11 = var_p_arr_a[n9].int_a();
+                 }
+                 n11 = n2 + (n9 == -1 ? n4 >> 1 : n11 + 5);
+-                Engine.var_ae_a.a((Graphics)graphics, (char[])cArray, (int)cArray2[n7], (int)object[n7], (int)n11, (int)n3, (int)n2, (int)n3, (int)n4, (int)n5, (int)(n9 == -1 ? 17 : 20));
++                Engine.var_ae_a.a((Graphics)graphics, (char[])cArray, (int)cArray2[n7], (int)lineLengths[n7], (int)n11, (int)n3, (int)n2, (int)n3, (int)n4, (int)n5, (int)(n9 == -1 ? 17 : 20));
+                 n3 += Engine.var_ae_a.a();
+             }
+         }
+@@ -4527,7 +4527,7 @@
+             if (nArray[2] == var_int_e) {
+                 return GameState.var_b_g.var_int_arr_a[6] == 0 || var_boolean_l;
+             }
+-            b b2 = GameState.b_a((int)nArray[2]);
++            Entity b2 = GameState.b_a((int)nArray[2]);
+             return b2 == null || b2.var_int_a != 1 || b2.var_int_arr_a[6] <= 0;
+         }
+         if (nArray[1] == 1) {
+@@ -4644,8 +4644,8 @@
+         }
+     }
+ 
+-    private static void a(int[][] object, int[] nArray) {
+-        object = (Object)object[0];
++    private static void a(int[][] script, int[] nArray) {
++        int[] object = script[0];
+         switch (nArray[0]) {
+             case 0: {
+                 GameState.q((int)nArray[1]);
+@@ -4666,7 +4666,7 @@
+                 var_b_k = b2 != null ? b2 : Entity.c((int)0, (int)nArray[2], (int)nArray[3]);
+                 if (nArray[4] == 1) {
+                     var_int_arr_a = (int[])object;
+-                    object[6] = (int[])false;
++                    object[6] = 0;
+                 }
+                 if (nArray[5] == 1) {
+                     aj = 1;
+@@ -4704,15 +4704,15 @@
+                         b4.var_int_arr_arr_a[2] = (int[])object;
+                     }
+                 }
+-                object[6] = (int[])(nArray[6] == 1 ? 0 : -1);
++                object[6] = (nArray[6] == 1 ? 0 : -1);
+                 return;
+             }
+             case 3: {
+                 if (nArray[1] == 0 || nArray[1] == 2) {
+-                    object[6] = (int[])Math.max((int)1, (int)(nArray[2] / 40));
++                    object[6] = Math.max((int)1, (int)(nArray[2] / 40));
+                     return;
+                 }
+-                object[6] = (int[])false;
++                object[6] = 0;
+                 return;
+             }
+             case 4: {
+@@ -4744,11 +4744,11 @@
+             case 6: {
+                 GameState.a((String)ResourceManager.java_lang_String_a((int)nArray[1]), (int)nArray[2], (nArray[3] == 1 ? 1 : 0) != 0);
+                 nArray[4] = 1;
+-                object[6] = (int[])false;
++                object[6] = 0;
+                 return;
+             }
+             case 7: {
+-                object[6] = (int[])false;
++                object[6] = 0;
+                 return;
+             }
+             case 8: {
+@@ -4779,21 +4779,21 @@
+                 } else if (nArray[1] == 1) {
+                     GameState.d((nArray[2] == 1 ? 1 : 0) != 0);
+                 }
+-                object[6] = (int[])(nArray[2] == 1 ? -1 : 0);
++                object[6] = (nArray[2] == 1 ? -1 : 0);
+                 var_int_arr_d = (int[])object;
+                 return;
+             }
+             case 13: {
+                 int n7;
+-                Object object2;
++                int[] object2;
+                 if (nArray[1] == 0) {
+-                    object2 = (Object)new int[]{nArray[2], nArray[3], 0, nArray[5], nArray[6], nArray[4]};
++                    object2 = new int[]{nArray[2], nArray[3], 0, nArray[5], nArray[6], nArray[4]};
+                     n7 = nArray[3];
+                 } else {
+                     object2 = null;
+                     for (int i3 = var_java_util_Vector_c.size() - 1; i3 >= 0; --i3) {
+                         int[] nArray3 = (int[])var_java_util_Vector_c.elementAt((int)i3);
+-                        object = (Object)nArray3;
++                        object = nArray3;
+                         if (nArray3 == null || object[0] != nArray[2]) continue;
+                         object2 = object;
+                     }
+@@ -4809,7 +4809,7 @@
+                     return;
+                 }
+                 if (nArray[1] == 1) {
+-                    object2[2] = (int[])true;
++                    object2[2] = 1;
+                     GameState.b((String)ResourceManager.java_lang_String_a((int)570360157));
+                     return;
+                 }
+@@ -4829,10 +4829,10 @@
+                     stringArray = new String[]{ResourceManager.java_lang_String_a((int)n9)};
+                 }
+                 if (stringArray != null) {
+-                    string = ac.a((String)string, (String[])stringArray);
++                    string = TextFormat.a((String)string, (String[])stringArray);
+                 }
+                 GameState.a((String)string);
+-                object[6] = (int[])false;
++                object[6] = 0;
+                 return;
+             }
+             case 15: {
+@@ -4891,7 +4891,7 @@
+                 var_int_E = nArray[1];
+                 var_int_F = nArray[2];
+                 var_int_G = nArray[3] == 0 ? 3 : nArray[3];
+-                object[6] = (int[])(nArray[4] == 1 ? 0 : -1);
++                object[6] = (nArray[4] == 1 ? 0 : -1);
+                 I = 0;
+                 if (var_int_F == 0) {
+                     if (var_int_E == 0) {
+@@ -4960,10 +4960,10 @@
+                 int n25 = nArray[1];
+                 Integer n26 = (Integer)var_java_util_Hashtable_e.get((Object)new Integer((int)n25));
+                 if (n26 == null) break;
+-                object = GameState.int_arr_arr_a((int)n26.intValue(), (boolean)false);
+-                object[0][5] = 0;
+-                object[0][6] = -1;
+-                object[0][7] = 0;
++                int[][] task = GameState.int_arr_arr_a((int)n26.intValue(), (boolean)false);
++                task[0][5] = 0;
++                task[0][6] = -1;
++                task[0][7] = 0;
+             }
+         }
+     }
+@@ -5164,10 +5164,10 @@
+ 
+     private static void p(int n2) {
+         Object object;
+-        Enumeration<Object> enumeration = var_java_util_Vector_b.elements();
++        Enumeration enumeration = var_java_util_Vector_b.elements();
+         while (enumeration.hasMoreElements()) {
+             object = (int[][])enumeration.nextElement();
+-            if (object[0][0] != n2) continue;
++            if (((int[][])object)[0][0] != n2) continue;
+             var_java_util_Vector_b.removeElement((Object)object);
+             break;
+         }
+@@ -5177,7 +5177,7 @@
+             object = (Object)b2;
+             int[][] nArray = b2.var_int_arr_arr_arr_a[0];
+             if (nArray == null || nArray[0][0] != n2) continue;
+-            object.var_int_arr_arr_arr_a[0] = null;
++            b2.var_int_arr_arr_arr_a[0] = null;
+         }
+     }
+ 
+@@ -5359,7 +5359,7 @@
+                 n4 = MapData.var_short_arr_arr_a[b3.var_ad_a.var_int_a][0];
+                 if (n4 == 1) {
+                     b3.var_ad_a.void_a();
+-                    if (ad.var_int_arr_a[0] == Integer.MAX_VALUE) continue;
++                    if (PathNode.var_int_arr_a[0] == Integer.MAX_VALUE) continue;
+                 }
+                 b3.var_ad_a.b((int)Rng.a((int)0, (int)(n4 - 1)));
+                 b3.c((int)AssetTable.var_byte_arr_arr_d[n5][1], (int)AssetTable.var_byte_arr_arr_d[n5][2]);
+@@ -5475,7 +5475,7 @@
+                         n12 = i7;
+                         break;
+                     }
+-                    b b6 = GameState.b_a((int)n5, (int)var_int_m, (int)AssetTable.var_short_arr_arr_a[i6][3], (int)AssetTable.var_short_arr_arr_a[i6][2]);
++                    Entity b6 = GameState.b_a((int)n5, (int)var_int_m, (int)AssetTable.var_short_arr_arr_a[i6][3], (int)AssetTable.var_short_arr_arr_a[i6][2]);
+                     b6.var_boolean_arr_a[0] = true;
+                     b6.h = n12;
+                     GameState.a((Entity)b6, (boolean)false);
+@@ -5670,9 +5670,9 @@
+         if (n4) {
+             return;
+         }
+-        n4 = n2 * 6;
+-        if (n4 != -1) {
+-            String string = ResourceManager.java_lang_String_a((int)AssetTable.var_int_arr_d[n4]);
++        int itemOffset = n2 * 6;
++        if (itemOffset != -1) {
++            String string = ResourceManager.java_lang_String_a((int)AssetTable.var_int_arr_d[itemOffset]);
+             if (n3 > 1) {
+                 string = string + "(" + n3 + ")";
+             }
+@@ -5680,13 +5680,13 @@
+         }
+         for (int i2 = 0; i2 < var_java_util_Vector_c.size(); ++i2) {
+             int n6;
+-            Object[] objectArray = (int[])var_java_util_Vector_c.elementAt((int)i2);
++            int[] objectArray = (int[])var_java_util_Vector_c.elementAt((int)i2);
+             if (objectArray[3] != n2) continue;
+             int n7 = n6 = objectArray[4];
+             n6 = var_short_arr_a[n2];
+             String string = n6 + "/" + n7;
+-            objectArray = (Object[])new Object[]{string, new Boolean((n6 >= n7 ? 1 : 0) != 0)};
+-            var_java_util_Vector_e.addElement(objectArray);
++            Object[] notification = new Object[]{string, Boolean.valueOf(n6 >= n7)};
++            var_java_util_Vector_e.addElement(notification);
+         }
+     }
+ 
+@@ -6049,7 +6049,7 @@
+                 if (var_short_arr_d[n10] > 0) {
+                     String string2 = ResourceManager.java_lang_String_a((int)AssetTable.var_int_arr_d[n10 * 6]);
+                     n9 = var_byte_arr_c[n8];
+-                    GameState.a((String)ac.a((String)string, (String[])new String[]{string2, "" + n9}), (int)var_int_e, (boolean)true);
++                    GameState.a((String)TextFormat.a((String)string, (String[])new String[]{string2, "" + n9}), (int)var_int_e, (boolean)true);
+                     return;
+                 }
+                 GameState.a((String)ResourceManager.java_lang_String_a((int)570360776), (int)var_int_e, (boolean)true);
+@@ -6093,8 +6093,8 @@
+         }
+     }
+ 
+-    private static boolean boolean_a(int n2, boolean n3) {
+-        for (n3 = 0; n3 < AssetTable.var_short_arr_arr_d[n2].length; ++n3) {
++    private static boolean boolean_a(int n2, boolean unused) {
++        for (int n3 = 0; n3 < AssetTable.var_short_arr_arr_d[n2].length; ++n3) {
+             short s2 = AssetTable.var_short_arr_arr_d[n2][n3];
+             if (var_short_arr_a[s2] != 0 || GameState.boolean_j((int)s2) || var_short_arr_f[s2] != 0) continue;
+             return false;
+@@ -6172,43 +6172,28 @@
+      * Unable to fully structure code
+      */
+     private static void t() {
+-        block7: {
+-            block9: {
+-                block10: {
+-                    block8: {
+-                        if (HashUtil.var_boolean_a && Rect.a((Rect)GameState.var_e_h, (int)HashUtil.var_int_a, (int)HashUtil.var_int_b)) {
+-                            var0 = (HashUtil.var_int_b - GameState.var_e_h.b) / Engine.var_ae_a.a();
+-                            if (var0 == GameState.av) {
+-                                StringBufferUtil.void_b((int)0x1000000);
+-                                StringBufferUtil.void_a((int)0x1000000);
+-                            } else {
+-                                GameState.av = var0;
+-                            }
+-                        }
+-                        var0 = StringBufferUtil.boolean_b((int)0x200000);
+-                        var1_1 = StringBufferUtil.boolean_b((int)0x1000000);
+-                        if (var0 != 0) {
+-                            GameState.var_int_a = 101;
+-                            return;
+-                        }
+-                        if (!var1_1 && !StringBufferUtil.boolean_b((int)16)) break block7;
+-                        if (GameState.var_byte_a != 1) break block8;
+-                        GameState.var_byte_f = GameState.av == 0 ? 0 : (byte)2;
+-                        break block9;
+-                    }
+-                    if (GameState.var_byte_a != 0) break block10;
+-                    if (GameState.av == 0) ** GOTO lbl-1000
+-                    GameState.var_byte_f = (byte)2;
+-                    break block9;
+-                }
+-                if (GameState.av == 0) {
+-                    GameState.var_byte_f = 0;
+-                } else lbl-1000:
+-                // 2 sources
+-
+-                {
+-                    GameState.var_byte_f = 1;
+-                }
++        if (HashUtil.var_boolean_a && Rect.a((Rect)GameState.var_e_h, (int)HashUtil.var_int_a, (int)HashUtil.var_int_b)) {
++            int selectedRow = (HashUtil.var_int_b - GameState.var_e_h.b) / Engine.var_ae_a.a();
++            if (selectedRow == GameState.av) {
++                StringBufferUtil.void_b((int)0x1000000);
++                StringBufferUtil.void_a((int)0x1000000);
++            } else {
++                GameState.av = selectedRow;
++            }
++        }
++        boolean backPressed = StringBufferUtil.boolean_b((int)0x200000);
++        boolean firePressed = StringBufferUtil.boolean_b((int)0x1000000);
++        if (backPressed) {
++            GameState.var_int_a = 101;
++            return;
++        }
++        if (firePressed || StringBufferUtil.boolean_b((int)16)) {
++            if (GameState.var_byte_a == 1) {
++                GameState.var_byte_f = GameState.av == 0 ? (byte)0 : (byte)2;
++            } else if (GameState.var_byte_a == 0) {
++                GameState.var_byte_f = GameState.av == 0 ? (byte)1 : (byte)2;
++            } else {
++                GameState.var_byte_f = GameState.av == 0 ? (byte)0 : (byte)1;
+             }
+             GameState.e((Entity)GameState.var_b_n);
+             return;
+@@ -6390,7 +6375,7 @@
+         try {
+             int n3;
+             Vector vector;
+-            Enumeration<Object> enumeration;
++            Enumeration enumeration;
+             ByteArrayOutputStream byteArrayOutputStream = new ByteArrayOutputStream();
+             DataOutputStream dataOutputStream = new DataOutputStream((OutputStream)byteArrayOutputStream);
+             dataOutputStream.writeByte((int)ak);
+@@ -6429,26 +6414,26 @@
+             dataOutputStream.writeByte((int)var_byte_g);
+             dataOutputStream.writeByte((int)var_java_util_Hashtable_d.size());
+             Object object = var_java_util_Hashtable_d.keys();
+-            while (object.hasMoreElements()) {
+-                enumeration = (Integer)object.nextElement();
+-                vector = (Integer)var_java_util_Hashtable_d.get((Object)enumeration);
+-                dataOutputStream.writeInt((int)((Integer)((Object)enumeration)).intValue());
+-                dataOutputStream.writeInt((int)((Integer)((Object)vector)).intValue());
++            while (((Enumeration)object).hasMoreElements()) {
++                Integer key = (Integer)((Enumeration)object).nextElement();
++                Integer value = (Integer)var_java_util_Hashtable_d.get(key);
++                dataOutputStream.writeInt((int)key.intValue());
++                dataOutputStream.writeInt((int)value.intValue());
+             }
+             dataOutputStream.writeByte((int)var_java_util_Hashtable_c.size());
+             enumeration = var_java_util_Hashtable_c.keys();
+             while (enumeration.hasMoreElements()) {
+-                vector = (Integer)enumeration.nextElement();
+-                object = (Object)((int[])var_java_util_Hashtable_c.get((Object)vector));
+-                dataOutputStream.writeInt((int)((Integer)((Object)vector)).intValue());
++                Integer key = (Integer)enumeration.nextElement();
++                object = (Object)((int[])var_java_util_Hashtable_c.get(key));
++                dataOutputStream.writeInt((int)key.intValue());
+                 GameState.a((int[])object, (DataOutputStream)dataOutputStream);
+             }
+             dataOutputStream.writeByte((int)var_java_util_Hashtable_f.size());
+             enumeration = var_java_util_Hashtable_f.keys();
+             while (enumeration.hasMoreElements()) {
+-                vector = (Integer)enumeration.nextElement();
+-                object = (Vector)var_java_util_Hashtable_f.get((Object)vector);
+-                dataOutputStream.writeByte((int)((Integer)((Object)vector)).intValue());
++                Integer key = (Integer)enumeration.nextElement();
++                object = (Vector)var_java_util_Hashtable_f.get(key);
++                dataOutputStream.writeByte((int)key.intValue());
+                 dataOutputStream.writeByte((int)((Vector)object).size());
+                 for (n3 = 0; n3 < ((Vector)object).size(); ++n3) {
+                     GameState.a((short[])((short[])((Vector)object).elementAt((int)n3)), (DataOutputStream)dataOutputStream);
+@@ -6457,9 +6442,9 @@
+             dataOutputStream.writeByte((int)var_java_util_Hashtable_b.size());
+             enumeration = var_java_util_Hashtable_b.keys();
+             while (enumeration.hasMoreElements()) {
+-                vector = (Integer)enumeration.nextElement();
+-                object = (Vector)var_java_util_Hashtable_b.get((Object)vector);
+-                dataOutputStream.writeByte((int)((Integer)((Object)vector)).intValue());
++                Integer key = (Integer)enumeration.nextElement();
++                object = (Vector)var_java_util_Hashtable_b.get(key);
++                dataOutputStream.writeByte((int)key.intValue());
+                 dataOutputStream.writeByte((int)((Vector)object).size());
+                 for (n3 = 0; n3 < ((Vector)object).size(); ++n3) {
+                     GameState.a((int[])((int[])((Vector)object).elementAt((int)n3)), (DataOutputStream)dataOutputStream);
+@@ -6505,8 +6490,8 @@
+             } else {
+                 vector = new Vector();
+                 object = var_java_util_Hashtable_a.elements();
+-                while (object.hasMoreElements()) {
+-                    Entity b2 = (Entity)object.nextElement();
++                while (((Enumeration)object).hasMoreElements()) {
++                    Entity b2 = (Entity)((Enumeration)object).nextElement();
+                     if (b2.var_int_arr_a[4] != var_int_e) continue;
+                     vector.addElement(b2);
+                 }
+@@ -6514,8 +6499,8 @@
+                 dataOutputStream.writeByte((int)vector.size());
+             }
+             while (enumeration.hasMoreElements()) {
+-                vector = (Entity)enumeration.nextElement();
+-                ((OutputStream)dataOutputStream).write((byte[])((Entity)((Object)vector)).byte_arr_a());
++                Entity entity = (Entity)enumeration.nextElement();
++                dataOutputStream.write(entity.byte_arr_a());
+             }
+             dataOutputStream.writeByte((int)var_java_util_Hashtable_g.size());
+             enumeration = var_java_util_Hashtable_g.keys();
+@@ -6774,12 +6759,12 @@
+             } else if (n2 == var_int_m) {
+                 GameState.a((Entity)b2, (boolean)true);
+             }
+-            Vector<b> vector = (Vector<b>)var_java_util_Hashtable_g.get((Object)new Integer((int)b2.var_byte_arr_a[0]));
++            Vector<Entity> vector = (Vector<Entity>)var_java_util_Hashtable_g.get((Object)new Integer((int)b2.var_byte_arr_a[0]));
+             if (vector != null) {
+                 vector.removeElement((Object)b2);
+             }
+             if ((vector = (Vector)var_java_util_Hashtable_g.get((Object)new Integer((int)n2))) == null) {
+-                vector = new Vector<b>();
++                vector = new Vector<Entity>();
+                 var_java_util_Hashtable_g.put(new Integer((int)n2), vector);
+             }
+             vector.addElement(b2);
+@@ -7119,7 +7104,7 @@
+                 GameState.a((Entity)b3, (boolean)false);
+                 return;
+             }
+-            b b4 = GameState.b_a((int)s2, (int)var_int_m, (int)b2.int_a(), (int)(b2.int_b() - 1));
++            Entity b4 = GameState.b_a((int)s2, (int)var_int_m, (int)b2.int_a(), (int)(b2.int_b() - 1));
+             b4.var_boolean_arr_a[0] = true;
+             b4.h = i2;
+             GameState.a((Entity)b4, (boolean)false);
+@@ -7218,7 +7203,7 @@
+         return bl;
+     }
+ 
+-    public static void a(boolean[] blArray, DataOutputStream dataOutputStream) {
++    public static void a(boolean[] blArray, DataOutputStream dataOutputStream) throws java.io.IOException {
+         if (blArray == null) {
+             dataOutputStream.writeShort((int)0);
+             return;
+@@ -7229,7 +7214,7 @@
+         }
+     }
+ 
+-    public static void a(byte[] byArray, DataOutputStream dataOutputStream) {
++    public static void a(byte[] byArray, DataOutputStream dataOutputStream) throws java.io.IOException {
+         if (byArray == null) {
+             dataOutputStream.writeShort((int)0);
+             return;
+@@ -7238,7 +7223,7 @@
+         ((OutputStream)dataOutputStream).write((byte[])byArray);
+     }
+ 
+-    private static void a(short[] sArray, DataOutputStream dataOutputStream) {
++    private static void a(short[] sArray, DataOutputStream dataOutputStream) throws java.io.IOException {
+         if (sArray == null) {
+             dataOutputStream.writeShort((int)0);
+             return;
+@@ -7249,7 +7234,7 @@
+         }
+     }
+ 
+-    public static void a(int[] nArray, DataOutputStream dataOutputStream) {
++    public static void a(int[] nArray, DataOutputStream dataOutputStream) throws java.io.IOException {
+         if (nArray == null) {
+             dataOutputStream.writeShort((int)0);
+             return;
+@@ -7260,11 +7245,11 @@
+         }
+     }
+ 
+-    public static byte[] byte_arr_a(DataInputStream dataInputStream) {
+-        return ab.a((DataInputStream)dataInputStream, (int)dataInputStream.readShort());
+-    }
+-
+-    private static short[] short_arr_a(DataInputStream dataInputStream) {
++    public static byte[] byte_arr_a(DataInputStream dataInputStream) throws java.io.IOException {
++        return StreamIO.a((DataInputStream)dataInputStream, (int)dataInputStream.readShort());
++    }
++
++    private static short[] short_arr_a(DataInputStream dataInputStream) throws java.io.IOException {
+         short[] sArray = new short[dataInputStream.readShort()];
+         for (int i2 = 0; i2 < sArray.length; ++i2) {
+             sArray[i2] = dataInputStream.readShort();
+@@ -7272,7 +7257,7 @@
+         return sArray;
+     }
+ 
+-    public static int[] int_arr_a(DataInputStream dataInputStream) {
++    public static int[] int_arr_a(DataInputStream dataInputStream) throws java.io.IOException {
+         int n2 = dataInputStream.readShort();
+         int[] nArray = new int[n2];
+         for (int i2 = 0; i2 < n2; ++i2) {
+@@ -7281,7 +7266,7 @@
+         return nArray;
+     }
+ 
+-    public static int[][] int_arr_arr_a(DataInputStream dataInputStream) {
++    public static int[][] int_arr_arr_a(DataInputStream dataInputStream) throws java.io.IOException {
+         int[][] nArrayArray = new int[dataInputStream.readShort()][];
+         for (int i2 = 0; i2 < nArrayArray.length; ++i2) {
+             int n2 = dataInputStream.readShort();
+@@ -7294,7 +7279,7 @@
+         return nArrayArray;
+     }
+ 
+-    public static boolean[] boolean_arr_a(DataInputStream dataInputStream) {
++    public static boolean[] boolean_arr_a(DataInputStream dataInputStream) throws java.io.IOException {
+         boolean[] blArray = new boolean[dataInputStream.readShort()];
+         for (int i2 = 0; i2 < blArray.length; ++i2) {
+             blArray[i2] = dataInputStream.readBoolean();
+@@ -7302,7 +7287,7 @@
+         return blArray;
+     }
+ 
+-    public static void a(int[][] nArray, DataOutputStream dataOutputStream) {
++    public static void a(int[][] nArray, DataOutputStream dataOutputStream) throws java.io.IOException {
+         if (nArray == null) {
+             dataOutputStream.writeShort((int)0);
+             return;
+@@ -7353,7 +7338,7 @@
+         int n9;
+         int n10;
+         int n11;
+-        void var2_10;
++        int var2_10;
+         int n12;
+         int n13;
+         int n14;
+@@ -7362,10 +7347,10 @@
+             n15 = -512;
+             n14 = -512;
+             if (bl) {
+-                int n16 = var_int_arr_c[0] + (DisplayManager.var_int_b << 10);
++                var2_10 = var_int_arr_c[0] + (DisplayManager.var_int_b << 10);
+                 n13 = var_int_arr_c[1] + (DisplayManager.var_int_a << 10) + 147456;
+             } else {
+-                int n17 = (var_int_o / 2 + Rng.a((int)0, (int)(var_int_o + 1))) * 24 << 10;
++                var2_10 = (var_int_o / 2 + Rng.a((int)0, (int)(var_int_o + 1))) * 24 << 10;
+                 n13 = (var_int_n / 2 + 6 + Rng.a((int)0, (int)(var_int_n + 1))) * 24 << 10;
+             }
+             n13 += 73728;
+@@ -7373,21 +7358,21 @@
+             n12 = Rng.a((int)260, (int)290);
+             n15 = SoundBank.b((int)n12);
+             n14 = SoundBank.a((int)n12);
+-            int n18 = Rng.a((int)0, (int)var_int_n) * 24 << 10;
++            var2_10 = Rng.a((int)0, (int)var_int_n) * 24 << 10;
+             n13 = 24 * (var_int_n + 6) << 10;
+         } else {
+             if (bl) {
+-                int n19 = var_int_arr_c[0] + (DisplayManager.var_int_b << 10);
++                var2_10 = var_int_arr_c[0] + (DisplayManager.var_int_b << 10);
+                 n13 = var_int_arr_c[1] + (DisplayManager.var_int_a << 9) + 147456;
+             } else {
+-                int n20 = 24 * var_int_o << 10;
++                var2_10 = 24 * var_int_o << 10;
+                 n13 = Rng.a((int)6, (int)(var_int_n + 6)) * 24 << 10;
+             }
+             n12 = Rng.a((int)170, (int)190);
+             n15 = SoundBank.b((int)n12);
+             n14 = SoundBank.a((int)n12);
+         }
+-        void var2_11 = var2_10 + 73728;
++        int var2_11 = var2_10 + 73728;
+         n12 = n3 == 0 ? 10 : 9;
+         n12 = n2 == 114 || n2 == 116 ? 1 : Rng.a((int)1, (int)n12);
+         int[][] nArrayArray = new int[n12][];
+--- a/SpriteCatalog.java
++++ b/SpriteCatalog.java
+@@ -153,7 +153,7 @@
+             SpriteCatalog.var_b_arr_a[n2] = null;
+         }
+         if (n3 > 0) {
+-            SpriteCatalog.a((b[])var_b_arr_a, (int)0, (int)(n3 - 1), (int)n3);
++            SpriteCatalog.a((Entity[])var_b_arr_a, (int)0, (int)(n3 - 1), (int)n3);
+         }
+     }
+ 
+@@ -164,10 +164,10 @@
+             int n6 = n3 + 1;
+             Entity b3 = bArray[n2];
+             while (true) {
+-                if (++n5 < n4 && bArray[n5].int_a((b)b3) < 0) {
++                if (++n5 < n4 && bArray[n5].int_a((Entity)b3) < 0) {
+                     continue;
+                 }
+-                while (bArray[--n6].int_a((b)b3) > 0) {
++                while (bArray[--n6].int_a((Entity)b3) > 0) {
+                 }
+                 if (n5 < n6) {
+                     b2 = bArray[n5];
+@@ -180,7 +180,7 @@
+             bArray[n2] = bArray[n6];
+             bArray[n6] = b2;
+             if (n2 < n6) {
+-                SpriteCatalog.a((b[])bArray, (int)n2, (int)n6, (int)n4);
++                SpriteCatalog.a((Entity[])bArray, (int)n2, (int)n6, (int)n4);
+             }
+             if (n5 >= n3) break;
+             n2 = n5;
+--- a/ResourceManager.java
++++ b/ResourceManager.java
+@@ -161,7 +161,7 @@
+         return null;
+     }
+ 
+-    public static void a(DataInputStream dataInputStream) {
++    public static void a(DataInputStream dataInputStream) throws IOException {
+         dataInputStream.close();
+     }
+ 
+@@ -221,7 +221,8 @@
+             if (byArray == null) {
+                 object = (Object)ResourceManager.byte_arr_a((int)n2);
+             }
+-            String string = ((V)object).length == 1 && object[0] == false ? "" : new String(object, (String)"UTF-8");
++            byte[] data = (byte[])object;
++            String string = data.length == 1 && data[0] == 0 ? "" : new String(data, "UTF-8");
+             if (var_boolean_b) {
+                 var_java_util_Hashtable_a.remove((Object)n3);
+             } else {
+--- a/Engine.java
++++ b/Engine.java
+@@ -49,7 +49,7 @@
+             int n3 = 0;
+             switch (var_int_a) {
+                 case 25: {
+-                    k.e();
++                    DisplayManager.e();
+                     break;
+                 }
+                 case 32: {
+@@ -78,16 +78,16 @@
+                 case 14: {
+                     if (var_p_arr_a != null && o < var_p_arr_a.length) {
+                         SpriteImage p2 = new SpriteImage((byte[])ResourceManager.byte_arr_a((int)587138108));
+-                        object = Image.createImage((int)k.var_int_b, (int)k.var_int_a);
+-                        stringArray = object.getGraphics();
++                        Image background = Image.createImage((int)DisplayManager.var_int_b, (int)DisplayManager.var_int_a);
++                        Graphics imageGraphics = background.getGraphics();
+                         if (var_p_arr_a[o] != null) {
+-                            var_p_arr_a[o].a((Graphics)stringArray, (int)0, (int)0);
++                            var_p_arr_a[o].a((Graphics)imageGraphics, (int)0, (int)0);
+                         } else {
+-                            stringArray.setColor((int)0);
+-                            stringArray.fillRect((int)0, (int)0, (int)k.var_int_b, (int)k.var_int_a);
+-                        }
+-                        p2.b((Graphics)stringArray, (int)(k.var_int_b >> 1), (int)12, (int)17);
+-                        var_p_f = var_p_a = new SpriteImage((Image)object);
++                            imageGraphics.setColor((int)0);
++                            imageGraphics.fillRect((int)0, (int)0, (int)DisplayManager.var_int_b, (int)DisplayManager.var_int_a);
++                        }
++                        p2.b((Graphics)imageGraphics, (int)(DisplayManager.var_int_b >> 1), (int)12, (int)17);
++                        var_p_f = var_p_a = new SpriteImage(background);
+                         ++o;
+                         break;
+                     }
+@@ -98,15 +98,15 @@
+                     break;
+                 }
+                 case 36: {
+-                    var_java_lang_String_b = k.var_java_lang_String_g;
++                    var_java_lang_String_b = DisplayManager.var_java_lang_String_g;
+                     Engine.var_java_lang_String_arr_a[0] = ResourceManager.java_lang_String_a((int)570360950);
+                     var_int_b = 38;
+                     n2 = 32;
+                     break;
+                 }
+                 case 34: {
+-                    var_java_lang_String_b = k.var_java_lang_String_b;
+-                    Engine.var_java_lang_String_arr_a[0] = k.var_java_lang_String_d;
++                    var_java_lang_String_b = DisplayManager.var_java_lang_String_b;
++                    Engine.var_java_lang_String_arr_a[0] = DisplayManager.var_java_lang_String_d;
+                     var_int_b = 38;
+                     var_int_c = var_int_d;
+                     n2 = 32;
+@@ -117,17 +117,17 @@
+                 GameState.void_a((int)n2);
+                 continue;
+             }
+-            int n5 = k.var_int_a < 250 ? 408 : 432;
++            int n5 = DisplayManager.var_int_a < 250 ? 408 : 432;
+             switch (n2) {
+                 case 4: {
+-                    var_java_lang_Object_arr_a = m.a((int)0, (int)0, (Object[])new Object[]{(Object)ResourceManager.var_int_arr_a, (Object)new int[]{j.a((int)ResourceManager.var_int_arr_a.length), j.a((int)ResourceManager.var_int_arr_a.length), -1, n3}, null}, null);
+-                    Engine.a((int)k.var_int_d, (int)k.var_int_c, (int)0, (int)240);
+-                    var_e_a = Rect.a((int)h.c, (int)(h.d + 5), (int)h.e, (int)(h.f - 10));
++                    var_java_lang_Object_arr_a = EntityFactory.a((int)0, (int)0, (Object[])new Object[]{(Object)ResourceManager.var_int_arr_a, (Object)new int[]{BitMasks.a((int)ResourceManager.var_int_arr_a.length), BitMasks.a((int)ResourceManager.var_int_arr_a.length), -1, n3}, null}, null);
++                    Engine.a((int)DisplayManager.var_int_d, (int)DisplayManager.var_int_c, (int)0, (int)240);
++                    var_e_a = Rect.a((int)HudRenderer.c, (int)(HudRenderer.d + 5), (int)HudRenderer.e, (int)(HudRenderer.f - 10));
+                     n4 = 1;
+                     break;
+                 }
+                 case 9: {
+-                    h.var_boolean_a = false;
++                    HudRenderer.var_boolean_a = false;
+                     int n6 = var_p_e.b();
+                     SpriteImage[] pArray = new SpriteImage[3];
+                     var_p_arr_a = pArray;
+@@ -135,9 +135,9 @@
+                     Engine.var_p_arr_a[1] = new SpriteImage((SpriteImage)var_p_e, (int)0, (int)79, (int)n6);
+                     Engine.var_p_arr_a[2] = var_p_e;
+                     j = 0;
+-                    h = k.var_int_b + var_p_e.int_a() >> 1;
+-                    i = (k.var_int_a - n6) / 2;
+-                    k = (k.var_int_b - var_p_e.int_a()) / 2;
++                    h = DisplayManager.var_int_b + var_p_e.int_a() >> 1;
++                    i = (DisplayManager.var_int_a - n6) / 2;
++                    k = (DisplayManager.var_int_b - var_p_e.int_a()) / 2;
+                     l = i;
+                     SoundPlayer.a((int)184550020, (boolean)false);
+                     break;
+@@ -155,14 +155,14 @@
+                     break;
+                 }
+                 case 12: {
+-                    h.a((String)ResourceManager.java_lang_String_a((int)570360574));
+-                    h.a((int)k.var_int_d, (int)(l + var_p_e.b() + var_ae_a.a() + 10), (int)var_p_e.int_a(), (int)10, (int)16);
++                    HudRenderer.a((String)ResourceManager.java_lang_String_a((int)570360574));
++                    HudRenderer.a((int)DisplayManager.var_int_d, (int)(l + var_p_e.b() + var_ae_a.a() + 10), (int)var_p_e.int_a(), (int)10, (int)16);
+                     var_boolean_c = true;
+                     break;
+                 }
+                 case 13: {
+                     j = 0;
+-                    h.var_boolean_a = false;
++                    HudRenderer.var_boolean_a = false;
+                     TimerBank.void_a((int)1, (int)1000);
+                     SoundPlayer.a();
+                     SoundPlayer.a((int)184549688, (boolean)false);
+@@ -170,31 +170,31 @@
+                 }
+                 case 14: {
+                     if (var_p_f == null) break;
+-                    h.a((SpriteImage)var_p_f);
+-                    h.a((int)k.var_int_d, (int)k.var_int_c, (int)0, (int)0, (int)240);
++                    HudRenderer.a((SpriteImage)var_p_f);
++                    HudRenderer.a((int)DisplayManager.var_int_d, (int)DisplayManager.var_int_c, (int)0, (int)0, (int)240);
+                     break;
+                 }
+                 case 17: {
+                     break;
+                 }
+                 case 18: {
+-                    int n7 = j.a((boolean[])new boolean[]{true, k.var_boolean_arr_a[2], k.var_boolean_arr_a[0], false, true, true, true, k.var_boolean_arr_a[1], true});
+-                    var_java_lang_Object_arr_a = k.var_boolean_arr_a[2] ? m.a((int)0, (int)0, (Object[])new Object[]{(Object)new int[]{-3, 570360969, 570360289, 0, 570360922, 570360182, 570360556, 0, 570360952}, (Object)new int[]{n7, n7, -2, n3}, (Object)new int[]{570360565, Short.MAX_VALUE}}, null) : m.a((int)0, (int)0, (Object[])new Object[]{(Object)new int[]{570360902, -3, 570360289, 0, 570360922, 570360182, 570360556, 0, 570360952}, (Object)new int[]{n7, n7, -2, n3}, (Object)new int[]{570360565, Short.MAX_VALUE}}, null);
+-                    Engine.a((int)k.var_int_d, (int)((n5 & 8) != 0 ? k.var_int_a - var_ae_a.a() : k.var_int_c), (int)0, (int)n5);
+-                    var_e_a = Rect.a((int)h.c, (int)(h.d + 5), (int)h.e, (int)(h.f - 10));
++                    int n7 = BitMasks.a((boolean[])new boolean[]{true, DisplayManager.var_boolean_arr_a[2], DisplayManager.var_boolean_arr_a[0], false, true, true, true, DisplayManager.var_boolean_arr_a[1], true});
++                    var_java_lang_Object_arr_a = DisplayManager.var_boolean_arr_a[2] ? EntityFactory.a((int)0, (int)0, (Object[])new Object[]{(Object)new int[]{-3, 570360969, 570360289, 0, 570360922, 570360182, 570360556, 0, 570360952}, (Object)new int[]{n7, n7, -2, n3}, (Object)new int[]{570360565, Short.MAX_VALUE}}, null) : EntityFactory.a((int)0, (int)0, (Object[])new Object[]{(Object)new int[]{570360902, -3, 570360289, 0, 570360922, 570360182, 570360556, 0, 570360952}, (Object)new int[]{n7, n7, -2, n3}, (Object)new int[]{570360565, Short.MAX_VALUE}}, null);
++                    Engine.a((int)DisplayManager.var_int_d, (int)((n5 & 8) != 0 ? DisplayManager.var_int_a - var_ae_a.a() : DisplayManager.var_int_c), (int)0, (int)n5);
++                    var_e_a = Rect.a((int)HudRenderer.c, (int)(HudRenderer.d + 5), (int)HudRenderer.e, (int)(HudRenderer.f - 10));
+                     if (var_p_a == null) {
+-                        stringArray = Image.createImage((int)k.var_int_b, (int)k.var_int_a);
+-                        Graphics graphics = stringArray.getGraphics();
++                        Image background = Image.createImage((int)DisplayManager.var_int_b, (int)DisplayManager.var_int_a);
++                        Graphics graphics = background.getGraphics();
+                         new SpriteImage((byte[])ResourceManager.byte_arr_a((int)570557127)).a((Graphics)graphics, (int)0, (int)0);
+-                        new SpriteImage((byte[])ResourceManager.byte_arr_a((int)587138108)).b((Graphics)graphics, (int)(k.var_int_b >> 1), (int)12, (int)17);
+-                        var_p_a = new SpriteImage((Image)stringArray);
+-                    }
+-                    if (h.var_ad_arr_a[0] == null) {
+-                        n.void_a((int)96, (int)0);
+-                        h.var_ad_arr_a[0] = new PathNode((int)96, (int)0);
+-                        h.var_ad_arr_a[0].a((int)0, (boolean)true);
+-                        h.var_ad_arr_a[1] = new PathNode((int)96, (int)0);
+-                        h.var_ad_arr_a[1].a((int)1, (boolean)true);
++                        new SpriteImage((byte[])ResourceManager.byte_arr_a((int)587138108)).b((Graphics)graphics, (int)(DisplayManager.var_int_b >> 1), (int)12, (int)17);
++                        var_p_a = new SpriteImage(background);
++                    }
++                    if (HudRenderer.var_ad_arr_a[0] == null) {
++                        MapData.void_a((int)96, (int)0);
++                        HudRenderer.var_ad_arr_a[0] = new PathNode((int)96, (int)0);
++                        HudRenderer.var_ad_arr_a[0].a((int)0, (boolean)true);
++                        HudRenderer.var_ad_arr_a[1] = new PathNode((int)96, (int)0);
++                        HudRenderer.var_ad_arr_a[1].a((int)1, (boolean)true);
+                     }
+                     var_java_lang_String_b = null;
+                     n4 = 3;
+@@ -202,38 +202,38 @@
+                     break;
+                 }
+                 case 19: {
+-                    int n8 = j.a((boolean[])new boolean[]{true, true});
+-                    var_java_lang_Object_arr_a = m.a((int)0, (int)0, (Object[])new Object[]{(Object)new int[]{570360998, 570360129}, (Object)new int[]{n8, n8, -2, n3}, (Object)new int[]{570360418, Short.MAX_VALUE}}, null);
+-                    Engine.a((int)k.var_int_d, (int)((n5 & 8) != 0 ? k.var_int_a - var_ae_a.a() : k.var_int_c), (int)0, (int)n5);
+-                    var_e_a = Rect.a((int)h.c, (int)(h.d + 5), (int)h.e, (int)(h.f - 10));
++                    int n8 = BitMasks.a((boolean[])new boolean[]{true, true});
++                    var_java_lang_Object_arr_a = EntityFactory.a((int)0, (int)0, (Object[])new Object[]{(Object)new int[]{570360998, 570360129}, (Object)new int[]{n8, n8, -2, n3}, (Object)new int[]{570360418, Short.MAX_VALUE}}, null);
++                    Engine.a((int)DisplayManager.var_int_d, (int)((n5 & 8) != 0 ? DisplayManager.var_int_a - var_ae_a.a() : DisplayManager.var_int_c), (int)0, (int)n5);
++                    var_e_a = Rect.a((int)HudRenderer.c, (int)(HudRenderer.d + 5), (int)HudRenderer.e, (int)(HudRenderer.f - 10));
+                     if (var_p_a == null) {
+-                        Image image = Image.createImage((int)k.var_int_b, (int)k.var_int_a);
+-                        stringArray = image.getGraphics();
+-                        new SpriteImage((byte[])ResourceManager.byte_arr_a((int)570557127)).a((Graphics)stringArray, (int)0, (int)0);
+-                        new SpriteImage((byte[])ResourceManager.byte_arr_a((int)587138108)).b((Graphics)stringArray, (int)(k.var_int_b >> 1), (int)12, (int)17);
++                        Image image = Image.createImage((int)DisplayManager.var_int_b, (int)DisplayManager.var_int_a);
++                        Graphics imageGraphics = image.getGraphics();
++                        new SpriteImage((byte[])ResourceManager.byte_arr_a((int)570557127)).a(imageGraphics, (int)0, (int)0);
++                        new SpriteImage((byte[])ResourceManager.byte_arr_a((int)587138108)).b(imageGraphics, (int)(DisplayManager.var_int_b >> 1), (int)12, (int)17);
+                         var_p_a = new SpriteImage((Image)image);
+                     }
+                     n4 = 1;
+                     break;
+                 }
+                 case 20: {
+-                    int n9 = j.a((boolean[])new boolean[]{true, true, true, true, true, true, true, true, true});
+-                    var_java_lang_Object_arr_a = m.a((int)0, (int)0, (Object[])new Object[]{(Object)new int[]{0, 570360377, 570360943, 570360276, 570360272, 570360972, 570360657, 570360304, 570360941}, (Object)new int[]{n9, n9, -2, n3}, (Object)new int[]{0, Short.MAX_VALUE}}, null);
+-                    Engine.a((int)k.var_int_d, (int)((n5 & 8) != 0 ? k.var_int_a - var_ae_a.a() : k.var_int_c), (int)0, (int)n5);
+-                    var_e_a = Rect.a((int)h.c, (int)(h.d + 5), (int)h.e, (int)(h.f - 10));
++                    int n9 = BitMasks.a((boolean[])new boolean[]{true, true, true, true, true, true, true, true, true});
++                    var_java_lang_Object_arr_a = EntityFactory.a((int)0, (int)0, (Object[])new Object[]{(Object)new int[]{0, 570360377, 570360943, 570360276, 570360272, 570360972, 570360657, 570360304, 570360941}, (Object)new int[]{n9, n9, -2, n3}, (Object)new int[]{0, Short.MAX_VALUE}}, null);
++                    Engine.a((int)DisplayManager.var_int_d, (int)((n5 & 8) != 0 ? DisplayManager.var_int_a - var_ae_a.a() : DisplayManager.var_int_c), (int)0, (int)n5);
++                    var_e_a = Rect.a((int)HudRenderer.c, (int)(HudRenderer.d + 5), (int)HudRenderer.e, (int)(HudRenderer.f - 10));
+                     if (var_p_a == null) {
+-                        stringArray = Image.createImage((int)k.var_int_b, (int)k.var_int_a);
+-                        Graphics graphics = stringArray.getGraphics();
++                        Image background = Image.createImage((int)DisplayManager.var_int_b, (int)DisplayManager.var_int_a);
++                        Graphics graphics = background.getGraphics();
+                         new SpriteImage((byte[])ResourceManager.byte_arr_a((int)570557127)).a((Graphics)graphics, (int)0, (int)0);
+-                        new SpriteImage((byte[])ResourceManager.byte_arr_a((int)587138108)).b((Graphics)graphics, (int)(k.var_int_b >> 1), (int)12, (int)17);
+-                        var_p_a = new SpriteImage((Image)stringArray);
++                        new SpriteImage((byte[])ResourceManager.byte_arr_a((int)587138108)).b((Graphics)graphics, (int)(DisplayManager.var_int_b >> 1), (int)12, (int)17);
++                        var_p_a = new SpriteImage(background);
+                     }
+                     n4 = 1;
+                     break;
+                 }
+                 case 25: {
+                     Engine.a((int)-5, (int)n3);
+-                    var_e_a = Rect.a((int)h.c, (int)(h.d + 5), (int)h.e, (int)(h.f - 10));
++                    var_e_a = Rect.a((int)HudRenderer.c, (int)(HudRenderer.d + 5), (int)HudRenderer.e, (int)(HudRenderer.f - 10));
+                     n4 = 4;
+                     break;
+                 }
+@@ -241,35 +241,35 @@
+                     object = ResourceManager.java_lang_String_a((int)570360375);
+                     object = (String)object + ResourceManager.java_lang_String_a((int)570360803);
+                     stringArray = new String[]{ResourceManager.java_lang_String_a((int)570360957), ResourceManager.java_lang_String_a((int)570360656), ResourceManager.java_lang_String_a((int)570360140), ResourceManager.java_lang_String_a((int)570360419), ResourceManager.java_lang_String_a((int)570360740), ResourceManager.java_lang_String_a((int)570360191), ResourceManager.java_lang_String_a((int)570360653)};
+-                    h.a((String)TextFormat.a((String)object, (String[])stringArray), null);
++                    HudRenderer.a((String)TextFormat.a((String)object, (String[])stringArray), null);
+                     int n10 = 32;
+-                    int n11 = k.var_int_c;
+-                    if (k.var_int_a < 200) {
++                    int n11 = DisplayManager.var_int_c;
++                    if (DisplayManager.var_int_a < 200) {
+                         n10 = 8;
+-                        n11 = k.var_int_a - var_ae_a.a();
+-                    }
+-                    h.a((int)0, (int)n11, (int)0, (int)k.var_int_c, (int)(0x100 | n10));
++                        n11 = DisplayManager.var_int_a - var_ae_a.a();
++                    }
++                    HudRenderer.a((int)0, (int)n11, (int)0, (int)DisplayManager.var_int_c, (int)(0x100 | n10));
+                     break;
+                 }
+                 case 28: {
+-                    object = TextFormat.a((String)ResourceManager.java_lang_String_a((int)570360745), (String[])new String[]{ResourceManager.java_lang_String_a((int)570360772), k.var_java_lang_String_h, ResourceManager.java_lang_String_a((int)570360634), ResourceManager.java_lang_String_a((int)570360184), ResourceManager.java_lang_String_a((int)570360836)});
++                    object = TextFormat.a((String)ResourceManager.java_lang_String_a((int)570360745), (String[])new String[]{ResourceManager.java_lang_String_a((int)570360772), DisplayManager.var_java_lang_String_h, ResourceManager.java_lang_String_a((int)570360634), ResourceManager.java_lang_String_a((int)570360184), ResourceManager.java_lang_String_a((int)570360836)});
+                     object = ((String)object).substring((int)0, (int)(((String)object).length() - 3));
+-                    if (k.var_boolean_e) {
++                    if (DisplayManager.var_boolean_e) {
+                         object = (String)object + "\n\n" + ResourceManager.java_lang_String_a((int)570360738);
+                     }
+-                    h.a((String)object, null);
++                    HudRenderer.a((String)object, null);
+                     int n12 = 32;
+-                    int n13 = k.var_int_c;
+-                    if (k.var_int_a < 200) {
++                    int n13 = DisplayManager.var_int_c;
++                    if (DisplayManager.var_int_a < 200) {
+                         n12 = 8;
+-                        n13 = k.var_int_a - var_ae_a.a();
+-                    }
+-                    h.a((int)0, (int)n13, (int)0, (int)k.var_int_c, (int)(0x100 | n12));
++                        n13 = DisplayManager.var_int_a - var_ae_a.a();
++                    }
++                    HudRenderer.a((int)0, (int)n13, (int)0, (int)DisplayManager.var_int_c, (int)(0x100 | n12));
+                     break;
+                 }
+                 case 29: {
+-                    if (k.var_boolean_arr_a[2] && k.var_int_f > 0) {
+-                        object = (Object)new byte[]{(byte)(--k.var_int_g)};
++                    if (DisplayManager.var_boolean_arr_a[2] && DisplayManager.var_int_f > 0) {
++                        object = (Object)new byte[]{(byte)(--DisplayManager.var_int_g)};
+                         SaveStore.a((int)3, (int)1, (byte[])object);
+                     }
+                     var_int_e = 0;
+@@ -277,15 +277,15 @@
+                     break;
+                 }
+                 case 31: {
+-                    var_java_lang_Object_arr_a = m.a((int)0, (int)0, (Object[])new Object[]{(Object)new int[]{570360333, 570360922, 570360182, 570360565}, (Object)new int[]{31, 31, -3, n3}, (Object)new int[]{570360857, Short.MAX_VALUE}}, null);
+-                    Engine.a((int)k.var_int_d, (int)(k.var_int_a >> 1), (int)0, (int)408);
+-                    var_e_a = Rect.a((int)h.c, (int)(h.d + 5), (int)h.e, (int)(h.f - 10));
++                    var_java_lang_Object_arr_a = EntityFactory.a((int)0, (int)0, (Object[])new Object[]{(Object)new int[]{570360333, 570360922, 570360182, 570360565}, (Object)new int[]{31, 31, -3, n3}, (Object)new int[]{570360857, Short.MAX_VALUE}}, null);
++                    Engine.a((int)DisplayManager.var_int_d, (int)(DisplayManager.var_int_a >> 1), (int)0, (int)408);
++                    var_e_a = Rect.a((int)HudRenderer.c, (int)(HudRenderer.d + 5), (int)HudRenderer.e, (int)(HudRenderer.f - 10));
+                     if (var_p_a == null) {
+-                        stringArray = Image.createImage((int)k.var_int_b, (int)k.var_int_a);
+-                        Graphics graphics = stringArray.getGraphics();
++                        Image background = Image.createImage((int)DisplayManager.var_int_b, (int)DisplayManager.var_int_a);
++                        Graphics graphics = background.getGraphics();
+                         new SpriteImage((byte[])ResourceManager.byte_arr_a((int)570557127)).a((Graphics)graphics, (int)0, (int)0);
+-                        new SpriteImage((byte[])ResourceManager.byte_arr_a((int)587138108)).b((Graphics)graphics, (int)(k.var_int_b >> 1), (int)12, (int)17);
+-                        var_p_a = new SpriteImage((Image)stringArray);
++                        new SpriteImage((byte[])ResourceManager.byte_arr_a((int)587138108)).b((Graphics)graphics, (int)(DisplayManager.var_int_b >> 1), (int)12, (int)17);
++                        var_p_a = new SpriteImage(background);
+                     }
+                     SoundPlayer.a();
+                     GameState.var_int_c = -1;
+@@ -293,55 +293,56 @@
+                     break;
+                 }
+                 case 37: {
+-                    h.a((String)TextFormat.a((String)TextFormat.a((String)ResourceManager.java_lang_String_a((int)570360226), (String)"|", (String)"\n"), (String)"%0s", (String)var_java_lang_String_b), null);
+-                    h.a((int)k.var_int_d, (int)k.var_int_c, (int)0, (int)0, (int)240);
++                    HudRenderer.a((String)TextFormat.a((String)TextFormat.a((String)ResourceManager.java_lang_String_a((int)570360226), (String)"|", (String)"\n"), (String)"%0s", (String)var_java_lang_String_b), null);
++                    HudRenderer.a((int)DisplayManager.var_int_d, (int)DisplayManager.var_int_c, (int)0, (int)0, (int)240);
+                     break;
+                 }
+                 case 33: {
+-                    object = new String[]{String.valueOf((int)k.var_int_g), String.valueOf((int)(k.var_int_h / 1000))};
+-                    h.a((String)TextFormat.a((String)TextFormat.a((String)k.var_java_lang_String_e, (String)"|", (String)"\n"), (String[])object), (String)ResourceManager.java_lang_String_a((int)570360835));
+-                    h.a((int)k.var_int_d, (int)k.var_int_c, (int)0, (int)0, (int)240);
++                    object = new String[]{String.valueOf((int)DisplayManager.var_int_g), String.valueOf((int)(DisplayManager.var_int_h / 1000))};
++                    HudRenderer.a((String)TextFormat.a((String)TextFormat.a((String)DisplayManager.var_java_lang_String_e, (String)"|", (String)"\n"), (String[])object), (String)ResourceManager.java_lang_String_a((int)570360835));
++                    HudRenderer.a((int)DisplayManager.var_int_d, (int)DisplayManager.var_int_c, (int)0, (int)0, (int)240);
+                     n4 = 1;
+                     break;
+                 }
+                 case 34: {
+-                    h.a((String)TextFormat.a((String)TextFormat.a((String)k.var_java_lang_String_c, (String)"|", (String)"\n"), (String[])new String[]{k.var_java_lang_String_b}), null);
+-                    h.a((int)k.var_int_d, (int)k.var_int_c, (int)0, (int)0, (int)240);
++                    HudRenderer.a((String)TextFormat.a((String)TextFormat.a((String)DisplayManager.var_java_lang_String_c, (String)"|", (String)"\n"), (String[])new String[]{DisplayManager.var_java_lang_String_b}), null);
++                    HudRenderer.a((int)DisplayManager.var_int_d, (int)DisplayManager.var_int_c, (int)0, (int)0, (int)240);
+                     var_int_e = 0;
+                     n4 = 1;
+                     break;
+                 }
+                 case 35: {
+-                    h.a((String)TextFormat.a((String)var_java_lang_String_a, (String)"|", (String)"\n"), (String)ResourceManager.java_lang_String_a((int)570360521));
+-                    h.a((int)k.var_int_d, (int)k.var_int_c, (int)0, (int)0, (int)240);
++                    HudRenderer.a((String)TextFormat.a((String)var_java_lang_String_a, (String)"|", (String)"\n"), (String)ResourceManager.java_lang_String_a((int)570360521));
++                    HudRenderer.a((int)DisplayManager.var_int_d, (int)DisplayManager.var_int_c, (int)0, (int)0, (int)240);
+                     var_int_e = 0;
+                     n4 = 3;
+                     break;
+                 }
+                 case 32: {
+-                    String[] stringArray2 = stringArray = var_java_lang_String_arr_a[0];
+-                    object = null;
+-                    if (stringArray != null && (n4 = stringArray.indexOf((int)124)) != -1) {
+-                        stringArray2 = stringArray.substring((int)0, (int)n4);
+-                        object = stringArray.substring((int)(n4 + 1));
+-                    }
+-                    Engine.var_java_lang_String_arr_a[1] = stringArray2;
+-                    Engine.var_java_lang_String_arr_a[2] = object;
++                    String message = var_java_lang_String_arr_a[0];
++                    String firstLine = message;
++                    String secondLine = null;
++                    if (message != null && (n4 = message.indexOf((int)124)) != -1) {
++                        firstLine = message.substring((int)0, (int)n4);
++                        secondLine = message.substring((int)(n4 + 1));
++                    }
++                    Engine.var_java_lang_String_arr_a[1] = firstLine;
++                    Engine.var_java_lang_String_arr_a[2] = secondLine;
+                     n4 = 570360449;
+                     int n14 = 570360456;
+-                    var_java_lang_Object_arr_a = m.a((int)0, (int)0, (Object[])new Object[]{(Object)new int[]{n4, n14}, (Object)new int[]{3, 3, -6, n3}, (Object)new int[]{-1, -2}}, null);
++                    var_java_lang_Object_arr_a = EntityFactory.a((int)0, (int)0, (Object[])new Object[]{(Object)new int[]{n4, n14}, (Object)new int[]{3, 3, -6, n3}, (Object)new int[]{-1, -2}}, null);
+                     if (var_int_b != 7) {
+-                        Engine.a((int)k.var_int_d, (int)((n5 & 8) != 0 ? k.var_int_a - var_ae_a.a() : k.var_int_c), (int)0, (int)n5);
++                        Engine.a((int)DisplayManager.var_int_d, (int)((n5 & 8) != 0 ? DisplayManager.var_int_a - var_ae_a.a() : DisplayManager.var_int_c), (int)0, (int)n5);
+                     } else {
+-                        Engine.a((int)k.var_int_d, (int)k.var_int_c, (int)(k.var_int_b / 3), (int)176);
+-                    }
+-                    var_e_a = Rect.a((int)h.c, (int)(h.d + 5), (int)h.e, (int)(h.f - 10));
++                        Engine.a((int)DisplayManager.var_int_d, (int)DisplayManager.var_int_c, (int)(DisplayManager.var_int_b / 3), (int)176);
++                    }
++                    var_e_a = Rect.a((int)HudRenderer.c, (int)(HudRenderer.d + 5), (int)HudRenderer.e, (int)(HudRenderer.f - 10));
+                     n4 = 1;
+                     break;
+                 }
+                 case 38: 
+                 case 40: {
+-                    h.var_boolean_a = false;
++                    HudRenderer.var_boolean_a = false;
+                     var_int_e = 0;
+                 }
+             }
+@@ -349,17 +350,17 @@
+                 n4 |= 2;
+             }
+             StringBufferUtil.c((int)n4);
+-            h.var_boolean_b = true;
+-            k.var_boolean_h = true;
++            HudRenderer.var_boolean_b = true;
++            DisplayManager.var_boolean_h = true;
+         } while (n2 == 1);
+         var_int_a = n2;
+     }
+ 
+     public static void b(int n2) {
+         boolean bl = StringBufferUtil.var_int_a != 0;
+-        int n3 = h.var_int_a;
+-        int n4 = StringBufferUtil.boolean_b((int)0x800000);
+-        int n5 = StringBufferUtil.boolean_b((int)0x1000000);
++        int n3 = HudRenderer.var_int_a;
++        int n4 = StringBufferUtil.boolean_b((int)0x800000) ? 1 : 0;
++        int n5 = StringBufferUtil.boolean_b((int)0x1000000) ? 1 : 0;
+         int n6 = 0;
+         var_int_f = k;
+         g = l;
+@@ -385,8 +386,8 @@
+                     GameState.var_byte_e = (byte)-1;
+                     GameState.void_a();
+                     SoundPlayer.a();
+-                    k.var_long_c = 0L;
+-                    k.var_long_a = 0L;
++                    DisplayManager.var_long_c = 0L;
++                    DisplayManager.var_long_a = 0L;
+                 }
+             }
+             if (n5 != 0 && var_java_lang_Object_arr_a != null) {
+@@ -395,11 +396,11 @@
+                 switch (var_int_a) {
+                     case 18: {
+                         if (n5 == 570360902 || n5 == 570360969) {
+-                            if (!k.var_boolean_arr_a[2] && GameState.boolean_c()) {
++                            if (!DisplayManager.var_boolean_arr_a[2] && GameState.boolean_c()) {
+                                 n6 = 19;
+                                 break;
+                             }
+-                            if (k.var_boolean_arr_a[2]) {
++                            if (DisplayManager.var_boolean_arr_a[2]) {
+                                 n6 = 33;
+                                 break;
+                             }
+@@ -424,7 +425,7 @@
+                             n6 = 36;
+                             break;
+                         }
+-                        if (k.var_boolean_arr_a[2] && n5 == -3) {
++                        if (DisplayManager.var_boolean_arr_a[2] && n5 == -3) {
+                             var_int_d = 1;
+                             n6 = 34;
+                             break;
+@@ -464,8 +465,8 @@
+                             n6 = 25;
+                         } else if (n5 == 570360565) {
+                             Engine.var_java_lang_String_arr_a[0] = ResourceManager.java_lang_String_a((int)570360450);
+-                            if (k.var_boolean_arr_a[2]) {
+-                                var_java_lang_String_a = k.var_java_lang_String_f;
++                            if (DisplayManager.var_boolean_arr_a[2]) {
++                                var_java_lang_String_a = DisplayManager.var_java_lang_String_f;
+                                 var_int_b = 35;
+                             } else {
+                                 var_int_b = 18;
+@@ -473,9 +474,9 @@
+                             n6 = 32;
+                         } else {
+                             var_p_a = null;
+-                            if (k.var_int_i != -1) {
+-                                n6 = k.var_int_i;
+-                                k.var_int_i = -1;
++                            if (DisplayManager.var_int_i != -1) {
++                                n6 = DisplayManager.var_int_i;
++                                DisplayManager.var_int_i = -1;
+                             } else {
+                                 n6 = 101;
+                             }
+@@ -487,25 +488,25 @@
+                         if (n5 == 570360791 || n5 == 570360947) {
+                             n7 = 0;
+                             if (n5 == 570360791) {
+-                                if (!k.var_boolean_a) {
++                                if (!DisplayManager.var_boolean_a) {
+                                     n7 = 1;
+                                 }
+-                                if (k.var_boolean_a = !k.var_boolean_a) {
+-                                    k.var_boolean_b = false;
++                                if (DisplayManager.var_boolean_a = !DisplayManager.var_boolean_a) {
++                                    DisplayManager.var_boolean_b = false;
+                                     SoundPlayer.b = false;
+                                 }
+                             } else if (n5 == 570360947) {
+-                                if (!k.var_boolean_b) {
++                                if (!DisplayManager.var_boolean_b) {
+                                     n7 = 1;
+                                 }
+-                                if (k.var_boolean_b = !k.var_boolean_b) {
+-                                    k.var_boolean_a = false;
++                                if (DisplayManager.var_boolean_b = !DisplayManager.var_boolean_b) {
++                                    DisplayManager.var_boolean_a = false;
+                                     SoundPlayer.b = false;
+                                 }
+                             }
+-                            if (!k.var_boolean_a && !k.var_boolean_b && SoundPlayer.var_boolean_a || (k.var_boolean_a || k.var_boolean_b) && !SoundPlayer.var_boolean_a) {
++                            if (!DisplayManager.var_boolean_a && !DisplayManager.var_boolean_b && SoundPlayer.var_boolean_a || (DisplayManager.var_boolean_a || DisplayManager.var_boolean_b) && !SoundPlayer.var_boolean_a) {
+                                 Engine.a((boolean)false);
+-                            } else if (SoundPlayer.var_boolean_a && k.var_boolean_a && k.var_boolean_b || n7 != 0) {
++                            } else if (SoundPlayer.var_boolean_a && DisplayManager.var_boolean_a && DisplayManager.var_boolean_b || n7 != 0) {
+                                 SoundPlayer.var_boolean_a = false;
+                                 Engine.a((boolean)false);
+                             }
+@@ -513,8 +514,8 @@
+                         if (n5 == 570360636) {
+                             Engine.a((boolean)true);
+                             SoundPlayer.var_boolean_a = false;
+-                            k.var_boolean_a = false;
+-                            k.var_boolean_b = false;
++                            DisplayManager.var_boolean_a = false;
++                            DisplayManager.var_boolean_b = false;
+                         }
+                         Engine.a((int)-5, (int)n4);
+                     }
+@@ -541,8 +542,8 @@
+                         break;
+                     }
+                     case 35: {
+-                        var_java_lang_String_b = k.var_java_lang_String_b;
+-                        Engine.var_java_lang_String_arr_a[0] = k.var_java_lang_String_d;
++                        var_java_lang_String_b = DisplayManager.var_java_lang_String_b;
++                        Engine.var_java_lang_String_arr_a[0] = DisplayManager.var_java_lang_String_d;
+                         n6 = 38;
+                         break;
+                     }
+@@ -558,14 +559,14 @@
+                 }
+                 case 3: {
+                     ResourceManager.a();
+-                    k.b();
+-                    k.var_c_a.getWidth();
+-                    k.var_c_a.getHeight();
+-                    k.f();
++                    DisplayManager.b();
++                    DisplayManager.var_c_a.getWidth();
++                    DisplayManager.var_c_a.getHeight();
++                    DisplayManager.f();
+                     GameState.void_d();
+                     GameState.void_d((int)0);
+-                    h.a((int)0);
+-                    h.var_ae_a = var_ae_a = new TextRenderer((long)-65536L);
++                    HudRenderer.a((int)0);
++                    HudRenderer.var_ae_a = var_ae_a = new TextRenderer((long)-65536L);
+                     if (ResourceManager.var_int_b == -1) {
+                         n6 = 4;
+                         break;
+@@ -574,7 +575,7 @@
+                     break;
+                 }
+                 case 5: {
+-                    k.c();
++                    DisplayManager.c();
+                     Engine.c();
+                     n6 = 6;
+                     break;
+@@ -586,14 +587,14 @@
+                         SoundPlayer.b = false;
+                     }
+                     if (var_boolean_a) {
+-                        k.var_boolean_b = true;
+-                        k.var_boolean_a = false;
++                        DisplayManager.var_boolean_b = true;
++                        DisplayManager.var_boolean_a = false;
+                     } else {
+-                        k.var_boolean_a = false;
+-                        k.var_boolean_b = false;
++                        DisplayManager.var_boolean_a = false;
++                        DisplayManager.var_boolean_b = false;
+                     }
+                     n6 = 9;
+-                    o.a((Object)AssetConstants.d, (boolean)false);
++                    HashUtil.a((Object)AssetConstants.d, (boolean)false);
+                     break;
+                 }
+                 case 9: {
+@@ -608,7 +609,7 @@
+                     }
+                     n4 = j % 500 - 250;
+                     g = i * (n4 * n4) / 62500;
+-                    var_int_f = k.var_int_b - h + h * (1500 - j) / 1500;
++                    var_int_f = DisplayManager.var_int_b - h + h * (1500 - j) / 1500;
+                     var_p_f = var_p_arr_a[0];
+                     break;
+                 }
+@@ -633,7 +634,7 @@
+                     break;
+                 }
+                 case 12: {
+-                    if (h.var_int_b >= 100) {
++                    if (HudRenderer.var_int_b >= 100) {
+                         n6 = 13;
+                     }
+                     if (var_boolean_c) {
+@@ -642,17 +643,17 @@
+                         break;
+                     }
+                     if (var_boolean_b) {
+-                        h.var_int_b = 100;
+-                        break;
+-                    }
+-                    h.var_int_b = Math.min((int)100, (int)((m + ResourceManager.var_int_a) * 100 / (n + 1)));
++                        HudRenderer.var_int_b = 100;
++                        break;
++                    }
++                    HudRenderer.var_int_b = Math.min((int)100, (int)((m + ResourceManager.var_int_a) * 100 / (n + 1)));
+                     break;
+                 }
+                 case 13: {
+                     if (bl || TimerBank.boolean_a((int)1, (int)n2)) {
+                         var_p_e = null;
+                         n6 = 14;
+-                        o.a((Object)AssetConstants.d, (boolean)false);
++                        HashUtil.a((Object)AssetConstants.d, (boolean)false);
+                         var_p_c = new SpriteImage((byte[])ResourceManager.byte_arr_a((int)33555560));
+                         var_p_b = new SpriteImage((byte[])ResourceManager.byte_arr_a((int)33555295), (int)5);
+                         var_p_d = new SpriteImage((byte[])ResourceManager.byte_arr_a((int)0x20002E0), (int)5);
+@@ -668,7 +669,7 @@
+                 }
+                 case 17: {
+                     n6 = 18;
+-                    o.a((Object)AssetConstants.d);
++                    HashUtil.a((Object)AssetConstants.d);
+                     break;
+                 }
+                 case 29: {
+@@ -682,7 +683,7 @@
+                     break;
+                 }
+                 case 38: {
+-                    k.var_java_lang_String_a = var_java_lang_String_b;
++                    DisplayManager.var_java_lang_String_a = var_java_lang_String_b;
+                     n6 = 40;
+                     break;
+                 }
+@@ -693,29 +694,29 @@
+                 case 25: 
+                 case 31: 
+                 case 32: {
+-                    if (!o.var_boolean_b || !o.var_boolean_a || !Rect.a((Rect)var_e_a, (int)o.var_int_a, (int)o.var_int_b)) break;
+-                    n4 = (o.var_int_b - h.int_a()) / h.var_ae_a.a();
+-                    if (n4 == h.g) {
++                    if (!HashUtil.var_boolean_b || !HashUtil.var_boolean_a || !Rect.a((Rect)var_e_a, (int)HashUtil.var_int_a, (int)HashUtil.var_int_b)) break;
++                    n4 = (HashUtil.var_int_b - HudRenderer.int_a()) / HudRenderer.var_ae_a.a();
++                    if (n4 == HudRenderer.g) {
+                         StringBufferUtil.void_b((int)0x1000010);
+                         StringBufferUtil.void_a((int)0x1000010);
+                         break;
+                     }
+-                    h.b((int)n4);
++                    HudRenderer.b((int)n4);
+                     break;
+                 }
+                 case 27: 
+                 case 28: {
+-                    if (!o.var_boolean_b) break;
+-                    n4 = h.c + h.e - 20;
+-                    n5 = h.d + 5;
+-                    n7 = h.d + h.f - 20;
+-                    if (!o.var_boolean_a || o.var_int_a < n4 || o.var_int_a >= n4 + 13) break;
+-                    if (o.var_int_b >= n5 && o.var_int_b < n5 + 15) {
++                    if (!HashUtil.var_boolean_b) break;
++                    n4 = HudRenderer.c + HudRenderer.e - 20;
++                    n5 = HudRenderer.d + 5;
++                    n7 = HudRenderer.d + HudRenderer.f - 20;
++                    if (!HashUtil.var_boolean_a || HashUtil.var_int_a < n4 || HashUtil.var_int_a >= n4 + 13) break;
++                    if (HashUtil.var_int_b >= n5 && HashUtil.var_int_b < n5 + 15) {
+                         StringBufferUtil.void_b((int)256);
+                         StringBufferUtil.void_a((int)256);
+                         break;
+                     }
+-                    if (o.var_int_b < n7 || o.var_int_b >= n7 + 15) break;
++                    if (HashUtil.var_int_b < n7 || HashUtil.var_int_b >= n7 + 15) break;
+                     StringBufferUtil.void_b((int)128);
+                     StringBufferUtil.void_a((int)128);
+                 }
+@@ -725,14 +726,14 @@
+             Engine.a((int)n6);
+         }
+         if (var_java_lang_Object_arr_a != null) {
+-            m.a((int)0, (int)3, (Object[])new Object[]{(Object)new int[]{n2}}, (Object[])var_java_lang_Object_arr_a);
+-        }
+-        h.c((int)n2);
++            EntityFactory.a((int)0, (int)3, (Object[])new Object[]{(Object)new int[]{n2}}, (Object[])var_java_lang_Object_arr_a);
++        }
++        HudRenderer.c((int)n2);
+     }
+ 
+     public static void a(Graphics graphics) {
+-        if (k.var_boolean_i && var_int_a != 101 && k.var_long_a != 0L) {
+-            k.var_long_a = System.currentTimeMillis() - k.var_long_c;
++        if (DisplayManager.var_boolean_i && var_int_a != 101 && DisplayManager.var_long_a != 0L) {
++            DisplayManager.var_long_a = System.currentTimeMillis() - DisplayManager.var_long_c;
+         }
+         if (var_int_a >= 100) {
+             GameState.a((Graphics)graphics);
+@@ -745,24 +746,24 @@
+                 ScreenUtil.c((Graphics)graphics);
+                 ScreenUtil.a((Graphics)graphics, (int)0);
+                 graphics.setColor((int)0xFFFFFF);
+-                graphics.drawString((String)"...", (int)k.var_int_d, (int)(k.var_int_a / 2), (int)17);
++                graphics.drawString((String)"...", (int)DisplayManager.var_int_d, (int)(DisplayManager.var_int_a / 2), (int)17);
+                 break;
+             }
+             case 9: 
+             case 10: 
+             case 11: {
+-                k.var_boolean_h = true;
++                DisplayManager.var_boolean_h = true;
+                 if (var_p_f == null) break;
+                 var_p_f.a((Graphics)graphics, (int)var_int_f, (int)g);
+                 break;
+             }
+             case 12: {
+-                k.var_boolean_h = true;
++                DisplayManager.var_boolean_h = true;
+                 var_p_e.a((Graphics)graphics, (int)k, (int)l);
+                 break;
+             }
+             case 13: {
+-                k.var_boolean_h = true;
++                DisplayManager.var_boolean_h = true;
+                 graphics.setColor((int)0);
+                 var_p_e.a((Graphics)graphics, (int)k, (int)l);
+                 int n2 = (var_p_e.b() * j << 2) / 1000 / 10 / 3 + 1;
+@@ -780,10 +781,10 @@
+             var_p_a.a((Graphics)graphics, (int)0, (int)0);
+         }
+         if (var_int_a < 100 && var_int_a != 29) {
+-            h.a((Graphics)graphics);
++            HudRenderer.a((Graphics)graphics);
+         }
+         if (var_java_lang_Object_arr_a != null) {
+-            m.a((int)0, (int)2, (Object[])new Object[]{graphics}, (Object[])var_java_lang_Object_arr_a);
++            EntityFactory.a((int)0, (int)2, (Object[])new Object[]{graphics}, (Object[])var_java_lang_Object_arr_a);
+         }
+     }
+ 
+@@ -806,7 +807,7 @@
+                 SoundPlayer.a();
+                 return;
+             }
+-            if (k.var_boolean_b) {
++            if (DisplayManager.var_boolean_b) {
+                 SoundPlayer.a((int)184549688, (boolean)false);
+                 return;
+             }
+@@ -823,12 +824,12 @@
+         StringBufferUtil.var_char_arr_a = ResourceManager.java_lang_String_a((int)570360680).toCharArray();
+         StringBufferUtil.var_char_arr_c = ResourceManager.java_lang_String_a((int)570360720).toCharArray();
+         StringBufferUtil.var_char_arr_d = ResourceManager.java_lang_String_a((int)570360341).toCharArray();
+-        h.var_ae_a = var_ae_a = new TextRenderer((long)-65536L);
+-        if (!n.boolean_a()) {
+-            n.void_a();
+-            n.void_a((int)115, (int)0);
+-            k.var_ad_a = new PathNode((int)115, (int)0);
+-            k.var_ad_a.a((int)0, (boolean)true);
++        HudRenderer.var_ae_a = var_ae_a = new TextRenderer((long)-65536L);
++        if (!MapData.boolean_a()) {
++            MapData.void_a();
++            MapData.void_a((int)115, (int)0);
++            DisplayManager.var_ad_a = new PathNode((int)115, (int)0);
++            DisplayManager.var_ad_a.a((int)0, (boolean)true);
+         }
+     }
+ 
+@@ -836,8 +837,8 @@
+         if (n2 >= 0) {
+             m = n2;
+         }
+-        h.var_int_b = m;
+-        k.j();
++        HudRenderer.var_int_b = m;
++        DisplayManager.j();
+         try {
+             Thread.sleep((long)5L);
+             return;
+@@ -856,19 +857,19 @@
+             int[] nArray = ResourceManager.int_arr_a((int)622919940);
+             int[] nArray2 = ResourceManager.int_arr_a((int)622919936);
+             try {
+-                i.a((int)651);
+-                i.a((int)1085);
+-                i.a((int)743);
+-                i.a((int)1111);
+-                i.a((int)473);
+-                GameState.var_short_arr_arr_a = (short[][])new short[i.var_short_arr_arr_d.length][];
+-                for (int i2 = 0; i2 < i.var_short_arr_arr_d.length; ++i2) {
+-                    GameState.var_short_arr_arr_a[i2] = new short[i.var_short_arr_arr_d[i2].length];
++                AssetTable.a((int)651);
++                AssetTable.a((int)1085);
++                AssetTable.a((int)743);
++                AssetTable.a((int)1111);
++                AssetTable.a((int)473);
++                GameState.var_short_arr_arr_a = (short[][])new short[AssetTable.var_short_arr_arr_d.length][];
++                for (int i2 = 0; i2 < AssetTable.var_short_arr_arr_d.length; ++i2) {
++                    GameState.var_short_arr_arr_a[i2] = new short[AssetTable.var_short_arr_arr_d[i2].length];
+                 }
+             }
+             catch (Exception exception) {}
+-            n = 48 + i.var_byte_arr_c.length;
+-            n += i.k.length;
++            n = 48 + AssetTable.var_byte_arr_c.length;
++            n += AssetTable.k.length;
+             int[] nArray3 = new int[]{0, 0, 0, 0};
+             n += nArray3.length;
+             Engine.c((int)15);
+@@ -883,12 +884,12 @@
+             }
+             ResourceManager.var_boolean_b = false;
+             ResourceManager.java_lang_String_a((int)570360847);
+-            for (n2 = 0; n2 < i.var_byte_arr_c.length; ++n2) {
+-                n.void_a((int)i.var_byte_arr_c[n2], (int)0);
++            for (n2 = 0; n2 < AssetTable.var_byte_arr_c.length; ++n2) {
++                MapData.void_a((int)AssetTable.var_byte_arr_c[n2], (int)0);
+                 Engine.c((int)60);
+             }
+-            for (n2 = 0; n2 < i.k.length; ++n2) {
+-                n.void_a((int)i.k[n2], (int)0);
++            for (n2 = 0; n2 < AssetTable.k.length; ++n2) {
++                MapData.void_a((int)AssetTable.k[n2], (int)0);
+                 Engine.c((int)75);
+             }
+             Engine.c((int)100);
+@@ -911,9 +912,9 @@
+                     string = ResourceManager.var_java_lang_String_arr_b[i2];
+                 } else if (n2 == -5) {
+                     if (i2 == 0) {
+-                        string = ResourceManager.java_lang_String_a((int)570360791) + " " + (k.var_boolean_a ? ResourceManager.java_lang_String_a((int)570360439) : ResourceManager.java_lang_String_a((int)570360564));
++                        string = ResourceManager.java_lang_String_a((int)570360791) + " " + (DisplayManager.var_boolean_a ? ResourceManager.java_lang_String_a((int)570360439) : ResourceManager.java_lang_String_a((int)570360564));
+                     } else if (i2 == 1) {
+-                        string = ResourceManager.java_lang_String_a((int)570360947) + " " + (k.var_boolean_b ? ResourceManager.java_lang_String_a((int)570360439) : ResourceManager.java_lang_String_a((int)570360564));
++                        string = ResourceManager.java_lang_String_a((int)570360947) + " " + (DisplayManager.var_boolean_b ? ResourceManager.java_lang_String_a((int)570360439) : ResourceManager.java_lang_String_a((int)570360564));
+                     } else if (i2 == 2) {
+                         string = ResourceManager.java_lang_String_a((int)570360636) + " " + (SoundPlayer.b ? ResourceManager.java_lang_String_a((int)570360439) : ResourceManager.java_lang_String_a((int)570360564));
+                     } else {
+@@ -925,7 +926,7 @@
+                                 // empty if block
+                             }
+                         } else {
+-                            string = ResourceManager.java_lang_String_a((int)570360090) + " " + (k.var_boolean_c ? ResourceManager.java_lang_String_a((int)570360439) : ResourceManager.java_lang_String_a((int)570360564));
++                            string = ResourceManager.java_lang_String_a((int)570360090) + " " + (DisplayManager.var_boolean_c ? ResourceManager.java_lang_String_a((int)570360439) : ResourceManager.java_lang_String_a((int)570360564));
+                         }
+                     }
+                 }
+@@ -953,15 +954,15 @@
+     }
+ 
+     private static Object[] a(int n2, int n3, int n4, int n5) {
+-        return m.a((int)0, (int)1, (Object[])new Object[]{(Object)new int[]{n2, n3, n4, 0, n5}}, (Object[])var_java_lang_Object_arr_a);
++        return EntityFactory.a((int)0, (int)1, (Object[])new Object[]{(Object)new int[]{n2, n3, n4, 0, n5}}, (Object[])var_java_lang_Object_arr_a);
+     }
+ 
+     private static void a(int n2, int n3) {
+-        n2 = j.a((boolean[])new boolean[]{true, true, !k.var_boolean_f, false});
++        n2 = BitMasks.a((boolean[])new boolean[]{true, true, !DisplayManager.var_boolean_f, false});
+         int[] nArray = new int[]{570360791, 570360947, 570360636, 570360090};
+-        var_java_lang_Object_arr_a = m.a((int)0, (int)0, (Object[])new Object[]{(Object)nArray, (Object)new int[]{n2, n2, -5, n3}, null}, null);
+-        n2 = k.var_int_a < 250 ? 408 : 432;
+-        Engine.a((int)k.var_int_d, (int)((n2 & 8) != 0 ? k.var_int_a - var_ae_a.a() : k.var_int_c), (int)0, (int)n2);
++        var_java_lang_Object_arr_a = EntityFactory.a((int)0, (int)0, (Object[])new Object[]{(Object)nArray, (Object)new int[]{n2, n2, -5, n3}, null}, null);
++        n2 = DisplayManager.var_int_a < 250 ? 408 : 432;
++        Engine.a((int)DisplayManager.var_int_d, (int)((n2 & 8) != 0 ? DisplayManager.var_int_a - var_ae_a.a() : DisplayManager.var_int_c), (int)0, (int)n2);
+     }
+ 
+     public static void a(Graphics graphics, int n2, int n3, int n4, int n5, String string, int n6) {
+@@ -973,7 +974,7 @@
+         }
+         if (string != null) {
+             ScreenUtil.a((Graphics)graphics);
+-            graphics.setClip((int)(n2 + 3), (int)0, (int)(n4 - 6 + 1), (int)k.var_int_a);
++            graphics.setClip((int)(n2 + 3), (int)0, (int)(n4 - 6 + 1), (int)DisplayManager.var_int_a);
+             for (n6 = n2 + 3; n6 < n2 + n4 - 6; n6 += var_p_c.int_a()) {
+                 var_p_c.a((Graphics)graphics, (int)n6, (int)(n3 + 3));
+             }

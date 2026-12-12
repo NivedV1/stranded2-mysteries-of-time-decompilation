@@ -41,10 +41,10 @@ public final class StringBufferUtil {
         }
         var_p_a = new SpriteImage((byte[])ResourceManager.byte_arr_a((int)33554732));
         var_int_g = var_p_a.b();
-        int e3 = k.var_int_a - var_int_g;
+        int e3 = DisplayManager.var_int_a - var_int_g;
         int n2 = var_p_a.int_a() / 4;
         Rect e2 = Rect.a((int)0, (int)e3, (int)n2, (int)var_int_g);
-        Rect e4 = Rect.a((int)(k.var_int_b - n2), (int)e3, (int)n2, (int)var_int_g);
+        Rect e4 = Rect.a((int)(DisplayManager.var_int_b - n2), (int)e3, (int)n2, (int)var_int_g);
         Rect.a((Rect)e2, (int)0x1400000);
         Rect.a((Rect)e4, (int)0xA00000);
         HashUtil.a((Object)AssetConstants.a, (Object[])new Rect[]{e2, e4});
@@ -58,7 +58,8 @@ public final class StringBufferUtil {
      * Enabled force condition propagation
      * Lifted jumps to return sites
      */
-    public static void a(int n2, boolean n3) {
+    public static void a(int n2, boolean pressed) {
+        int direction;
         block5: {
             int n4;
             block8: {
@@ -66,7 +67,7 @@ public final class StringBufferUtil {
                     int n5;
                     block6: {
                         n4 = StringBufferUtil.int_a((int)n2);
-                        if (n3 == 0) break block5;
+                        if (!pressed) break block5;
                         int n6 = 1;
                         n5 = -1;
                         if (var_boolean_a) {
@@ -74,17 +75,17 @@ public final class StringBufferUtil {
                             n5 = 1;
                         }
                         if (n2 != var_int_d && n2 != -var_int_d) break block6;
-                        n3 = n6;
+                        direction = n6;
                         break block7;
                     }
                     if (n2 == var_int_e || n2 == -var_int_e) {
-                        n3 = n5;
+                        direction = n5;
                     }
                     break block8;
                 }
                 Command command = var_javax_microedition_lcdui_Command_a;
                 char[] cArray = var_char_arr_f;
-                if (n3 == -1) {
+                if (direction == -1) {
                     command = var_javax_microedition_lcdui_Command_b;
                     cArray = var_char_arr_g;
                 }
@@ -148,7 +149,7 @@ public final class StringBufferUtil {
         }
         int n3 = 0;
         try {
-            n3 = k.var_c_a.getGameAction((int)n2);
+            n3 = DisplayManager.var_c_a.getGameAction((int)n2);
         }
         catch (Exception exception) {}
         switch (n3) {
@@ -271,10 +272,10 @@ public final class StringBufferUtil {
             int n2 = var_p_a.int_a() / 4;
             int n3 = var_boolean_a ? i : var_int_h;
             if (n3 != -1) {
-                var_p_a.a((Graphics)graphics, (int)(n2 * n3), (int)n2, (int)l, (int)0, (int)(k.var_int_a - l));
+                var_p_a.a((Graphics)graphics, (int)(n2 * n3), (int)n2, (int)l, (int)0, (int)(DisplayManager.var_int_a - l));
             }
             if ((n3 = var_boolean_a ? var_int_h : i) != -1) {
-                var_p_a.a((Graphics)graphics, (int)(n2 * n3), (int)n2, (int)l, (int)(k.var_int_b - n2), (int)(k.var_int_a - l));
+                var_p_a.a((Graphics)graphics, (int)(n2 * n3), (int)n2, (int)l, (int)(DisplayManager.var_int_b - n2), (int)(DisplayManager.var_int_a - l));
             }
         }
     }

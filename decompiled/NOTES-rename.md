@@ -5,8 +5,7 @@ resources. Names below are derived from behaviour in the bytecode and from the
 resources each class touches, never from shape alone.
 
 Generated map: `decompiled/final/RENAME_MAP.txt`.
-Applied by: `tools/rename.py` (scope-aware, type positions only).
-Verified by: `tools/verify_rename.py` — 33/33 files invert exactly.
+Applied by `tools/rename.py` using a mechanical class-name transformation followed by the tracked source repair patch. `tools/verify_rename.py` reproduces all 33 Java files and their rename map exactly. `tools/verify_compile.py` checks compilation and focused behavior against the original JAR.
 
 ---
 
@@ -78,11 +77,7 @@ of blind substitutions is wrong. `tools/rename.py` therefore rewrites a token
 6. static access `X.member` — skipped when `X` is declared in the same file
 7. the class' own constructor name
 
-That last exclusion is why `h.c` in `Engine.java` keeps its single letter: CFR
-also emitted a field `h` in that class, so the text is ambiguous even though
-the bytecode (`getstatic h.c`) is not. Resolving that collision properly needs
-the variable renamed, not the class — it is left as-is because it is a CFR
-artifact, not a naming decision.
+The initial transformation conservatively retains ambiguous qualifiers when a field shares a class name. The tracked `tools/source-repairs.patch` resolves those qualifiers using their class and member evidence and includes the remaining compilation repairs. [Compilation recovery notes](../docs/TODO-compile-errors.md) record the repair categories and verification scope.
 
 ## Method names: deliberately not renamed
 
@@ -97,13 +92,6 @@ reader actually needs: the class names make the call graph legible
 (`GameState.b(int)` case 103, `GameState.t()`) were reconstructed from bytecode
 with inline comments.
 
-## Why the compile count is not the oracle
+## Source recovery verification
 
-Raw CFR output does not compile, and never did: it prints literal `null[...]`
-for dead array paths, emits `** GOTO lbl-1000` for irreducible branches,
-collapses distinct local slots onto one name, and loses parts of three method
-bodies. `javac` aborts on syntax long before semantic analysis, so repairing
-syntax *raises* the visible error count. Four methods were repaired by hand
-from bytecode after the rename pass (listed in `tools/verify_rename.py` as
-`PATCHED`); the rename layer itself is checked structurally instead, by
-inverting the 1:1 class map and demanding byte equality. Result: **33/33**.
+The imported CFR output retains decompiler defects and remains available in `classes/` and `renamed/`. The curated `final/` tree compiles after applying the tracked repairs. Reproducing those files verifies the transformation and patch together. The focused comparison harness separately checks 453 outcomes against the original JAR. Full gameplay behavior requires emulator verification.

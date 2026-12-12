@@ -40,7 +40,7 @@ implements AssetUser {
     public static int[][] var_int_arr_arr_b;
     public static short[][] var_short_arr_arr_d;
 
-    public static void a(int n2) {
+    public static void a(int n2) throws java.io.IOException {
         DataInputStream dataInputStream = ResourceManager.java_io_DataInputStream_a((int)n2);
         dataInputStream.readByte();
         switch (n2) {

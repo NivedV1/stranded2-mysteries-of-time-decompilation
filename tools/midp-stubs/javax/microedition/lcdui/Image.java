@@ -13,5 +13,6 @@ public class Image {
 
     public int getWidth() { return 0; }
     public int getHeight() { return 0; }
+    public Graphics getGraphics() { return null; }
     public void getRGB(int[] rgb, int o, int s, int x, int y, int w, int h) {}
 }

@@ -1,131 +1,66 @@
-# TODO — remaining compile errors
+# Compilation recovery
 
-`decompiled/final/` does not fully compile. This is inherited from CFR, not
-from the rename pass: the rename layer is proven faithful by
-`python3 tools/verify_rename.py` (33/33 files are exact inverses of the raw
-CFR output).
+The previous baseline reported 730 game-source errors and two MIDP stub errors. All 33 recovered game sources and all 20 MIDP stub sources now compile with zero errors using `javac --release 8`.
 
-**Current state: 730 errors in project sources** (plus 2 in the bundled MIDP
-stubs, which are a stub-fidelity issue, not a game issue).
+## Verify
 
-Reproduce with:
+Use a JDK that supports `--release 8`, Python 3, and Git.
 
-```bash
-javac -nowarn -Xmaxerrs 100000 -d /tmp/out \
-  -sourcepath tools/midp-stubs \
-  tools/midp-stubs/javax/microedition/*/*.java \
-  decompiled/final/*.java
+```sh
+python3 tools/verify_rename.py
+python3 tools/verify_compile.py
 ```
 
-## Root cause
+The first command regenerates the curated sources into a temporary directory and compares all 33 Java files and the rename map byte for byte. The second performs a clean compilation into a temporary directory, then runs 453 focused comparisons against the supplied original JAR.
 
-CFR collapses distinct local slots onto one name and mixes up static fields and
-class names. The dominant symptom is that it emits **both a field and a class
-with the same single letter**, which Java forbids in one scope:
+The compiler check uses the bundled MIDP declarations. Device packaging, preverification, and full emulator gameplay remain to be established. The temporary class files are removed after verification.
 
-```java
-// decompiled/final/Engine.java
-private static int h;          // field named h
-...
-h.c                            // bytecode: getstatic h.c  (the CLASS h)
+## Repairs applied
+
+| Area | Repair | Evidence |
+| --- | --- | --- |
+| Static class references | Resolve obfuscated qualifiers such as `k.var_int_b` to `DisplayManager.var_int_b`, while retaining actual field accesses | Original class names, field and method descriptors, and compiler diagnostics |
+| Type references | Restore missed class names in casts, declarations, and generic type arguments | Original descriptors and renamed class map |
+| Engine drawing and messages | Give images, graphics contexts, text, and substitution arrays distinct local variables | Calls to Image, Graphics, String, and the original `x` method bodies |
+| Entity collision data | Use integer arrays for corner records and boolean arrays for blocked corners | Array opcodes in `b`, with corner records compared to the original JAR |
+| Entity and animation rendering | Restore `this` references where CFR reused a Graphics parameter or emitted `super.c` | Instance field accesses and private method calls in `b` and `ad` |
+| Map resource loading | Split chained narrowing assignments and restore explicit BitSetUtil calls | Signed `readByte`/`readShort` values and the `n` loader |
+| Script state | Restore omitted local declarations and distinguish task headers, matrices, item notifications, and entity references | Primitive and reference use sites in `u` |
+| Save data | Separate enumeration keys, integer values, vectors, matrices, and entity variables | Save serialization in `u`, with serialized bytes and read results compared against the original JAR |
+| Input and conditions | Separate boolean parameters from reused integer locals and preserve 0/1 values where required | Boolean method descriptors and integer branch use sites |
+| Stream exceptions | Declare IOException on stream helpers and loaders that propagate it | DataInputStream and DataOutputStream calls, preserving existing exception handlers |
+| Area icon selection | Assign the selected icon for every branch before drawing it | Icon selection in `u.a(Graphics,int)` |
+| Literal-null array paths | Add explicit array types to literal-null accesses | The original `g` and `ae` bytecode also contains literal nulls. Their exception behavior is retained |
+
+## Reproducible generation
+
+`decompiled/renamed/` remains the imported duplicate-member-renamed CFR output. `tools/rename.py` performs the mechanical class transformation and applies `tools/source-repairs.patch` in a temporary staging directory. It publishes the resulting files after the patch applies successfully.
+
+```sh
+python3 tools/rename.py --output scratch/recovered
 ```
 
-Since the field shadows the class inside the method body, `h.c` never resolves.
-The same collision produces `String[] s` being assigned an `Image`, and so on.
-Fixing these correctly means renaming the **variables** per method scope, which
-requires a real local-variable table rather than text matching.
+Running `python3 tools/rename.py` regenerates `decompiled/final/` with the recorded repairs. Further edits to the recovered sources should also update the patch. The reproducibility check reports a difference when the source tree and patch disagree.
 
-## Errors by file
+The earlier inverse-name check was limited to mechanical renaming and exempted several repaired classes. The current check validates the complete renamed and repaired output against the checked-in source tree. It establishes reproducibility. The comparison harness provides separate behavioral checks.
 
-| file | errors | distinct lines | line range |
-|---|---|---|---|
-| `Engine.java` | 289 | 194 | 52–976 |
-| `GameState.java` | 194 | 162 | 334–7245 |
-| `Entity.java` | 133 | 88 | 54–1762 |
-| `HudRenderer.java` | 53 | 51 | 36–443 |
-| `TextRenderer.java` | 16 | 15 | 32–173 |
-| `StringBufferUtil.java` | 11 | 10 | 44–277 |
-| `MapData.java` | 10 | 10 | 84–193 |
-| `HashUtil.java` | 7 | 4 | 86–105 |
-| `SpriteCatalog.java` | 5 | 5 | 74–183 |
-| `PathNode.java` | 3 | 3 | 90–162 |
-| `ResourceManager.java` | 3 | 1 | 224 |
-| `GameCanvas.java` | 2 | 2 | 76–203 |
-| `Rng.java` | 2 | 2 | 14–18 |
-| `DisplayManager.java` | 1 | 1 | 276 |
-| `EntityFactory.java` | 1 | 1 | 29 |
+## Focused comparisons
 
-## Errors by category
+`tools/CompilationChecks.java` loads the original JAR and the recovered classes in isolated class loaders. It selects original methods by their full parameter and return types, since the original bytecode includes methods that differ only in return type.
 
-| category | count | example |
-|---|---|---|
-| `int cannot be dereferenced` | 407 | `Engine:52` |
-| `cannot find symbol` | 159 | `DisplayManager:276` |
-| `bad operand types for '!='` | 18 | `Entity:1443` |
-| `bad operand types for '=='` | 16 | `Entity:1382` |
-| `array required, but Object found` | 15 | `GameState:3885` |
-| `boolean cannot be converted to int` | 12 | `Engine:361` |
-| `array required, but <null> found` | 12 | `TextRenderer:32` |
-| `non-static variable i cannot be referenced from a static context` | 6 | `Entity:1338` |
-| `boolean cannot be converted to int[]` | 6 | `GameState:4665` |
-| `possible lossy conversion from int to byte` | 5 | `Entity:721` |
-| `String[] cannot be converted to Graphics` | 4 | `Engine:84` |
-| `int cannot be converted to int[]` | 4 | `GameState:4703` |
-| `int cannot be converted to boolean` | 4 | `GameState:5669` |
-| `Integer cannot be converted to Vector` | 4 | `GameState:6415` |
-| `possible lossy conversion from int to short` | 3 | `PathNode:162` |
-| `Image cannot be converted to String[]` | 3 | `Engine:186` |
-| `String[] cannot be converted to Image` | 3 | `Engine:190` |
-| `Object cannot be converted to Entity` | 3 | `Entity:1255` |
-| `Object cannot be converted to int[][]` | 3 | `GameState:3900` |
-| `Object cannot be converted to int[]` | 3 | `GameState:4038` |
-| `int[][] cannot be converted to int[]` | 3 | `GameState:4664` |
-| `incomparable types: boolean and int` | 3 | `GameState:5670` |
-| `boolean cannot be dereferenced` | 3 | `HashUtil:87` |
-| everything else (34 categories, 1–2 each) | ~43 | see below |
+The 453 comparisons cover the following behavior.
 
-Remaining long tail of 1–2-count errors worth handling individually:
+- Save serialization and deserialization for boolean, byte, short, integer, and nested integer arrays, including null arrays and truncated input.
+- Resource stream readers, including malformed and negative-length input.
+- Masked integer sorting with deterministic randomized fixtures.
+- The literal-null binary-search path and its exception type.
+- Text substitution and boolean text parsing.
+- Entity collision corner records for overlapping, touching, and separated positions.
 
-- `GameState:4190` — `reference to void_a is ambiguous` (overload set is real; needs an explicit cast)
-- `GameState:541` — `Enumeration<Integer>` used where an `Enumeration` is expected
-- `GameState:6093` — `bad operand type boolean for unary operator '++'` and `bad operand types for '<'` (same line)
-- `GameState:4412` / `4420` — `char[][]` / `char[]` type mixups
-- `GameState:6498`, `Entity:1255` — `Entity`/`Object` vector element type
-- `TextRenderer:44`/`45` — `String` vs `TextRenderer` argument order swapped
-- `HudRenderer:64`–`66` — `Object[]`/`String`/`int[]` argument mixup
-- `ResourceManager:224` — `no suitable constructor found for String(Object,String)`
-- `EntityFactory:29` — `bad type in conditional expression`
-- `Rng:14` — `<null> cannot be dereferenced` (dead `aconst_null` path, present in bytecode)
-- `GameCanvas:76`, `203` — soft-key handling
-- `DisplayManager:276` — missing symbol
+These checks exercise utility and data-handling methods. Full rendering, controls, quests, time travel, audio, and save/load during live gameplay still require emulator comparison.
 
-## Suggested order of work
+## MIDP declarations
 
-1. **Fix the shadowing collisions** (`int cannot be dereferenced`, 407 errors —
-   56% of the total). One systematic pass over variable declarations that share
-   a name with a class key removes most of the count at once.
-2. **`cannot find symbol` (159)** — likely the same collision seen from the
-   other side, plus fields CFR failed to declare.
-3. **Method-scoped local typing** (`boolean`↔`int`, `[]` confusions) — these need
-   the bytecode's local variable table rather than guesswork.
-4. **Long tail** — hand-check against `javap -c`, as was already done for
-   `GameCanvas.keyPressed`, `GameState.t()`, `GameState.b(int)` case 103,
-   `Rng.a(int[],int,int,int)` and `TextRenderer`'s glyph locals.
+Added the missing MIDletStateChangeException and ConnectionNotFoundException declarations, plus the API methods used by the recovered game for platform requests, image graphics, substring widths, clipping, arcs, colors, and command priority. These declarations support compilation. The stubs supply placeholder method bodies.
 
-## Already repaired by hand
-
-These four were rebuilt from bytecode and are correct now; they are listed in
-`tools/verify_rename.py` under `PATCHED` so the structural check stays honest:
-
-| location | was | now |
-|---|---|---|
-| `GameCanvas.keyPressed` | `if (!c) ** GOTO lbl-1000` | side-swapped if/else chain |
-| `GameState.t()` | scrambled `av`/`F` matrix | three-way branch on `var_byte_a` |
-| `GameState.b(int)` case 103 | `lbl231`/`lbl220` gotos | `dispatch:` labeled block |
-| `Rng.a(int[],…)`, `TextRenderer` glyphs | `void varN_M` | `int varN_M` |
-
-## Note on the MIDP stubs
-
-`tools/midp-stubs/` is a hand-written minimal MIDP 2.0 / CLDC 1.1 surface, just
-enough to typecheck. It has 2 known errors of its own (`MIDlet.java:8`, `:11`),
-so `javac` reports 732 total while only 730 belong to the game sources.
+The platform request and graphics signatures were checked against the MIDP reference API. [MIDlet reference](https://docs.oracle.com/javame/config/cldc/ref-impl/midp2.0/jsr118/javax/microedition/midlet/MIDlet.html), [Image reference](https://docs.oracle.com/javame/config/cldc/ref-impl/midp1.0/jsr037/javax/microedition/lcdui/Image.html), [Graphics reference](https://docs.oracle.com/javame/config/cldc/ref-impl/midp2.0/jsr118/javax/microedition/lcdui/Graphics.html).

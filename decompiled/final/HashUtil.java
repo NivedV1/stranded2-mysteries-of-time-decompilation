@@ -83,8 +83,8 @@ public final class HashUtil {
         for (int i2 = var_java_util_Vector_a.size() - 1; i2 >= 0; --i2) {
             Object[] objectArray = (Object[])var_java_util_Vector_a.elementAt((int)i2);
             for (int i3 = objectArray.length - 1; i3 >= 0; --i3) {
-                Rect e2 = (e)objectArray[i3];
-                boolean bl2 = !bl && e.a((e)e2, (int)var_int_a, (int)var_int_b);
+                Rect e2 = (Rect)objectArray[i3];
+                boolean bl2 = !bl && Rect.a((Rect)e2, (int)var_int_a, (int)var_int_b);
                 if (bl2) {
                     bl = true;
                 }
@@ -99,10 +99,10 @@ public final class HashUtil {
                     }
                 }
                 if (var_boolean_a && bl2) {
-                    e.b((e)e2, (int)0);
+                    Rect.b((Rect)e2, (int)0);
                 }
                 if (!var_boolean_c || !bl2) continue;
-                e.b((e)e2, (int)1);
+                Rect.b((Rect)e2, (int)1);
             }
         }
     }

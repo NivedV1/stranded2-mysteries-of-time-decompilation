@@ -153,7 +153,7 @@ public final class SpriteCatalog {
             SpriteCatalog.var_b_arr_a[n2] = null;
         }
         if (n3 > 0) {
-            SpriteCatalog.a((b[])var_b_arr_a, (int)0, (int)(n3 - 1), (int)n3);
+            SpriteCatalog.a((Entity[])var_b_arr_a, (int)0, (int)(n3 - 1), (int)n3);
         }
     }
 
@@ -164,10 +164,10 @@ public final class SpriteCatalog {
             int n6 = n3 + 1;
             Entity b3 = bArray[n2];
             while (true) {
-                if (++n5 < n4 && bArray[n5].int_a((b)b3) < 0) {
+                if (++n5 < n4 && bArray[n5].int_a((Entity)b3) < 0) {
                     continue;
                 }
-                while (bArray[--n6].int_a((b)b3) > 0) {
+                while (bArray[--n6].int_a((Entity)b3) > 0) {
                 }
                 if (n5 < n6) {
                     b2 = bArray[n5];
@@ -180,7 +180,7 @@ public final class SpriteCatalog {
             bArray[n2] = bArray[n6];
             bArray[n6] = b2;
             if (n2 < n6) {
-                SpriteCatalog.a((b[])bArray, (int)n2, (int)n6, (int)n4);
+                SpriteCatalog.a((Entity[])bArray, (int)n2, (int)n6, (int)n4);
             }
             if (n5 >= n3) break;
             n2 = n5;

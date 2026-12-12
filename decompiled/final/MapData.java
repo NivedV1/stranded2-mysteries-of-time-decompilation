@@ -81,12 +81,14 @@ public final class MapData {
                 MapData.var_boolean_arr_a[n2] = true;
                 DataInputStream dataInputStream = ResourceManager.java_io_DataInputStream_a((int)(n2 + 50332843));
                 ResourceManager.void_a((int)(n2 + 50332843));
-                MapData.d[n2] = n7 = dataInputStream.readShort();
+                n7 = dataInputStream.readShort();
+                MapData.d[n2] = (short)n7;
                 MapData.var_byte_arr_arr_a[n2] = new byte[n7];
                 MapData.var_short_arr_arr_arr_a[n2] = (short[][])new short[n7][];
                 MapData.var_int_arr_arr_arr_a[n2] = (int[][])new int[n7][];
                 for (n6 = 0; n6 < n7; ++n6) {
-                    MapData.var_byte_arr_arr_a[n2][n6] = n5 = (int)dataInputStream.readByte();
+                    n5 = dataInputStream.readByte();
+                    MapData.var_byte_arr_arr_a[n2][n6] = (byte)n5;
                     MapData.var_short_arr_arr_arr_a[n2][n6] = new short[n5];
                     MapData.var_int_arr_arr_arr_a[n2][n6] = new int[n5];
                     for (n4 = 0; n4 < n5; ++n4) {
@@ -94,7 +96,8 @@ public final class MapData {
                         MapData.var_int_arr_arr_arr_a[n2][n6][n4] = dataInputStream.readShort() << 16 | 0xFFFF & dataInputStream.readShort();
                     }
                 }
-                MapData.var_short_arr_a[n2] = n7 = dataInputStream.readShort();
+                n7 = dataInputStream.readShort();
+                MapData.var_short_arr_a[n2] = (short)n7;
                 MapData.var_short_arr_arr_a[n2] = new short[n7];
                 MapData.var_short_arr_arr_arr_b[n2] = (short[][])new short[n7][];
                 MapData.var_int_arr_arr_arr_b[n2] = (int[][])new int[n7][];
@@ -108,7 +111,8 @@ public final class MapData {
                         MapData.var_int_arr_arr_arr_b[n2][n6][n4] = 10 * dataInputStream.readShort();
                     }
                 }
-                MapData.var_byte_arr_b[n2] = n7 = (int)dataInputStream.readByte();
+                n7 = dataInputStream.readByte();
+                MapData.var_byte_arr_b[n2] = (byte)n7;
                 MapData.var_boolean_arr_arr_a[n2] = new boolean[n7];
                 MapData.var_byte_arr_arr_arr_a[n2] = (byte[][])new byte[n7][];
                 for (n6 = 0; n6 < n7; ++n6) {
@@ -134,7 +138,7 @@ public final class MapData {
             for (n5 = 0; n5 < 2; ++n5) {
                 int n10;
                 for (n4 = 0; n4 < 1488; ++n4) {
-                    if (!d.a((byte[])var_byte_arr_arr_arr_a[n9][0], (int)n4)) continue;
+                    if (!BitSetUtil.a((byte[])var_byte_arr_arr_arr_a[n9][0], (int)n4)) continue;
                     int n11 = n4;
                     n10 = c[n11];
                     SpriteImage p2 = MapData.a((int)n4, (boolean)true);
@@ -149,11 +153,11 @@ public final class MapData {
                             n10 = 0;
                             int n14 = 4 + n13 / 8;
                             n12 = byArray4[n14];
-                            if (!d.a((byte[])byArray4, (int)n13)) {
+                            if (!BitSetUtil.a((byte[])byArray4, (int)n13)) {
                                 byArray4[n14] = (byte)(n12 | 1 << n13 % 8);
                                 n10 = 1;
                             }
-                            StreamIO.a((byte[])byArray4, (int)2, (short)((short)(d.a((byte[])byArray4) + n10)));
+                            StreamIO.a((byte[])byArray4, (int)2, (short)((short)(BitSetUtil.a((byte[])byArray4) + n10)));
                             continue;
                         }
                         p2.a(null, (int)n12);
@@ -163,10 +167,10 @@ public final class MapData {
                     p2.a((byte[])byArray5, (int)n12);
                 }
                 if (n5 == 0) {
-                    nArray = new int[d.a((byte[])byArray3)];
+                    nArray = new int[BitSetUtil.a((byte[])byArray3)];
                     n10 = 0;
                     for (n4 = 0; n4 < 932; ++n4) {
-                        if (!d.a((byte[])byArray3, (int)n4)) continue;
+                        if (!BitSetUtil.a((byte[])byArray3, (int)n4)) continue;
                         nArray[n10++] = MapData.b((int)n4);
                     }
                     ResourceManager.void_a((int[])nArray);
@@ -190,7 +194,7 @@ public final class MapData {
                     block1: for (n4 = 0; n4 < 133 && n5 == 0; ++n4) {
                         if (!var_boolean_arr_a[n4]) continue;
                         for (int i2 = 0; i2 < var_byte_arr_b[n4]; ++i2) {
-                            if (!var_boolean_arr_arr_a[n4][i2] || !d.a((byte[])var_byte_arr_arr_arr_a[n4][i2], (int)n3)) continue;
+                            if (!var_boolean_arr_arr_a[n4][i2] || !BitSetUtil.a((byte[])var_byte_arr_arr_arr_a[n4][i2], (int)n3)) continue;
                             n5 = 1;
                             continue block1;
                         }

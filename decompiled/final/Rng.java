@@ -11,11 +11,11 @@ public final class Rng {
     }
 
     public static int int_a(int[] nArray, int n2, int n3, int n4) {
-        n4 = (null).length;
+        n4 = ((int[])null).length;
         n3 = 0;
         while (n3 <= n4) {
             int n5 = n3 + n4 >> 1;
-            int var4_5 = null[n5];
+            int var4_5 = ((int[])null)[n5];
             if (var4_5 == n2) {
                 return n5;
             }

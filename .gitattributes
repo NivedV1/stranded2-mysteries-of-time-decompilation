@@ -7,3 +7,5 @@
 *.png binary
 *.mid binary
 /decompiled/resources/** -text
+# Patch context retains whitespace from the imported decompiler output.
+/tools/source-repairs.patch -whitespace

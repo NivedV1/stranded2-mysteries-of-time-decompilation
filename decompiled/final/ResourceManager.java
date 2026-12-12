@@ -161,7 +161,7 @@ public final class ResourceManager {
         return null;
     }
 
-    public static void a(DataInputStream dataInputStream) {
+    public static void a(DataInputStream dataInputStream) throws IOException {
         dataInputStream.close();
     }
 
@@ -221,7 +221,8 @@ public final class ResourceManager {
             if (byArray == null) {
                 object = (Object)ResourceManager.byte_arr_a((int)n2);
             }
-            String string = ((V)object).length == 1 && object[0] == false ? "" : new String(object, (String)"UTF-8");
+            byte[] data = (byte[])object;
+            String string = data.length == 1 && data[0] == 0 ? "" : new String(data, "UTF-8");
             if (var_boolean_b) {
                 var_java_util_Hashtable_a.remove((Object)n3);
             } else {

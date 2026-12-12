@@ -331,8 +331,8 @@ implements AssetUser {
             --((EntityList)object).var_int_a;
         }
         Object object2 = var_java_util_Hashtable_g.keys();
-        while (object2.hasMoreElements()) {
-            object = (Integer)object2.nextElement();
+        while (((Enumeration)object2).hasMoreElements()) {
+            object = (Integer)((Enumeration)object2).nextElement();
             Vector vector = (Vector)var_java_util_Hashtable_g.get((Object)object);
             int n5 = 0;
             while (n5 < vector.size()) {
@@ -346,8 +346,8 @@ implements AssetUser {
         }
         object2 = new Vector();
         object = var_java_util_Hashtable_a.keys();
-        while (object.hasMoreElements()) {
-            Integer n6 = (Integer)object.nextElement();
+        while (((Enumeration)object).hasMoreElements()) {
+            Integer n6 = (Integer)((Enumeration)object).nextElement();
             Entity b2 = (Entity)var_java_util_Hashtable_a.get((Object)n6);
             if (b2.var_int_a == 1 && (b2.var_int_arr_a[4] == var_int_e || b2.var_boolean_arr_a[9])) continue;
             ((Vector)object2).addElement(n6);
@@ -532,7 +532,7 @@ implements AssetUser {
         }
         GameState.java_lang_Integer_a((int)R, (int)0, (boolean)false);
         Vector<Integer> vector = new Vector<Integer>();
-        Enumeration<Object> enumeration = var_java_util_Hashtable_c.keys();
+        Enumeration enumeration = var_java_util_Hashtable_c.keys();
         while (enumeration.hasMoreElements()) {
             n2 = (Integer)enumeration.nextElement();
             if (((int[])var_java_util_Hashtable_c.get((Object)n2))[5] == 1) continue;
@@ -583,7 +583,7 @@ implements AssetUser {
         var_ad_d = new PathNode((int)1, (int)0);
         var_ad_d.a((int)11, (boolean)true);
         var_ad_d.void_a();
-        if (ad.var_int_arr_a[0] == Integer.MAX_VALUE) {
+        if (PathNode.var_int_arr_a[0] == Integer.MAX_VALUE) {
             var_ad_d = null;
         }
     }
@@ -659,8 +659,8 @@ implements AssetUser {
         int n6;
         var_int_a = 0;
         if (Engine.var_int_a == 101 && var_b_f == null && var_b_a == null) {
-            n6 = StringBufferUtil.boolean_b((int)0x200000);
-            n5 = StringBufferUtil.boolean_b((int)0x400000);
+            n6 = StringBufferUtil.boolean_b((int)0x200000) ? 1 : 0;
+            n5 = StringBufferUtil.boolean_b((int)0x400000) ? 1 : 0;
             if (n6 != 0) {
                 GameState.void_c((int)101);
                 var_int_a = 31;
@@ -1112,7 +1112,7 @@ implements AssetUser {
             int n5 = aj;
             boolean bl = var_boolean_y;
             boolean bl2 = var_boolean_x;
-            int n6 = n2;
+            int n6 = n2 ? 1 : 0;
             int n7 = var_int_q;
             int n8 = var_int_p;
             int n9 = n4;
@@ -1277,7 +1277,7 @@ implements AssetUser {
                     object2 = object;
                     n6 = n7;
                 }
-                var_b_b = object2;
+                var_b_b = (Entity)object2;
                 var_boolean_j = false;
                 var_boolean_g = false;
                 var_boolean_h = false;
@@ -1302,10 +1302,10 @@ implements AssetUser {
                 }
                 if ((var_int_arr_g = var_b_g.int_arr_a((boolean)true)) == null) {
                     object = var_java_util_Vector_b.elements();
-                    while (object.hasMoreElements()) {
+                    while (((Enumeration)object).hasMoreElements()) {
                         int[] nArray;
                         boolean bl;
-                        int[][] nArray2 = (int[][])object.nextElement();
+                        int[][] nArray2 = (int[][])((Enumeration)object).nextElement();
                         int[] nArray3 = GameState.int_arr_a((int[][])nArray2);
                         int[] nArray4 = GameState.b((int[][])nArray2);
                         n3 = nArray3[0] == 7 && nArray3[1] == 2 ? 1 : 0;
@@ -1613,26 +1613,26 @@ implements AssetUser {
             return GameState.int_e() + GameState.var_b_g.var_ad_a.c;
         }
         if (GameState.var_b_g.var_byte_arr_a[1] == 2) {
-            return GameState.int_e() + GameState.var_b_g.var_ad_a.c + ad.var_int_arr_a[5] + (var_int_f > 0 ? 5 : 6);
+            return GameState.int_e() + GameState.var_b_g.var_ad_a.c + PathNode.var_int_arr_a[5] + (var_int_f > 0 ? 5 : 6);
         }
         if (GameState.var_b_g.var_byte_arr_a[1] == 4) {
             return GameState.int_e() + GameState.var_b_g.var_ad_a.c - 1;
         }
-        return GameState.int_e() + GameState.var_b_g.var_ad_a.c - ad.var_int_arr_a[5] - (var_int_f > 0 ? 6 : 7);
+        return GameState.int_e() + GameState.var_b_g.var_ad_a.c - PathNode.var_int_arr_a[5] - (var_int_f > 0 ? 6 : 7);
     }
 
     public static int int_b() {
         int n2 = -(GameState.var_b_g.d >> 10);
         if (GameState.var_b_g.var_byte_arr_a[1] == 0) {
-            return GameState.int_f() + GameState.var_b_g.var_ad_a.d - ad.var_int_arr_a[5] * 3 / 2 - (var_int_f > 0 ? 2 : 0) + n2;
+            return GameState.int_f() + GameState.var_b_g.var_ad_a.d - PathNode.var_int_arr_a[5] * 3 / 2 - (var_int_f > 0 ? 2 : 0) + n2;
         }
         if (GameState.var_b_g.var_byte_arr_a[1] == 2) {
-            return GameState.int_f() + GameState.var_b_g.var_ad_a.d - ad.var_int_arr_a[5] * 3 / 2 + n2;
+            return GameState.int_f() + GameState.var_b_g.var_ad_a.d - PathNode.var_int_arr_a[5] * 3 / 2 + n2;
         }
         if (GameState.var_b_g.var_byte_arr_a[1] == 4) {
-            return GameState.int_f() + GameState.var_b_g.var_ad_a.d - ad.var_int_arr_a[5] * 3 / 2 - (var_int_f > 0 ? 2 : 0) + n2;
+            return GameState.int_f() + GameState.var_b_g.var_ad_a.d - PathNode.var_int_arr_a[5] * 3 / 2 - (var_int_f > 0 ? 2 : 0) + n2;
         }
-        return GameState.int_f() + GameState.var_b_g.var_ad_a.d - ad.var_int_arr_a[5] * 3 / 2 + n2;
+        return GameState.int_f() + GameState.var_b_g.var_ad_a.d - PathNode.var_int_arr_a[5] * 3 / 2 + n2;
     }
 
     public static int int_c() {
@@ -1640,26 +1640,26 @@ implements AssetUser {
             return GameState.int_e() + GameState.var_b_g.var_ad_a.c;
         }
         if (GameState.var_b_g.var_byte_arr_a[1] == 2) {
-            return GameState.int_e() + GameState.var_b_g.var_ad_a.c - ad.var_int_arr_a[4] / 4 + (var_int_f > 0 ? 5 : 6);
+            return GameState.int_e() + GameState.var_b_g.var_ad_a.c - PathNode.var_int_arr_a[4] / 4 + (var_int_f > 0 ? 5 : 6);
         }
         if (GameState.var_b_g.var_byte_arr_a[1] == 4) {
             return GameState.int_e() + GameState.var_b_g.var_ad_a.c - 1;
         }
-        return GameState.int_e() + GameState.var_b_g.var_ad_a.c + ad.var_int_arr_a[4] / 4 - (var_int_f > 0 ? 6 : 7);
+        return GameState.int_e() + GameState.var_b_g.var_ad_a.c + PathNode.var_int_arr_a[4] / 4 - (var_int_f > 0 ? 6 : 7);
     }
 
     public static int int_d() {
         int n2 = -(GameState.var_b_g.d >> 10);
         if (GameState.var_b_g.var_byte_arr_a[1] == 0) {
-            return GameState.int_f() + GameState.var_b_g.var_ad_a.d - ad.var_int_arr_a[5] / 2 - (var_int_f > 0 ? 2 : 0) + n2;
+            return GameState.int_f() + GameState.var_b_g.var_ad_a.d - PathNode.var_int_arr_a[5] / 2 - (var_int_f > 0 ? 2 : 0) + n2;
         }
         if (GameState.var_b_g.var_byte_arr_a[1] == 2) {
-            return GameState.int_f() + GameState.var_b_g.var_ad_a.d - ad.var_int_arr_a[5] / 2 + n2;
+            return GameState.int_f() + GameState.var_b_g.var_ad_a.d - PathNode.var_int_arr_a[5] / 2 + n2;
         }
         if (GameState.var_b_g.var_byte_arr_a[1] == 4) {
-            return GameState.int_f() + GameState.var_b_g.var_ad_a.d - ad.var_int_arr_a[5] / 2 - (var_int_f > 0 ? 2 : 0) + n2;
+            return GameState.int_f() + GameState.var_b_g.var_ad_a.d - PathNode.var_int_arr_a[5] / 2 - (var_int_f > 0 ? 2 : 0) + n2;
         }
-        return GameState.int_f() + GameState.var_b_g.var_ad_a.d - ad.var_int_arr_a[5] / 2 + n2;
+        return GameState.int_f() + GameState.var_b_g.var_ad_a.d - PathNode.var_int_arr_a[5] / 2 + n2;
     }
 
     private static byte byte_b(int n2, int n3, int n4, int n5) {
@@ -1756,6 +1756,10 @@ implements AssetUser {
      * Unable to fully structure code
      */
     public static void void_b(int var0) {
+        int var1_1, var3_3, var4_4, var5_5, v1;
+        boolean var2_2;
+        int[][] v0;
+        Entity var5_6;
         GameState.var_int_a = 0;
         var1_1 = Engine.var_int_a;
         var2_2 = GameState.boolean_a();
@@ -1937,9 +1941,9 @@ implements AssetUser {
                         if (GameState.ao == 3 && (GameState.at += var0) > 200) {
                             if (GameState.var_short_arr_a[22] == 0) {
                                 for (var4_4 = 0; var4_4 < GameState.var_short_arr_a.length; ++var4_4) {
-                                    var5_5 = GameState.boolean_k((int)var4_4);
-                                    var0 = (int)GameState.boolean_l((int)var4_4);
-                                    var1_1 = (int)GameState.boolean_m((int)var4_4);
+                                    var5_5 = GameState.boolean_k((int)var4_4) ? 1 : 0;
+                                    var0 = (GameState.boolean_l((int)var4_4) ? 1 : 0);
+                                    var1_1 = (GameState.boolean_m((int)var4_4) ? 1 : 0);
                                     if (GameState.var_short_arr_a[var4_4] <= 0 || var5_5 == 0 && var0 == 0 && var1_1 == 0) continue;
                                     if (var5_5 != 0) {
                                         GameState.var_short_arr_a[4] = (short)(GameState.var_short_arr_a[4] + GameState.var_short_arr_a[var4_4]);
@@ -1959,7 +1963,7 @@ implements AssetUser {
                                     GameState.var_byte_g = 0;
                                 }
                             }
-                            GameState.var_java_util_Hashtable_b = new Hashtable<K, V>();
+                            GameState.var_java_util_Hashtable_b = new Hashtable();
                             if (GameState.var_b_n.g == 15) {
                                 var4_4 = AssetTable.var_short_arr_arr_b[GameState.var_byte_f][0];
                                 var5_5 = AssetTable.var_short_arr_arr_b[GameState.var_byte_f][2];
@@ -2042,7 +2046,7 @@ implements AssetUser {
                 GameState.w();
             }
         }
-        var3_3 = (int)GameState.boolean_a();
+        var3_3 = GameState.boolean_a() ? 1 : 0;
         if (var2_2 && var3_3 == 0) {
             HashUtil.a((Object)AssetConstants.c, (boolean)false);
             HashUtil.a((Object)AssetConstants.b, (boolean)false);
@@ -2546,10 +2550,10 @@ implements AssetUser {
             var_ad_arr_a[0].a((int)(var_byte_a << 1), (boolean)false);
             var_ad_arr_a[1].a((int)((var_byte_a << 1) + 1), (boolean)false);
             var_ad_arr_a[0].void_a();
-            var_int_w = ad.var_int_arr_a[3];
+            var_int_w = PathNode.var_int_arr_a[3];
             var_ad_arr_a[1].void_a();
-            var_int_v = ad.var_int_arr_a[2];
-            var_int_w = Math.max((int)var_int_w, (int)ad.var_int_arr_a[3]);
+            var_int_v = PathNode.var_int_arr_a[2];
+            var_int_w = Math.max((int)var_int_w, (int)PathNode.var_int_arr_a[3]);
             var_int_x = var_int_v / 24 + 1;
             var_int_y = var_int_x * 24;
             var_int_z = var_int_w / 24 + 1;
@@ -3323,7 +3327,7 @@ implements AssetUser {
             string = ResourceManager.java_lang_String_a((int)570360953);
         }
         if (string != null) {
-            return ac.a((String)ResourceManager.java_lang_String_a((int)570360991), (String[])new String[]{string});
+            return TextFormat.a((String)ResourceManager.java_lang_String_a((int)570360991), (String[])new String[]{string});
         }
         return null;
     }
@@ -3347,7 +3351,7 @@ implements AssetUser {
         } else if (n2 == 570360315) {
             stringArray = new String[]{ResourceManager.java_lang_String_a((int)n3)};
         }
-        String string2 = stringArray == null ? string : ac.a((String)string, stringArray);
+        String string2 = stringArray == null ? string : TextFormat.a((String)string, stringArray);
         if (n2 == 570360708) {
             string2 = string2 + ResourceManager.java_lang_String_a((int)570360375);
             string2 = string2 + ResourceManager.java_lang_String_a((int)570360803);
@@ -3575,7 +3579,8 @@ implements AssetUser {
         String string = ResourceManager.java_lang_String_a((int)AssetTable.var_int_arr_arr_a[var_byte_a][(var_int_B << 2) + 2]);
         Engine.var_ae_a.a((Graphics)graphics, (String)string, (int)(DisplayManager.var_int_b / 2), (int)n6, (int)65);
         n2 = AssetTable.var_int_arr_arr_a[var_byte_a][(var_int_B << 2) + 3];
-        if ((n2 == 28 || n2 == 3 ? var_p_arr_c[0] : (n2 == 1 || n2 == 2 || n2 == 7 || n2 == 10 ? var_p_arr_c[1] : (n2 == 25 || n2 == 23 || n2 == 32 ? var_p_arr_c[2] : (n2 == 0 || n2 == 5 || n2 == 33 ? var_p_arr_c[3] : (p2 = n2 == 34 || n2 == 4 || n2 == 29 ? var_p_arr_c[4] : null))))) != null) {
+        p2 = n2 == 28 || n2 == 3 ? var_p_arr_c[0] : (n2 == 1 || n2 == 2 || n2 == 7 || n2 == 10 ? var_p_arr_c[1] : (n2 == 25 || n2 == 23 || n2 == 32 ? var_p_arr_c[2] : (n2 == 0 || n2 == 5 || n2 == 33 ? var_p_arr_c[3] : (n2 == 34 || n2 == 4 || n2 == 29 ? var_p_arr_c[4] : null))));
+        if (p2 != null) {
             p2.b((Graphics)graphics, (int)(DisplayManager.var_int_b / 2 - Engine.var_ae_a.a((String)string) / 2 - 5), (int)(105 + var_int_A + 19 + 3), (int)40);
         }
         if ((n3 = 105 + var_int_A + 19 + Engine.var_ae_a.a()) > DisplayManager.var_int_a) {
@@ -3851,8 +3856,8 @@ implements AssetUser {
             for (n6 = 0; n6 < by; ++n6) {
                 n4 = dataInputStream.readShort();
                 n3 = dataInputStream.readInt();
-                byte by2 = dataInputStream.readBoolean();
-                int n7 = dataInputStream.readBoolean();
+                int by2 = dataInputStream.readBoolean() ? 1 : 0;
+                int n7 = dataInputStream.readBoolean() ? 1 : 0;
                 int n8 = dataInputStream.readInt();
                 boolean bl = dataInputStream.readBoolean();
                 byte by3 = dataInputStream.readByte();
@@ -3882,7 +3887,7 @@ implements AssetUser {
                 object = (Object)nArrayArray;
                 nArrayArray[0] = GameState.a(vector2);
                 for (n3 = 0; n3 < n8; ++n3) {
-                    object[n3 + 1] = GameState.b((DataInputStream)dataInputStream);
+                    ((int[][])object)[n3 + 1] = GameState.b((DataInputStream)dataInputStream);
                 }
                 n3 = 1;
                 if (n7 != 0) {
@@ -3897,7 +3902,7 @@ implements AssetUser {
                     }
                 }
                 if (n3 == 0) continue;
-                vector.addElement(object);
+                vector.addElement((int[][])object);
             }
             dataInputStream.close();
         }
@@ -3913,7 +3918,7 @@ implements AssetUser {
                 n4 = var_int_arr_arr_arr_a[i2][0][0];
                 for (n3 = 0; n3 < var_java_util_Vector_b.size(); ++n3) {
                     object = (int[][])var_java_util_Vector_b.elementAt((int)n3);
-                    if (n4 != object[0][0]) continue;
+                    if (n4 != ((int[][])object)[0][0]) continue;
                     bl = false;
                     break;
                 }
@@ -3954,7 +3959,7 @@ implements AssetUser {
             for (int i2 = 0; i2 < n5; ++i2) {
                 int n6 = dataInputStream.readShort();
                 int n7 = dataInputStream.readInt();
-                byte by = dataInputStream.readBoolean();
+                boolean by = dataInputStream.readBoolean();
                 boolean bl = dataInputStream.readBoolean();
                 int n8 = dataInputStream.readInt();
                 boolean bl2 = dataInputStream.readBoolean();
@@ -3967,7 +3972,7 @@ implements AssetUser {
                 }
                 Vector<Integer> vector = new Vector<Integer>();
                 vector.addElement(new Integer((int)n6));
-                vector.addElement(new Integer((int)(by != 0 ? 1 : 0)));
+                vector.addElement(new Integer((int)(by ? 1 : 0)));
                 vector.addElement(new Integer((int)(bl ? 1 : 0)));
                 vector.addElement(new Integer((int)n8));
                 vector.addElement(new Integer((int)(bl2 ? 1 : 0)));
@@ -3975,8 +3980,8 @@ implements AssetUser {
                 vector.addElement(new Integer((int)-1));
                 vector.addElement(new Integer((int)0));
                 vector.addElement(new Integer((int)by2));
-                by = dataInputStream.readByte();
-                for (n8 = 0; n8 < by; ++n8) {
+                byte dependencyCount = dataInputStream.readByte();
+                for (n8 = 0; n8 < dependencyCount; ++n8) {
                     vector.addElement(new Integer((int)dataInputStream.readShort()));
                 }
                 byte by3 = dataInputStream.readByte();
@@ -3984,7 +3989,7 @@ implements AssetUser {
                 int[][] nArrayArray = new int[by3 + 1][];
                 int[][] nArrayArray2 = nArrayArray;
                 nArrayArray[0] = GameState.a(vector);
-                if (bl && by > 0) {
+                if (bl && dependencyCount > 0) {
                     int n9 = 9;
                     while (n9 < nArrayArray2[0].length) {
                         int[] nArray = nArrayArray2[0];
@@ -4005,7 +4010,7 @@ implements AssetUser {
         return null;
     }
 
-    private static int[] b(DataInputStream dataInputStream) {
+    private static int[] b(DataInputStream dataInputStream) throws java.io.IOException {
         int n2 = dataInputStream.readByte();
         int[] nArray = new int[AssetTable.var_byte_arr_g[n2] + 1];
         int[] nArray2 = nArray;
@@ -4032,7 +4037,7 @@ implements AssetUser {
             int[][] nArray2 = (int[][])enumeration.nextElement();
             int[] nArray3 = nArray2[0];
             int[] nArray4 = nArray3[5] > 0 ? nArray2[nArray3[5]] : null;
-            Object object = nArray2[nArray3[5] + 1];
+            int[] object = nArray2[nArray3[5] + 1];
             int[] nArray5 = nArray = nArray3[5] + 2 < nArray2.length ? nArray2[nArray3[5] + 2] : null;
             if (nArray3[6] != -1) {
                 nArray3 = object;
@@ -4163,9 +4168,8 @@ implements AssetUser {
                     nArray3[6] = -1;
                 } else if (nArray3[3] != -1) {
                     Entity b3 = (Entity)var_java_util_Hashtable_a.get((Object)new Integer((int)nArray3[3]));
-                    object = (Object)b3;
                     if (b3 != null) {
-                        object.var_int_arr_arr_arr_a[0] = null;
+                        b3.var_int_arr_arr_arr_a[0] = null;
                     }
                 }
                 if (n5 > 0) {
@@ -4187,7 +4191,7 @@ implements AssetUser {
             }
         }
         if (var_b_a != null && !var_boolean_u) {
-            GameState.void_a(null);
+            GameState.void_a((int[][])null);
         }
         if (var_b_f != null && !var_boolean_v && (StringBufferUtil.boolean_b((int)0x400000) || StringBufferUtil.boolean_b((int)16))) {
             if (!var_b_f.boolean_a()) {
@@ -4243,9 +4247,9 @@ implements AssetUser {
         }
         try {
             var_d_a = new BitSetUtil(null, (int)n2, (int)n3, (int)0, (int)0);
-            Hashtable<Short, d> hashtable = new Hashtable<Short, d>();
+            Hashtable<Short, BitSetUtil> hashtable = new Hashtable<Short, BitSetUtil>();
             hashtable.put(new Short((short)((short)(n2 * var_int_o + n3))), var_d_a);
-            Vector<d> vector = new Vector<d>();
+            Vector<BitSetUtil> vector = new Vector<BitSetUtil>();
             for (int i2 = 0; i2 < 100; ++i2) {
                 if (var_d_a == null) {
                     return null;
@@ -4409,7 +4413,7 @@ implements AssetUser {
             }
             char[] cArray = object[0];
             char[] cArray2 = object[1];
-            object = (Object)object[2];
+            char[] lineLengths = object[2];
             n3 += 5;
             for (int i2 = 0; i2 < n6 && n7 < n10; ++n7, ++i2) {
                 int n11 = 0;
@@ -4417,7 +4421,7 @@ implements AssetUser {
                     n11 = var_p_arr_a[n9].int_a();
                 }
                 n11 = n2 + (n9 == -1 ? n4 >> 1 : n11 + 5);
-                Engine.var_ae_a.a((Graphics)graphics, (char[])cArray, (int)cArray2[n7], (int)object[n7], (int)n11, (int)n3, (int)n2, (int)n3, (int)n4, (int)n5, (int)(n9 == -1 ? 17 : 20));
+                Engine.var_ae_a.a((Graphics)graphics, (char[])cArray, (int)cArray2[n7], (int)lineLengths[n7], (int)n11, (int)n3, (int)n2, (int)n3, (int)n4, (int)n5, (int)(n9 == -1 ? 17 : 20));
                 n3 += Engine.var_ae_a.a();
             }
         }
@@ -4523,7 +4527,7 @@ implements AssetUser {
             if (nArray[2] == var_int_e) {
                 return GameState.var_b_g.var_int_arr_a[6] == 0 || var_boolean_l;
             }
-            b b2 = GameState.b_a((int)nArray[2]);
+            Entity b2 = GameState.b_a((int)nArray[2]);
             return b2 == null || b2.var_int_a != 1 || b2.var_int_arr_a[6] <= 0;
         }
         if (nArray[1] == 1) {
@@ -4640,8 +4644,8 @@ implements AssetUser {
         }
     }
 
-    private static void a(int[][] object, int[] nArray) {
-        object = (Object)object[0];
+    private static void a(int[][] script, int[] nArray) {
+        int[] object = script[0];
         switch (nArray[0]) {
             case 0: {
                 GameState.q((int)nArray[1]);
@@ -4662,7 +4666,7 @@ implements AssetUser {
                 var_b_k = b2 != null ? b2 : Entity.c((int)0, (int)nArray[2], (int)nArray[3]);
                 if (nArray[4] == 1) {
                     var_int_arr_a = (int[])object;
-                    object[6] = (int[])false;
+                    object[6] = 0;
                 }
                 if (nArray[5] == 1) {
                     aj = 1;
@@ -4700,15 +4704,15 @@ implements AssetUser {
                         b4.var_int_arr_arr_a[2] = (int[])object;
                     }
                 }
-                object[6] = (int[])(nArray[6] == 1 ? 0 : -1);
+                object[6] = (nArray[6] == 1 ? 0 : -1);
                 return;
             }
             case 3: {
                 if (nArray[1] == 0 || nArray[1] == 2) {
-                    object[6] = (int[])Math.max((int)1, (int)(nArray[2] / 40));
+                    object[6] = Math.max((int)1, (int)(nArray[2] / 40));
                     return;
                 }
-                object[6] = (int[])false;
+                object[6] = 0;
                 return;
             }
             case 4: {
@@ -4740,11 +4744,11 @@ implements AssetUser {
             case 6: {
                 GameState.a((String)ResourceManager.java_lang_String_a((int)nArray[1]), (int)nArray[2], (nArray[3] == 1 ? 1 : 0) != 0);
                 nArray[4] = 1;
-                object[6] = (int[])false;
+                object[6] = 0;
                 return;
             }
             case 7: {
-                object[6] = (int[])false;
+                object[6] = 0;
                 return;
             }
             case 8: {
@@ -4775,21 +4779,21 @@ implements AssetUser {
                 } else if (nArray[1] == 1) {
                     GameState.d((nArray[2] == 1 ? 1 : 0) != 0);
                 }
-                object[6] = (int[])(nArray[2] == 1 ? -1 : 0);
+                object[6] = (nArray[2] == 1 ? -1 : 0);
                 var_int_arr_d = (int[])object;
                 return;
             }
             case 13: {
                 int n7;
-                Object object2;
+                int[] object2;
                 if (nArray[1] == 0) {
-                    object2 = (Object)new int[]{nArray[2], nArray[3], 0, nArray[5], nArray[6], nArray[4]};
+                    object2 = new int[]{nArray[2], nArray[3], 0, nArray[5], nArray[6], nArray[4]};
                     n7 = nArray[3];
                 } else {
                     object2 = null;
                     for (int i3 = var_java_util_Vector_c.size() - 1; i3 >= 0; --i3) {
                         int[] nArray3 = (int[])var_java_util_Vector_c.elementAt((int)i3);
-                        object = (Object)nArray3;
+                        object = nArray3;
                         if (nArray3 == null || object[0] != nArray[2]) continue;
                         object2 = object;
                     }
@@ -4805,7 +4809,7 @@ implements AssetUser {
                     return;
                 }
                 if (nArray[1] == 1) {
-                    object2[2] = (int[])true;
+                    object2[2] = 1;
                     GameState.b((String)ResourceManager.java_lang_String_a((int)570360157));
                     return;
                 }
@@ -4825,10 +4829,10 @@ implements AssetUser {
                     stringArray = new String[]{ResourceManager.java_lang_String_a((int)n9)};
                 }
                 if (stringArray != null) {
-                    string = ac.a((String)string, (String[])stringArray);
+                    string = TextFormat.a((String)string, (String[])stringArray);
                 }
                 GameState.a((String)string);
-                object[6] = (int[])false;
+                object[6] = 0;
                 return;
             }
             case 15: {
@@ -4887,7 +4891,7 @@ implements AssetUser {
                 var_int_E = nArray[1];
                 var_int_F = nArray[2];
                 var_int_G = nArray[3] == 0 ? 3 : nArray[3];
-                object[6] = (int[])(nArray[4] == 1 ? 0 : -1);
+                object[6] = (nArray[4] == 1 ? 0 : -1);
                 I = 0;
                 if (var_int_F == 0) {
                     if (var_int_E == 0) {
@@ -4956,10 +4960,10 @@ implements AssetUser {
                 int n25 = nArray[1];
                 Integer n26 = (Integer)var_java_util_Hashtable_e.get((Object)new Integer((int)n25));
                 if (n26 == null) break;
-                object = GameState.int_arr_arr_a((int)n26.intValue(), (boolean)false);
-                object[0][5] = 0;
-                object[0][6] = -1;
-                object[0][7] = 0;
+                int[][] task = GameState.int_arr_arr_a((int)n26.intValue(), (boolean)false);
+                task[0][5] = 0;
+                task[0][6] = -1;
+                task[0][7] = 0;
             }
         }
     }
@@ -5160,10 +5164,10 @@ implements AssetUser {
 
     private static void p(int n2) {
         Object object;
-        Enumeration<Object> enumeration = var_java_util_Vector_b.elements();
+        Enumeration enumeration = var_java_util_Vector_b.elements();
         while (enumeration.hasMoreElements()) {
             object = (int[][])enumeration.nextElement();
-            if (object[0][0] != n2) continue;
+            if (((int[][])object)[0][0] != n2) continue;
             var_java_util_Vector_b.removeElement((Object)object);
             break;
         }
@@ -5173,7 +5177,7 @@ implements AssetUser {
             object = (Object)b2;
             int[][] nArray = b2.var_int_arr_arr_arr_a[0];
             if (nArray == null || nArray[0][0] != n2) continue;
-            object.var_int_arr_arr_arr_a[0] = null;
+            b2.var_int_arr_arr_arr_a[0] = null;
         }
     }
 
@@ -5355,7 +5359,7 @@ implements AssetUser {
                 n4 = MapData.var_short_arr_arr_a[b3.var_ad_a.var_int_a][0];
                 if (n4 == 1) {
                     b3.var_ad_a.void_a();
-                    if (ad.var_int_arr_a[0] == Integer.MAX_VALUE) continue;
+                    if (PathNode.var_int_arr_a[0] == Integer.MAX_VALUE) continue;
                 }
                 b3.var_ad_a.b((int)Rng.a((int)0, (int)(n4 - 1)));
                 b3.c((int)AssetTable.var_byte_arr_arr_d[n5][1], (int)AssetTable.var_byte_arr_arr_d[n5][2]);
@@ -5471,7 +5475,7 @@ implements AssetUser {
                         n12 = i7;
                         break;
                     }
-                    b b6 = GameState.b_a((int)n5, (int)var_int_m, (int)AssetTable.var_short_arr_arr_a[i6][3], (int)AssetTable.var_short_arr_arr_a[i6][2]);
+                    Entity b6 = GameState.b_a((int)n5, (int)var_int_m, (int)AssetTable.var_short_arr_arr_a[i6][3], (int)AssetTable.var_short_arr_arr_a[i6][2]);
                     b6.var_boolean_arr_a[0] = true;
                     b6.h = n12;
                     GameState.a((Entity)b6, (boolean)false);
@@ -5666,9 +5670,9 @@ implements AssetUser {
         if (n4) {
             return;
         }
-        n4 = n2 * 6;
-        if (n4 != -1) {
-            String string = ResourceManager.java_lang_String_a((int)AssetTable.var_int_arr_d[n4]);
+        int itemOffset = n2 * 6;
+        if (itemOffset != -1) {
+            String string = ResourceManager.java_lang_String_a((int)AssetTable.var_int_arr_d[itemOffset]);
             if (n3 > 1) {
                 string = string + "(" + n3 + ")";
             }
@@ -5676,13 +5680,13 @@ implements AssetUser {
         }
         for (int i2 = 0; i2 < var_java_util_Vector_c.size(); ++i2) {
             int n6;
-            Object[] objectArray = (int[])var_java_util_Vector_c.elementAt((int)i2);
+            int[] objectArray = (int[])var_java_util_Vector_c.elementAt((int)i2);
             if (objectArray[3] != n2) continue;
             int n7 = n6 = objectArray[4];
             n6 = var_short_arr_a[n2];
             String string = n6 + "/" + n7;
-            objectArray = (Object[])new Object[]{string, new Boolean((n6 >= n7 ? 1 : 0) != 0)};
-            var_java_util_Vector_e.addElement(objectArray);
+            Object[] notification = new Object[]{string, Boolean.valueOf(n6 >= n7)};
+            var_java_util_Vector_e.addElement(notification);
         }
     }
 
@@ -6045,7 +6049,7 @@ implements AssetUser {
                 if (var_short_arr_d[n10] > 0) {
                     String string2 = ResourceManager.java_lang_String_a((int)AssetTable.var_int_arr_d[n10 * 6]);
                     n9 = var_byte_arr_c[n8];
-                    GameState.a((String)ac.a((String)string, (String[])new String[]{string2, "" + n9}), (int)var_int_e, (boolean)true);
+                    GameState.a((String)TextFormat.a((String)string, (String[])new String[]{string2, "" + n9}), (int)var_int_e, (boolean)true);
                     return;
                 }
                 GameState.a((String)ResourceManager.java_lang_String_a((int)570360776), (int)var_int_e, (boolean)true);
@@ -6089,8 +6093,8 @@ implements AssetUser {
         }
     }
 
-    private static boolean boolean_a(int n2, boolean n3) {
-        for (n3 = 0; n3 < AssetTable.var_short_arr_arr_d[n2].length; ++n3) {
+    private static boolean boolean_a(int n2, boolean unused) {
+        for (int n3 = 0; n3 < AssetTable.var_short_arr_arr_d[n2].length; ++n3) {
             short s2 = AssetTable.var_short_arr_arr_d[n2][n3];
             if (var_short_arr_a[s2] != 0 || GameState.boolean_j((int)s2) || var_short_arr_f[s2] != 0) continue;
             return false;
@@ -6169,21 +6173,21 @@ implements AssetUser {
      */
     private static void t() {
         if (HashUtil.var_boolean_a && Rect.a((Rect)GameState.var_e_h, (int)HashUtil.var_int_a, (int)HashUtil.var_int_b)) {
-            var0 = (HashUtil.var_int_b - GameState.var_e_h.b) / Engine.var_ae_a.a();
-            if (var0 == GameState.av) {
+            int selectedRow = (HashUtil.var_int_b - GameState.var_e_h.b) / Engine.var_ae_a.a();
+            if (selectedRow == GameState.av) {
                 StringBufferUtil.void_b((int)0x1000000);
                 StringBufferUtil.void_a((int)0x1000000);
             } else {
-                GameState.av = var0;
+                GameState.av = selectedRow;
             }
         }
-        var0 = StringBufferUtil.boolean_b((int)0x200000);
-        var1_1 = StringBufferUtil.boolean_b((int)0x1000000);
-        if (var0 != 0) {
+        boolean backPressed = StringBufferUtil.boolean_b((int)0x200000);
+        boolean firePressed = StringBufferUtil.boolean_b((int)0x1000000);
+        if (backPressed) {
             GameState.var_int_a = 101;
             return;
         }
-        if (var1_1 || StringBufferUtil.boolean_b((int)16)) {
+        if (firePressed || StringBufferUtil.boolean_b((int)16)) {
             if (GameState.var_byte_a == 1) {
                 GameState.var_byte_f = GameState.av == 0 ? (byte)0 : (byte)2;
             } else if (GameState.var_byte_a == 0) {
@@ -6371,7 +6375,7 @@ implements AssetUser {
         try {
             int n3;
             Vector vector;
-            Enumeration<Object> enumeration;
+            Enumeration enumeration;
             ByteArrayOutputStream byteArrayOutputStream = new ByteArrayOutputStream();
             DataOutputStream dataOutputStream = new DataOutputStream((OutputStream)byteArrayOutputStream);
             dataOutputStream.writeByte((int)ak);
@@ -6410,26 +6414,26 @@ implements AssetUser {
             dataOutputStream.writeByte((int)var_byte_g);
             dataOutputStream.writeByte((int)var_java_util_Hashtable_d.size());
             Object object = var_java_util_Hashtable_d.keys();
-            while (object.hasMoreElements()) {
-                enumeration = (Integer)object.nextElement();
-                vector = (Integer)var_java_util_Hashtable_d.get((Object)enumeration);
-                dataOutputStream.writeInt((int)((Integer)((Object)enumeration)).intValue());
-                dataOutputStream.writeInt((int)((Integer)((Object)vector)).intValue());
+            while (((Enumeration)object).hasMoreElements()) {
+                Integer key = (Integer)((Enumeration)object).nextElement();
+                Integer value = (Integer)var_java_util_Hashtable_d.get(key);
+                dataOutputStream.writeInt((int)key.intValue());
+                dataOutputStream.writeInt((int)value.intValue());
             }
             dataOutputStream.writeByte((int)var_java_util_Hashtable_c.size());
             enumeration = var_java_util_Hashtable_c.keys();
             while (enumeration.hasMoreElements()) {
-                vector = (Integer)enumeration.nextElement();
-                object = (Object)((int[])var_java_util_Hashtable_c.get((Object)vector));
-                dataOutputStream.writeInt((int)((Integer)((Object)vector)).intValue());
+                Integer key = (Integer)enumeration.nextElement();
+                object = (Object)((int[])var_java_util_Hashtable_c.get(key));
+                dataOutputStream.writeInt((int)key.intValue());
                 GameState.a((int[])object, (DataOutputStream)dataOutputStream);
             }
             dataOutputStream.writeByte((int)var_java_util_Hashtable_f.size());
             enumeration = var_java_util_Hashtable_f.keys();
             while (enumeration.hasMoreElements()) {
-                vector = (Integer)enumeration.nextElement();
-                object = (Vector)var_java_util_Hashtable_f.get((Object)vector);
-                dataOutputStream.writeByte((int)((Integer)((Object)vector)).intValue());
+                Integer key = (Integer)enumeration.nextElement();
+                object = (Vector)var_java_util_Hashtable_f.get(key);
+                dataOutputStream.writeByte((int)key.intValue());
                 dataOutputStream.writeByte((int)((Vector)object).size());
                 for (n3 = 0; n3 < ((Vector)object).size(); ++n3) {
                     GameState.a((short[])((short[])((Vector)object).elementAt((int)n3)), (DataOutputStream)dataOutputStream);
@@ -6438,9 +6442,9 @@ implements AssetUser {
             dataOutputStream.writeByte((int)var_java_util_Hashtable_b.size());
             enumeration = var_java_util_Hashtable_b.keys();
             while (enumeration.hasMoreElements()) {
-                vector = (Integer)enumeration.nextElement();
-                object = (Vector)var_java_util_Hashtable_b.get((Object)vector);
-                dataOutputStream.writeByte((int)((Integer)((Object)vector)).intValue());
+                Integer key = (Integer)enumeration.nextElement();
+                object = (Vector)var_java_util_Hashtable_b.get(key);
+                dataOutputStream.writeByte((int)key.intValue());
                 dataOutputStream.writeByte((int)((Vector)object).size());
                 for (n3 = 0; n3 < ((Vector)object).size(); ++n3) {
                     GameState.a((int[])((int[])((Vector)object).elementAt((int)n3)), (DataOutputStream)dataOutputStream);
@@ -6486,8 +6490,8 @@ implements AssetUser {
             } else {
                 vector = new Vector();
                 object = var_java_util_Hashtable_a.elements();
-                while (object.hasMoreElements()) {
-                    Entity b2 = (Entity)object.nextElement();
+                while (((Enumeration)object).hasMoreElements()) {
+                    Entity b2 = (Entity)((Enumeration)object).nextElement();
                     if (b2.var_int_arr_a[4] != var_int_e) continue;
                     vector.addElement(b2);
                 }
@@ -6495,8 +6499,8 @@ implements AssetUser {
                 dataOutputStream.writeByte((int)vector.size());
             }
             while (enumeration.hasMoreElements()) {
-                vector = (Entity)enumeration.nextElement();
-                ((OutputStream)dataOutputStream).write((byte[])((Entity)((Object)vector)).byte_arr_a());
+                Entity entity = (Entity)enumeration.nextElement();
+                dataOutputStream.write(entity.byte_arr_a());
             }
             dataOutputStream.writeByte((int)var_java_util_Hashtable_g.size());
             enumeration = var_java_util_Hashtable_g.keys();
@@ -6755,12 +6759,12 @@ implements AssetUser {
             } else if (n2 == var_int_m) {
                 GameState.a((Entity)b2, (boolean)true);
             }
-            Vector<b> vector = (Vector<b>)var_java_util_Hashtable_g.get((Object)new Integer((int)b2.var_byte_arr_a[0]));
+            Vector<Entity> vector = (Vector<Entity>)var_java_util_Hashtable_g.get((Object)new Integer((int)b2.var_byte_arr_a[0]));
             if (vector != null) {
                 vector.removeElement((Object)b2);
             }
             if ((vector = (Vector)var_java_util_Hashtable_g.get((Object)new Integer((int)n2))) == null) {
-                vector = new Vector<b>();
+                vector = new Vector<Entity>();
                 var_java_util_Hashtable_g.put(new Integer((int)n2), vector);
             }
             vector.addElement(b2);
@@ -7100,7 +7104,7 @@ implements AssetUser {
                 GameState.a((Entity)b3, (boolean)false);
                 return;
             }
-            b b4 = GameState.b_a((int)s2, (int)var_int_m, (int)b2.int_a(), (int)(b2.int_b() - 1));
+            Entity b4 = GameState.b_a((int)s2, (int)var_int_m, (int)b2.int_a(), (int)(b2.int_b() - 1));
             b4.var_boolean_arr_a[0] = true;
             b4.h = i2;
             GameState.a((Entity)b4, (boolean)false);
@@ -7199,7 +7203,7 @@ implements AssetUser {
         return bl;
     }
 
-    public static void a(boolean[] blArray, DataOutputStream dataOutputStream) {
+    public static void a(boolean[] blArray, DataOutputStream dataOutputStream) throws java.io.IOException {
         if (blArray == null) {
             dataOutputStream.writeShort((int)0);
             return;
@@ -7210,7 +7214,7 @@ implements AssetUser {
         }
     }
 
-    public static void a(byte[] byArray, DataOutputStream dataOutputStream) {
+    public static void a(byte[] byArray, DataOutputStream dataOutputStream) throws java.io.IOException {
         if (byArray == null) {
             dataOutputStream.writeShort((int)0);
             return;
@@ -7219,7 +7223,7 @@ implements AssetUser {
         ((OutputStream)dataOutputStream).write((byte[])byArray);
     }
 
-    private static void a(short[] sArray, DataOutputStream dataOutputStream) {
+    private static void a(short[] sArray, DataOutputStream dataOutputStream) throws java.io.IOException {
         if (sArray == null) {
             dataOutputStream.writeShort((int)0);
             return;
@@ -7230,7 +7234,7 @@ implements AssetUser {
         }
     }
 
-    public static void a(int[] nArray, DataOutputStream dataOutputStream) {
+    public static void a(int[] nArray, DataOutputStream dataOutputStream) throws java.io.IOException {
         if (nArray == null) {
             dataOutputStream.writeShort((int)0);
             return;
@@ -7241,11 +7245,11 @@ implements AssetUser {
         }
     }
 
-    public static byte[] byte_arr_a(DataInputStream dataInputStream) {
-        return ab.a((DataInputStream)dataInputStream, (int)dataInputStream.readShort());
+    public static byte[] byte_arr_a(DataInputStream dataInputStream) throws java.io.IOException {
+        return StreamIO.a((DataInputStream)dataInputStream, (int)dataInputStream.readShort());
     }
 
-    private static short[] short_arr_a(DataInputStream dataInputStream) {
+    private static short[] short_arr_a(DataInputStream dataInputStream) throws java.io.IOException {
         short[] sArray = new short[dataInputStream.readShort()];
         for (int i2 = 0; i2 < sArray.length; ++i2) {
             sArray[i2] = dataInputStream.readShort();
@@ -7253,7 +7257,7 @@ implements AssetUser {
         return sArray;
     }
 
-    public static int[] int_arr_a(DataInputStream dataInputStream) {
+    public static int[] int_arr_a(DataInputStream dataInputStream) throws java.io.IOException {
         int n2 = dataInputStream.readShort();
         int[] nArray = new int[n2];
         for (int i2 = 0; i2 < n2; ++i2) {
@@ -7262,7 +7266,7 @@ implements AssetUser {
         return nArray;
     }
 
-    public static int[][] int_arr_arr_a(DataInputStream dataInputStream) {
+    public static int[][] int_arr_arr_a(DataInputStream dataInputStream) throws java.io.IOException {
         int[][] nArrayArray = new int[dataInputStream.readShort()][];
         for (int i2 = 0; i2 < nArrayArray.length; ++i2) {
             int n2 = dataInputStream.readShort();
@@ -7275,7 +7279,7 @@ implements AssetUser {
         return nArrayArray;
     }
 
-    public static boolean[] boolean_arr_a(DataInputStream dataInputStream) {
+    public static boolean[] boolean_arr_a(DataInputStream dataInputStream) throws java.io.IOException {
         boolean[] blArray = new boolean[dataInputStream.readShort()];
         for (int i2 = 0; i2 < blArray.length; ++i2) {
             blArray[i2] = dataInputStream.readBoolean();
@@ -7283,7 +7287,7 @@ implements AssetUser {
         return blArray;
     }
 
-    public static void a(int[][] nArray, DataOutputStream dataOutputStream) {
+    public static void a(int[][] nArray, DataOutputStream dataOutputStream) throws java.io.IOException {
         if (nArray == null) {
             dataOutputStream.writeShort((int)0);
             return;

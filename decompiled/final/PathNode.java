@@ -86,10 +86,8 @@ public final class PathNode {
     public final void a(Graphics object, int n2, int n3) {
         this.c += n2;
         this.d += n3;
-        Graphics graphics = object;
-        object = this;
-        var_javax_microedition_lcdui_Graphics_a = graphics;
-        super.c((int)0);
+        var_javax_microedition_lcdui_Graphics_a = object;
+        this.c((int)0);
         var_javax_microedition_lcdui_Graphics_a = null;
         this.c -= n2;
         this.d -= n3;
@@ -159,7 +157,7 @@ public final class PathNode {
                 short[] sArray = var_short_arr_arr_a[0];
                 int n4 = n3;
                 short[] sArray2 = sArray;
-                sArray[0] = n4;
+                sArray[0] = (short)n4;
                 sArray2[1] = 0;
                 sArray2[2] = 0;
                 short[][] sArray3 = var_short_arr_arr_a;

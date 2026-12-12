@@ -8,8 +8,7 @@ The supplied JAR's manifest identifies the game as *Mysteries of Time*. This rep
 
 The initial import includes 33 Java classes decompiled with CFR 0.152, a second decompiler output with renamed duplicate members, 280 resource files, English and Italian text dumps, and Python resource inspection tools.
 
-Class names have since been recovered and applied: 32 classes now carry semantic
-names, proven faithful by a structural check rather than by compilation.
+Class names have since been recovered and applied. The curated output contains 32 named classes and one retained obfuscated class. All 33 Java source files now compile with the bundled MIDP declarations.
 
 Resource analysis now covers sprite animation bundles and world area grids.
 
@@ -20,9 +19,7 @@ Resource analysis now covers sprite animation bundles and world area grids.
 See [`decompiled/LEVEL_FORMAT.md`](decompiled/LEVEL_FORMAT.md) for the format and
 [`decompiled/NOTES-rename.md`](decompiled/NOTES-rename.md) for per-name evidence.
 
-**The sources do not yet fully compile.** 730 errors remain in project sources,
-all inherited from CFR (not from the rename pass). They are catalogued with
-locations and counts in [`docs/TODO-compile-errors.md`](docs/TODO-compile-errors.md).
+**Compilation passes with zero errors.** A clean Java 8 target check compiles all game sources and the MIDP stubs, then runs 453 focused comparisons against the original JAR. Repairs and verification scope are recorded in [the compilation recovery notes](docs/TODO-compile-errors.md).
 
 ## Repository layout
 
@@ -48,13 +45,16 @@ tools/
   levelmap.py              Parse composite sprite and animation bundles
   worldmap.py              Export world grids, names, connections and previews
   map-viewer.html          Template for the generated local map viewer
-  rename.py                Apply curated class names to decompiled/renamed/
-  verify_rename.py         Prove the rename pass changed only class names
+  rename.py                Regenerate curated names and recorded source repairs
+  source-repairs.patch     Reviewed fixes applied after mechanical renaming
+  verify_rename.py         Verify complete source regeneration
+  verify_compile.py        Compile sources and run original-JAR comparisons
+  CompilationChecks.java   Focused comparisons of recovered methods
   midp-stubs/              Minimal MIDP 2.0 / CLDC 1.1 surface for javac
 docs/
   provenance.md            Input identity, manifest, and import details
   workflow.md              Analysis commands and recovery priorities
-  TODO-compile-errors.md   Remaining CFR compile errors, by file and cause
+  TODO-compile-errors.md   Completed compilation repairs and verification
   map-analysis.md          World area format, rendering and evidence
 analysis/maps/             Decoded world data and local interactive viewer
 ```
@@ -92,7 +92,14 @@ Read [the analysis workflow](docs/workflow.md) for decompiler reproduction and t
 
 ## Build and execution
 
-The manifest targets **MIDP 2.0 / CLDC 1.1** and names `GameMIDletSTRANDED2` as the entry point. A reproducible source build, J2ME SDK configuration, and emulator configuration remain to be established. The `renamed/` tree provides a starting point for source repairs. Its generated names require semantic analysis.
+The manifest targets **MIDP 2.0 / CLDC 1.1** and names `GameMIDletSTRANDED2` as the original entry point. The recovered entry class is `Stranded2MIDlet`. Run the following checks with Python 3, Git, and a JDK supporting `--release 8`.
+
+```sh
+python3 tools/verify_rename.py
+python3 tools/verify_compile.py
+```
+
+The compile check uses placeholder MIDP implementations and removes its temporary output. J2ME SDK configuration, device packaging, preverification, and full emulator comparison remain to be established.
 
 ## Contributing
 

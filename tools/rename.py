@@ -1,12 +1,12 @@
 #!/usr/bin/env python3
-"""Apply curated, evidence-based class names to the CFR-decompiled sources.
+"""Apply curated class names and recorded repairs to the CFR-decompiled sources.
 
 A blind text substitution is wrong: single-letter class names (`b`, `u`, `p`,
 `f`, `d`, ...) also occur as locals and fields, so replacing every occurrence
 produces garbage such as `public static int Entity;`.
 
-This tool renames a token only where a *type* can legally appear, and it is
-scope-aware for the one ambiguous construct, `X.member`:
+The initial pass renames tokens in type positions and conservatively handles
+the ambiguous construct `X.member`:
 
   * a token that is declared as a field or local anywhere in the same file is
     treated as a variable, so `h.foo` in `u.java` stays `h.foo`, because
@@ -17,12 +17,21 @@ Renamed positions: class/interface/extends/implements/throws declarations,
 declared types, `new X(`, `new X[`, casts `(X)`, `instanceof X`, `catch (X`,
 and the class' own constructor name.
 
-Usage:  python3 tools/rename.py     -> decompiled/final/
+The tracked source-repairs.patch then resolves remaining qualifiers and
+records the bytecode-guided compilation repairs. Generation uses temporary
+staging so a failed patch leaves the destination files intact.
+
+Usage: python3 tools/rename.py -> decompiled/final/
 """
 
 import os
 import re
 import sys
+import argparse
+from pathlib import Path
+import shutil
+import subprocess
+import tempfile
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 SRC = os.path.join(ROOT, 'decompiled', 'renamed')
@@ -184,11 +193,23 @@ def rename_source(text, current_class_obf):
     return text
 
 
-def main():
+def generate(destination):
+    """Generate renamed sources and apply the reviewed bytecode repair patch."""
+    destination = Path(destination)
+    destination.mkdir(parents=True, exist_ok=True)
+    with tempfile.TemporaryDirectory(prefix='stranded2-recovered-') as staging:
+        write_renamed_sources(staging)
+        patch = Path(__file__).with_name('source-repairs.patch').resolve()
+        subprocess.run(['git', 'apply', str(patch)], cwd=staging, check=True)
+        for source in sorted(Path(staging).iterdir()):
+            shutil.copy2(source, destination / source.name)
+
+
+def write_renamed_sources(destination):
+    """Write the mechanical class-name transformation before source repairs."""
     if not os.path.isdir(SRC):
-        print('missing %s' % SRC)
-        return 1
-    os.makedirs(DST, exist_ok=True)
+        raise FileNotFoundError(SRC)
+    os.makedirs(destination, exist_ok=True)
 
     written = []
     for name in sorted(os.listdir(SRC)):
@@ -199,16 +220,22 @@ def main():
                    errors='replace').read()
         out = rename_source(src, base)
         newbase = CLASSES.get(base, base)
-        open(os.path.join(DST, newbase + '.java'), 'w',
+        open(os.path.join(destination, newbase + '.java'), 'w',
              encoding='utf-8').write(out)
         written.append((base, newbase))
 
-    with open(os.path.join(DST, 'RENAME_MAP.txt'), 'w') as f:
+    with open(os.path.join(destination, 'RENAME_MAP.txt'), 'w') as f:
         for k in sorted(CLASSES):
             f.write('%-22s -> %s\n' % (k, CLASSES[k]))
         f.write('\n%d files written\n' % len(written))
 
-    print('wrote %d files to %s' % (len(written), DST))
+
+def main():
+    parser = argparse.ArgumentParser(description='Regenerate renamed and repaired Java source.')
+    parser.add_argument('--output', type=Path, default=Path(DST))
+    args = parser.parse_args()
+    generate(args.output)
+    print('wrote recovered Java sources to %s' % args.output)
     return 0
 
 

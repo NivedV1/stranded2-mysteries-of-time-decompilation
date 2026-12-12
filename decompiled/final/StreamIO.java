@@ -4,13 +4,13 @@
 import java.io.DataInputStream;
 
 public final class StreamIO {
-    public static byte[] a(DataInputStream dataInputStream, int n2) {
+    public static byte[] a(DataInputStream dataInputStream, int n2) throws java.io.IOException {
         byte[] byArray = new byte[n2];
         dataInputStream.readFully((byte[])byArray);
         return byArray;
     }
 
-    public static byte[] byte_arr_a(DataInputStream dataInputStream) {
+    public static byte[] byte_arr_a(DataInputStream dataInputStream) throws java.io.IOException {
         int n2 = dataInputStream.readShort();
         byte[] byArray = new byte[n2];
         for (int i2 = 0; i2 < n2; ++i2) {
@@ -19,7 +19,7 @@ public final class StreamIO {
         return byArray;
     }
 
-    public static byte[][] byte_arr_arr_a(DataInputStream dataInputStream) {
+    public static byte[][] byte_arr_arr_a(DataInputStream dataInputStream) throws java.io.IOException {
         int n2 = dataInputStream.readShort();
         byte[][] byArrayArray = new byte[n2][];
         for (int i2 = 0; i2 < n2; ++i2) {
@@ -28,7 +28,7 @@ public final class StreamIO {
         return byArrayArray;
     }
 
-    public static short[] short_arr_a(DataInputStream dataInputStream) {
+    public static short[] short_arr_a(DataInputStream dataInputStream) throws java.io.IOException {
         int n2 = dataInputStream.readShort();
         short[] sArray = new short[n2];
         for (int i2 = 0; i2 < n2; ++i2) {
@@ -37,7 +37,7 @@ public final class StreamIO {
         return sArray;
     }
 
-    public static short[][] short_arr_arr_a(DataInputStream dataInputStream) {
+    public static short[][] short_arr_arr_a(DataInputStream dataInputStream) throws java.io.IOException {
         int n2 = dataInputStream.readShort();
         short[][] sArrayArray = new short[n2][];
         for (int i2 = 0; i2 < n2; ++i2) {
@@ -46,7 +46,7 @@ public final class StreamIO {
         return sArrayArray;
     }
 
-    public static int[] int_arr_a(DataInputStream dataInputStream) {
+    public static int[] int_arr_a(DataInputStream dataInputStream) throws java.io.IOException {
         int n2 = dataInputStream.readShort();
         int[] nArray = new int[n2];
         for (int i2 = 0; i2 < n2; ++i2) {
@@ -55,7 +55,7 @@ public final class StreamIO {
         return nArray;
     }
 
-    public static int[][] int_arr_arr_a(DataInputStream dataInputStream) {
+    public static int[][] int_arr_arr_a(DataInputStream dataInputStream) throws java.io.IOException {
         int n2 = dataInputStream.readShort();
         int[][] nArrayArray = new int[n2][];
         for (int i2 = 0; i2 < n2; ++i2) {

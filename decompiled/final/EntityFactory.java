@@ -26,7 +26,7 @@ public final class EntityFactory {
                 }
                 objectArray3[3] = objectArray;
                 objectArray3[4] = objectArray2;
-                HudRenderer.a((String[])objectArray, (int)nArray[1], (String)(objectArray2 == null ? null : objectArray2[0]), objectArray2 == null ? null : objectArray2[1]);
+                HudRenderer.a((String[])objectArray, (int)nArray[1], (String)(objectArray2 == null ? null : objectArray2[0]), (String)(objectArray2 == null ? null : objectArray2[1]));
                 for (n4 = 0; n4 < HudRenderer.var_int_arr_a.length && nArray[3] != HudRenderer.var_int_arr_a[n4]; ++n4) {
                 }
                 HudRenderer.b((int)n4);
