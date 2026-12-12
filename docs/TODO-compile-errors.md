@@ -11,7 +11,7 @@ python3 tools/verify_rename.py
 python3 tools/verify_compile.py
 ```
 
-The first command regenerates the curated sources into a temporary directory and compares all 33 Java files and the rename map byte for byte. The second performs a clean compilation into a temporary directory, then runs 453 focused comparisons against the supplied original JAR.
+The first command regenerates the curated sources into a temporary directory and compares all 33 Java files and the rename map byte for byte. The second performs a clean compilation into a temporary directory, then runs 481 focused comparisons against the supplied original JAR.
 
 The compiler check uses the bundled MIDP declarations. Device packaging, preverification, and full emulator gameplay remain to be established. The temporary class files are removed after verification.
 
@@ -48,7 +48,7 @@ The earlier inverse-name check was limited to mechanical renaming and exempted s
 
 `tools/CompilationChecks.java` loads the original JAR and the recovered classes in isolated class loaders. It selects original methods by their full parameter and return types, since the original bytecode includes methods that differ only in return type.
 
-The 453 comparisons cover the following behavior.
+The 481 comparisons cover the following behavior.
 
 - Save serialization and deserialization for boolean, byte, short, integer, and nested integer arrays, including null arrays and truncated input.
 - Resource stream readers, including malformed and negative-length input.
@@ -56,8 +56,9 @@ The 453 comparisons cover the following behavior.
 - The literal-null binary-search path and its exception type.
 - Text substitution and boolean text parsing.
 - Entity collision corner records for overlapping, touching, and separated positions.
+- Softkey press and release handling, including reversed layouts and disabled labels.
 
-These checks exercise utility and data-handling methods. Full rendering, controls, quests, time travel, audio, and save/load during live gameplay still require emulator comparison.
+These checks exercise utility and data-handling methods. The initial emulator run now verifies startup, introductory rendering, inventory navigation, movement, and camera scrolling. It also exposed and verified a repair to the right-softkey branch. [Emulator verification](emulator-check.md) records the observations and remaining coverage.
 
 ## MIDP declarations
 

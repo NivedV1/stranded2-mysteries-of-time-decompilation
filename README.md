@@ -19,7 +19,7 @@ Resource analysis now covers sprite animation bundles and world area grids.
 See [`decompiled/LEVEL_FORMAT.md`](decompiled/LEVEL_FORMAT.md) for the format and
 [`decompiled/NOTES-rename.md`](decompiled/NOTES-rename.md) for per-name evidence.
 
-**Compilation passes with zero errors.** A clean Java 8 target check compiles all game sources and the MIDP stubs, then runs 453 focused comparisons against the original JAR. Repairs and verification scope are recorded in [the compilation recovery notes](docs/TODO-compile-errors.md).
+**Compilation passes with zero errors.** A clean Java 8 target check compiles all game sources and the MIDP stubs, then runs 481 focused comparisons against the original JAR. Repairs and verification scope are recorded in [the compilation recovery notes](docs/TODO-compile-errors.md).
 
 ## Repository layout
 
@@ -49,6 +49,8 @@ tools/
   source-repairs.patch     Reviewed fixes applied after mechanical renaming
   verify_rename.py         Verify complete source regeneration
   verify_compile.py        Compile sources and run original-JAR comparisons
+  build_emulator.py        Package the recovered game for FreeJ2ME-Plus
+  EmulatorProbe.java       Send emulator input and capture its LCD
   CompilationChecks.java   Focused comparisons of recovered methods
   midp-stubs/              Minimal MIDP 2.0 / CLDC 1.1 surface for javac
 docs/
@@ -99,7 +101,7 @@ python3 tools/verify_rename.py
 python3 tools/verify_compile.py
 ```
 
-The compile check uses placeholder MIDP implementations and removes its temporary output. J2ME SDK configuration, device packaging, preverification, and full emulator comparison remain to be established.
+The compile check uses placeholder MIDP implementations and removes its temporary output. A separate build compiles against FreeJ2ME-Plus and packages the game for that emulator. Startup, title screens, introductory gameplay, inventory navigation, movement, and camera scrolling have been checked. [The emulator report](docs/emulator-check.md) includes screenshots, reproduction commands, and remaining coverage. Physical-device packaging and preverification remain to be established.
 
 ## Contributing
 

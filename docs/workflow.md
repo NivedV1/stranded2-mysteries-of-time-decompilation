@@ -31,7 +31,7 @@ python3 tools/verify_rename.py
 python3 tools/verify_compile.py
 ```
 
-The checks reproduce all 33 Java files, perform a clean compilation with the MIDP stubs, and compare 453 focused outcomes with the original JAR. [The compilation recovery notes](TODO-compile-errors.md) record their scope.
+The checks reproduce all 33 Java files, perform a clean compilation with the MIDP stubs, and compare 481 focused outcomes with the original JAR. [The compilation recovery notes](TODO-compile-errors.md) record their scope.
 
 To regenerate the repaired tree in a scratch directory, run the following command.
 

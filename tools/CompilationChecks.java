@@ -166,6 +166,66 @@ public final class CompilationChecks {
         }
     }
 
+    private static Field field(Class<?> owner, String name, Class<?> type) throws Exception {
+        for (Field candidate : owner.getDeclaredFields()) {
+            if (candidate.getName().equals(name) && candidate.getType() == type) {
+                candidate.setAccessible(true);
+                return candidate;
+            }
+        }
+        throw new AssertionError("Missing field " + owner.getName() + "." + name);
+    }
+
+    private static int[] softkeyResult(ClassLoader loader, boolean recovered,
+                                       int key, boolean reversed, boolean disabled) throws Exception {
+        Class<?> input = loader.loadClass(recovered ? "StringBufferUtil" : "t");
+        Class<?> command = loader.loadClass("javax.microedition.lcdui.Command");
+        field(input, recovered ? "var_boolean_a" : "a", boolean.class).set(null, reversed);
+        for (String name : new String[] {"a", "b", "c"}) {
+            field(input, recovered ? "var_int_" + name : name, int.class).set(null, 0);
+        }
+        field(input, recovered ? "var_int_d" : "d", int.class).set(null, -6);
+        field(input, recovered ? "var_int_e" : "e", int.class).set(null, -7);
+        field(input, recovered ? "var_int_f" : "f", int.class).set(null, -8);
+        field(input, "j", int.class).set(null, reversed ? 2 : 1);
+        field(input, "k", int.class).set(null, reversed ? 1 : 2);
+        Constructor<?> constructor = command.getConstructor(String.class, int.class, int.class);
+        field(input, recovered ? "var_javax_microedition_lcdui_Command_a" : "a", command)
+                .set(null, constructor.newInstance("+", 1, reversed ? 2 : 1));
+        field(input, recovered ? "var_javax_microedition_lcdui_Command_b" : "b", command)
+                .set(null, constructor.newInstance("-", 1, reversed ? 1 : 2));
+        char[] sentinel = (char[])field(input, recovered ? "var_char_arr_h" : "h", char[].class).get(null);
+        field(input, recovered ? "var_char_arr_f" : "f", char[].class)
+                .set(null, disabled ? sentinel : "OK".toCharArray());
+        field(input, recovered ? "var_char_arr_g" : "g", char[].class)
+                .set(null, disabled ? sentinel : "Back".toCharArray());
+        Method press = method(loader, recovered ? "StringBufferUtil" : "t", "a",
+                void.class, int.class, boolean.class);
+        Object failure = invoke(press, key, true);
+        if (failure != null) {
+            throw new AssertionError("Softkey input failed: " + failure);
+        }
+        int[] result = new int[4];
+        result[0] = field(input, recovered ? "var_int_a" : "a", int.class).getInt(null);
+        result[1] = field(input, recovered ? "var_int_b" : "b", int.class).getInt(null);
+        result[2] = field(input, recovered ? "var_int_c" : "c", int.class).getInt(null);
+        invoke(press, key, false);
+        result[3] = field(input, recovered ? "var_int_c" : "c", int.class).getInt(null);
+        return result;
+    }
+
+    private static void checkSoftkeys(ClassLoader original, ClassLoader recovered) throws Exception {
+        for (boolean reversed : new boolean[] {false, true}) {
+            for (boolean disabled : new boolean[] {false, true}) {
+                for (int key : new int[] {-6, 6, -7, 7, -8, 48, 53}) {
+                    equal(softkeyResult(original, false, key, reversed, disabled),
+                            softkeyResult(recovered, true, key, reversed, disabled),
+                            "softkey " + key + " reversed=" + reversed + " disabled=" + disabled);
+                }
+            }
+        }
+    }
+
     public static void main(String[] arguments) throws Exception {
         URL jar = new File(arguments[0]).toURI().toURL();
         URL classes = new File(arguments[1]).toURI().toURL();
@@ -175,6 +235,7 @@ public final class CompilationChecks {
             checkSort(original, recovered);
             checkText(original, recovered);
             checkEntityCollision(original, recovered);
+            checkSoftkeys(original, recovered);
         }
         System.out.println("Passed " + checks + " focused comparisons against the original JAR");
     }

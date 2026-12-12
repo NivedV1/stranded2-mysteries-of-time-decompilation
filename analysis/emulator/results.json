@@ -1,0 +1,57 @@
+{
+  "emulator": "FreeJ2ME-Plus 1.53",
+  "emulator_release": "https://github.com/TASEmulators/freej2me-plus/releases/tag/1.53",
+  "emulator_source_commit": "52b25f75824d247c23e352625be45157bfe87620",
+  "emulator_jar_sha256": "ddfd1a6da7abecff267b7ec4067dfd2869c578280f798ddbba8e1df463ca0105",
+  "source_jar_sha256": "643346a663f22d2563d4383aea9f1be32c5eafd702ed7a1e104cafcd47f3c212",
+  "recovered_jar_sha256": "64c3282f0fe851732215eef7aa3c47f13adc5a84bd6815a730f617b16eaa0b39",
+  "runtime": "Amazon Corretto 21.0.6",
+  "display": {
+    "width": 480,
+    "height": 800
+  },
+  "encoding": "ISO_8859_1",
+  "audio": "disabled",
+  "frontend": "Headless emulator core using MobilePlatform and captured LCD buffers",
+  "observed_passes": [
+    "MIDlet startup",
+    "sound selection",
+    "title screen",
+    "main menu",
+    "new game",
+    "Episode 1 dialogue",
+    "island scene",
+    "Living Quarters scene",
+    "inventory opening",
+    "right-softkey inventory closing after repair",
+    "player movement",
+    "camera scrolling"
+  ],
+  "repair": {
+    "class": "StringBufferUtil",
+    "method": "a(int,boolean)",
+    "symptom": "Right softkey remained in inventory while original returned to gameplay",
+    "bytecode": "Original t.a(int,boolean) branches from offset 63 to 70 for right-softkey command dispatch",
+    "regression_cases": 28,
+    "regression_total": 481,
+    "retested_scene_transition": [
+      102,
+      101
+    ]
+  },
+  "limitations": [
+    "Full game completion untested",
+    "Audio disabled",
+    "Device preverification untested",
+    "Save/load after restart untested"
+  ],
+  "startup_capture_evidence": {
+    "original": "ev_a32f87b34abbf8988ef429098a75da7206459da42321b4b5146c4b5881221450",
+    "recovered": "ev_e518bf823faf132c55c8be53c72731bba693f99d84f145ac482e34ad11ad26df"
+  },
+  "pixel_matches": {
+    "sound": true,
+    "title": true,
+    "inventory": true
+  }
+}

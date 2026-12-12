@@ -58,54 +58,33 @@ public final class StringBufferUtil {
      * Enabled force condition propagation
      * Lifted jumps to return sites
      */
-    public static void a(int n2, boolean pressed) {
-        int direction;
-        block5: {
-            int n4;
-            block8: {
-                block7: {
-                    int n5;
-                    block6: {
-                        n4 = StringBufferUtil.int_a((int)n2);
-                        if (!pressed) break block5;
-                        int n6 = 1;
-                        n5 = -1;
-                        if (var_boolean_a) {
-                            n6 = -1;
-                            n5 = 1;
-                        }
-                        if (n2 != var_int_d && n2 != -var_int_d) break block6;
-                        direction = n6;
-                        break block7;
-                    }
-                    if (n2 == var_int_e || n2 == -var_int_e) {
-                        direction = n5;
-                    }
-                    break block8;
-                }
-                Command command = var_javax_microedition_lcdui_Command_a;
-                char[] cArray = var_char_arr_f;
-                if (direction == -1) {
-                    command = var_javax_microedition_lcdui_Command_b;
-                    cArray = var_char_arr_g;
-                }
-                if (cArray == var_char_arr_h) return;
-                StringBufferUtil.a((Command)command);
-                return;
-            }
-            boolean bl = false;
-            if (bl) {
-                return;
-            }
-            if (n2 == var_int_f) {
-                StringBufferUtil.void_a((int)0xA00000);
-                return;
-            }
-            StringBufferUtil.void_b((int)n4);
-            StringBufferUtil.void_a((int)n4);
+    public static void a(int keyCode, boolean pressed) {
+        int mappedKey = StringBufferUtil.int_a(keyCode);
+        if (!pressed) {
+            var_int_c = 0;
             return;
         }
-        var_int_c = 0;
+        int direction = 0;
+        if (keyCode == var_int_d || keyCode == -var_int_d) {
+            direction = var_boolean_a ? -1 : 1;
+        } else if (keyCode == var_int_e || keyCode == -var_int_e) {
+            direction = var_boolean_a ? 1 : -1;
+        }
+        if (direction != 0) {
+            Command command = direction == 1 ? var_javax_microedition_lcdui_Command_a
+                    : var_javax_microedition_lcdui_Command_b;
+            char[] label = direction == 1 ? var_char_arr_f : var_char_arr_g;
+            if (label != var_char_arr_h) {
+                StringBufferUtil.a(command);
+            }
+            return;
+        }
+        if (keyCode == var_int_f) {
+            StringBufferUtil.void_a(0xA00000);
+            return;
+        }
+        StringBufferUtil.void_b(mappedKey);
+        StringBufferUtil.void_a(mappedKey);
     }
 
     private static int int_a(int n2) {
