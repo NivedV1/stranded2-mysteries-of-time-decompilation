@@ -11,10 +11,11 @@ The initial import includes 33 Java classes decompiled with CFR 0.152, a second 
 Class names have since been recovered and applied: 32 classes now carry semantic
 names, proven faithful by a structural check rather than by compilation.
 
-The resource container and the level-data format are fully mapped:
+Resource analysis now covers sprite animation bundles and world area grids.
 
-* All 133 per-map files (`4ab`–`52f`) parse byte-for-byte to their exact length.
+* All 133 animation bundles (`4ab`–`52f`) parse to their exact length.
 * The global sprite page table (`4aa`) is decoded: 24 pages, 932 sprites.
+* The world table identifies 46 area grids, with original-artwork previews below.
 
 See [`decompiled/LEVEL_FORMAT.md`](decompiled/LEVEL_FORMAT.md) for the format and
 [`decompiled/NOTES-rename.md`](decompiled/NOTES-rename.md) for per-name evidence.
@@ -36,7 +37,7 @@ decompiled/
   resource_manifest.txt    Existing resource inspection output
   decode_report.json       Decoder classifications and entry metadata
   final/                   Curated output with semantic class names
-  maps_report.json         Per-map parse statistics for all 133 maps
+  maps_report.json         Parse statistics for all 133 animation bundles
   LEVEL_FORMAT.md          Documented container, sprite table and level format
   NOTES-rename.md          Evidence for every class rename
   extracted/               Generated assets, ignored by Git
@@ -44,7 +45,9 @@ tools/
   decode.py                Decode resource containers and write a report
   resdump.py               Inspect resource container entries
   hdr_probe.py             Explore candidate resource header layouts
-  levelmap.py              Parse and validate every map file (133/133)
+  levelmap.py              Parse composite sprite and animation bundles
+  worldmap.py              Export world grids, names, connections and previews
+  map-viewer.html          Template for the generated local map viewer
   rename.py                Apply curated class names to decompiled/renamed/
   verify_rename.py         Prove the rename pass changed only class names
   midp-stubs/              Minimal MIDP 2.0 / CLDC 1.1 surface for javac
@@ -52,6 +55,8 @@ docs/
   provenance.md            Input identity, manifest, and import details
   workflow.md              Analysis commands and recovery priorities
   TODO-compile-errors.md   Remaining CFR compile errors, by file and cause
+  map-analysis.md          World area format, rendering and evidence
+analysis/maps/             Decoded world data and local interactive viewer
 ```
 
 ## Getting started
@@ -67,6 +72,21 @@ python3 tools/decode.py
 ```
 
 The decoder writes typed assets into `decompiled/extracted/` and refreshes `decompiled/decode_report.json`. Review report changes before committing them. File classifications and text detection are working analysis heuristics that require confirmation against the game code.
+
+## World map analysis
+
+The recovered world table contains **46 areas**, including **38 named entries**, across three time periods. The exporter resolves their tile grids, 1,173 scenery placements, and 86 stored connection records to the original sprite images.
+
+Open [the map viewer](analysis/maps/index.html) locally to browse rendered areas, switch time periods, inspect tile properties, and show exit regions. GitHub displays HTML as source, so download or clone the repository to use the viewer. [Decoded world data](analysis/maps/world.json) and [the format and evidence notes](docs/map-analysis.md) are included.
+
+Regenerate the previews with Python 3 and Pillow.
+
+```sh
+python3 -m pip install -r requirements-analysis.txt
+python3 tools/worldmap.py
+```
+
+The 133 resources at `4ab` through `52f` contain composite sprite frames and animation sequences. The separate area table in `43d` identifies the world grids. Previews use the first animation frame and stored scenery placements. Live characters, story-dependent changes, and lighting require further recovery.
 
 Read [the analysis workflow](docs/workflow.md) for decompiler reproduction and the next recovery tasks. [Input provenance](docs/provenance.md) records the supplied JAR's checksum and manifest.
 

@@ -1,0 +1,161 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Stranded 2 world areas</title>
+<style>
+* { box-sizing: border-box; }
+body { margin: 0; color: #e7e9e1; background: #141b19; font: 15px/1.5 system-ui, sans-serif; }
+header { padding: 24px 30px 18px; border-bottom: 1px solid #34423d; }
+h1 { margin: 0 0 5px; font-size: 26px; letter-spacing: -.6px; }
+p { margin: 6px 0; color: #b6c3b8; }
+main { display: grid; grid-template-columns: 280px minmax(0, 1fr); }
+aside { padding: 20px; border-right: 1px solid #34423d; height: calc(100vh - 130px); overflow: auto; }
+input, select { width: 100%; padding: 9px; margin-bottom: 10px; background: #202d26; border: 1px solid #506456; border-radius: 5px; color: #f0f3e9; }
+button { color: inherit; cursor: pointer; }
+.area { display: block; width: 100%; margin: 5px 0; padding: 9px 11px; text-align: left; background: transparent; border: 1px solid transparent; border-radius: 5px; }
+.area:hover, .area[aria-current=true] { background: #293b30; border-color: #789b75; }
+.area small { display: block; color: #b6c3b8; }
+section { min-width: 0; padding: 24px 30px; }
+h2 { margin: 0; font-size: 23px; }
+.controls { display: flex; gap: 20px; flex-wrap: wrap; margin: 18px 0; }
+.controls label { cursor: pointer; }
+.controls input { width: auto; margin: 0 6px 0 0; }
+#viewport { overflow: auto; max-height: 70vh; background: #0d1210; border: 1px solid #34423d; }
+#stage { position: relative; }
+#map { display: block; image-rendering: pixelated; }
+#overlay { position: absolute; top: 0; left: 0; pointer-events: none; }
+#details { margin: 10px 0; }
+#links button { border: 1px solid #506456; background: #202d26; border-radius: 4px; margin: 4px 6px 4px 0; padding: 6px 10px; }
+#tile { min-height: 26px; color: #cfdfbd; }
+a { color: #bfdda6; }
+@media(max-width: 740px) { main { grid-template-columns: 1fr; } aside { height: 230px; border-bottom: 1px solid #34423d; } section, header { padding: 18px; } }
+</style>
+<header>
+<h1>Stranded 2 · World areas</h1>
+<p id="summary"></p>
+<p>Recovered from the supplied game files. Previews show the first animation frame and placed scenery.</p>
+</header>
+<main>
+<aside aria-label="Area selection">
+<input id="search" aria-label="Search areas" placeholder="Search area or resource">
+<select id="period" aria-label="Time period"><option value="">All time periods</option></select>
+<div id="areas"></div>
+</aside>
+<section>
+<h2 id="title"></h2><p id="details"></p>
+<div class="controls">
+<label><input type="checkbox" id="objects" checked>Placed scenery</label>
+<label><input type="checkbox" id="grid">Tile grid</label>
+<label><input type="checkbox" id="flags">Tile flag bit 0</label>
+<label><input type="checkbox" id="exits">Exit regions</label>
+</div>
+<div id="viewport"><div id="stage"><img id="map" alt=""><canvas id="overlay"></canvas></div></div>
+<p id="tile">Move over a tile to inspect its stored values.</p>
+<p id="flag-note" hidden>Red cells have tile flag bit 0 set. Movement also depends on height, entities, and story state.</p>
+<div id="links" aria-label="Connected areas"></div>
+<p id="limitations"></p>
+<p><a href="world.json" download>Download decoded world data</a></p>
+</section>
+</main>
+<script id="data" type="application/json">__MAP_DATA__</script>
+<script>
+const data = JSON.parse(document.getElementById('data').textContent);
+const el = id => document.getElementById(id);
+let selected = null;
+el('summary').textContent = `${data.areas.length} areas · ${data.connections.length} stored connections · ${data.tile_size}-pixel tiles`;
+el('limitations').textContent = data.rendering;
+Object.entries(data.periods).forEach(([value, label]) => {
+  const option = document.createElement('option');
+  option.value = value;
+  option.textContent = label;
+  el('period').append(option);
+});
+function areaName(area) { return area.name || `Unnamed area ${area.id}`; }
+function listAreas() {
+  const search = el('search').value.toLowerCase();
+  const period = el('period').value;
+  el('areas').replaceChildren();
+  data.areas.filter(area => (period === '' || area.period === Number(period)) &&
+    `${areaName(area)} ${area.id} ${area.resource}`.toLowerCase().includes(search)).forEach(area => {
+      const button = document.createElement('button');
+      button.className = 'area';
+      button.setAttribute('aria-current', selected && selected.id === area.id ? 'true' : 'false');
+      button.append(document.createTextNode(`${area.id} · ${areaName(area)}`));
+      const detail = document.createElement('small');
+      detail.textContent = `${data.periods[area.period]} · ${area.width} × ${area.height}`;
+      button.append(detail);
+      button.addEventListener('click', () => selectArea(area.id));
+      el('areas').append(button);
+    });
+}
+function drawOverlay() {
+  const canvas = el('overlay');
+  canvas.width = selected.width * data.tile_size;
+  canvas.height = selected.height * data.tile_size;
+  const context = canvas.getContext('2d');
+  const size = data.tile_size;
+  if (el('flags').checked) {
+    context.fillStyle = 'rgba(255, 70, 70, .38)';
+    selected.tiles.forEach((tile, index) => {
+      if (tile !== 255 && (selected.tile_properties[tile][0] & 1)) {
+        context.fillRect(index % selected.width * size, Math.floor(index / selected.width) * size, size, size);
+      }
+    });
+  }
+  el('flag-note').hidden = !el('flags').checked;
+  if (el('grid').checked) {
+    context.strokeStyle = 'rgba(235,255,230,.25)';
+    context.beginPath();
+    for (let x = 0; x <= canvas.width; x += size) { context.moveTo(x, 0); context.lineTo(x, canvas.height); }
+    for (let y = 0; y <= canvas.height; y += size) { context.moveTo(0, y); context.lineTo(canvas.width, y); }
+    context.stroke();
+  }
+  if (el('exits').checked) {
+    context.strokeStyle = '#f5d663';
+    context.lineWidth = 2;
+    context.font = '14px system-ui';
+    context.fillStyle = '#fff2a6';
+    data.connections.filter(connection => connection.source === selected.id).forEach(connection => {
+      const clamp = (value, limit) => Math.max(0, Math.min(limit - 1, value));
+      const x1 = clamp(connection.x1, selected.width);
+      const y1 = clamp(connection.y1, selected.height);
+      const x2 = clamp(connection.x2, selected.width);
+      const y2 = clamp(connection.y2, selected.height);
+      context.strokeRect(x1 * size, y1 * size, (x2 - x1 + 1) * size, (y2 - y1 + 1) * size);
+      context.fillText(`→ ${connection.target}`, x1 * size + 3, y1 * size + 15);
+    });
+  }
+}
+function selectArea(id) {
+  selected = data.areas[id];
+  el('title').textContent = areaName(selected);
+  el('details').textContent = `Area ${id} · ${data.periods[selected.period]} · resource ${selected.resource} · ${selected.width} × ${selected.height} tiles · ${selected.objects.length} scenery placements`;
+  el('map').src = el('objects').checked ? selected.image : selected.terrain_image;
+  el('map').alt = `${areaName(selected)}, ${data.periods[selected.period]}`;
+  el('stage').style.width = `${selected.width * data.tile_size}px`;
+  el('stage').style.height = `${selected.height * data.tile_size}px`;
+  el('links').replaceChildren();
+  const targets = [...new Set(data.connections.filter(connection => connection.source === id).map(connection => connection.target))];
+  targets.forEach(target => {
+    const button = document.createElement('button');
+    button.textContent = `→ ${areaName(data.areas[target])} (${target})`;
+    button.addEventListener('click', () => selectArea(target));
+    el('links').append(button);
+  });
+  drawOverlay();
+  listAreas();
+}
+el('map').addEventListener('mousemove', event => {
+  const col = Math.floor(event.offsetX / data.tile_size);
+  const row = Math.floor(event.offsetY / data.tile_size);
+  const tile = selected.tiles[row * selected.width + col];
+  const properties = tile === 255 ? 'empty' : `flags ${selected.tile_properties[tile][0] & 255}, category ${selected.tile_properties[tile][1]}, elevation ${selected.tile_properties[tile][2]}`;
+  el('tile').textContent = `Column ${col}, row ${row} · tile ${tile} · ${properties}`;
+});
+el('search').addEventListener('input', listAreas);
+el('period').addEventListener('change', listAreas);
+['objects', 'grid', 'flags', 'exits'].forEach(id => el(id).addEventListener('change', () => selectArea(selected.id)));
+selectArea(13);
+</script>
+</html>

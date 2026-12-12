@@ -1,35 +1,13 @@
 #!/usr/bin/env python3
-"""Parser for the Stranded 2 composite sprite and animation bundles.
+"""Parse Stranded 2 composite sprite frames and animation sequences.
 
-Everything here was recovered from the game's own loader bytecode
-(`decompiled/classes/n.java`) plus byte-level validation against all 133
-map files in the jar.  Every map file parses to its exact length, which supports the recovered structural grammar. World grids are parsed by worldmap.py.
+The historical parse_map/layer1/layer2 names are preserved for existing callers.
+Resource 4ab + bundle_id contains frames of (sprite_reference, x, y), sequences
+of (frame_index, duration / 10), and sprite dependency bitsets. Resource 4aa
+maps 1488 sprite references to 932 PNG images and J2ME transform codes.
 
-Resource handle layout (from `w.a(int)` / `w.b(int)`):
-
-    handle = (channel << 16) | index
-    channel 0x21FF  -> string / asset bundle table
-    channel 0x200   -> raw resource file named Integer.toHexString(index)
-    channel 0x300   -> same, but read with a length-prefixed stream
-
-`s.n.a(int)` (resource 0x30004AA == file "4aa") holds the global sprite
-page table; `n.a(map)` (0x30004AB+n == file "4ab"+n) holds one map.
-
-Map file grammar (little-endian? no -- all big-endian, as DataInputStream):
-
-    u16 groupCount1
-    repeat groupCount1:
-        u8  n
-        n * (u16 a, u16 b, u16 c)      # 6-byte records, coords are signed
-    u16 groupCount2
-    repeat groupCount2:
-        u8  n
-        n * (u16 a, u16 b)             # 4-byte records
-    u8  bitsetCount
-    repeat bitsetCount:
-        u16 bitCount
-        u8  hdr[2]                     # 2-byte header, meaning unconfirmed
-        u8  bits[(bitCount + 7) // 8]
+All fields are big-endian. See docs/map-analysis.md and worldmap.py for the
+separate world area grids, names, scenery placements, and previews.
 """
 
 import struct
@@ -81,7 +59,7 @@ class Reader:
 
 
 def parse_map(data):
-    """Parse one map blob.  Raises if the grammar does not consume exactly."""
+    """Parse one animation bundle, rejecting incomplete or trailing data."""
     r = Reader(data)
 
     layer1 = []
@@ -111,6 +89,8 @@ def parse_map(data):
 def parse_sprite_page_table(data):
     """0x4AA: u16[24] page sizes (sprite ids per atlas page), then
     1488 * (u16 spriteId, u8 transform).  Sum of pages == 932."""
+    if len(data) < 48 or (len(data) - 48) % 3:
+        raise ValueError('Malformed sprite page table')
     pages = list(struct.unpack_from('>24H', data, 0))
     entries = []
     off = 48
@@ -137,7 +117,7 @@ def map_files():
 
 def main():
     files = map_files()
-    print('map files found: %d (expected %d)' % (len(files), MAP_COUNT))
+    print('animation bundles found: %d (expected %d)' % (len(files), MAP_COUNT))
     ok = 0
     stats = []
     for mid, name in files:
@@ -151,6 +131,7 @@ def main():
         recs = sum(len(g) for g in m['layer1'])
         stats.append({
             'map_id': mid,
+            'bundle_id': mid - MAP_BASE,
             'file': name,
             'size': len(data),
             'groups1': len(m['layer1']),
@@ -178,7 +159,7 @@ def main():
                   % (s['map_id'], s['groups1'], s['records1'],
                      s['groups2'], s['records2'], s['bitsets']))
         print('  ...')
-    return 0 if ok == len(files) else 1
+    return 0 if ok == MAP_COUNT and len(files) == MAP_COUNT else 1
 
 
 if __name__ == '__main__':

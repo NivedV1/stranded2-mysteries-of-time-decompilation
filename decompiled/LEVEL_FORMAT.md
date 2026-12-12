@@ -1,152 +1,47 @@
-# Stranded 2 — resource & level-data format
+# Stranded 2 resource and world formats
 
-Everything below was recovered from the game's own loader bytecode
-(`n.java`, `w.java`, `v.java`) and then validated against the bytes in the jar.
-The map grammar is proven by **133/133 files parsing to their exact length**.
+The world table contains **46 area entries**, of which 38 have stored names. The 133 files at `4ab` through `52f` hold composite sprite frames and animation sequences. Earlier notes assigned those files world-map semantics. The drawing code in `ad` and `v` establishes their animation roles.
 
-All integers are big-endian (`DataInputStream`). All coordinate fields are
-signed 16-bit fixed point.
+Full field definitions, source-method references, verification results, and unresolved fields are recorded in [the map analysis](../docs/map-analysis.md). [The local viewer](../analysis/maps/index.html) renders the 46 world areas with original terrain and placed scenery. [The decoded world export](../analysis/maps/world.json) includes tile grids, names, connections, and scenery coordinates.
 
----
+## Resource containers
 
-## 1. Resource container
+`w.b(int)` reads the following big-endian header.
 
-Resources are addressed by a 32-bit *handle*:
-
-```
-handle = (channel << 16) | index
-```
-
-`w.a(int)` decodes it as:
-
-| constant | channel | meaning |
-|---|---|---|
-| `0x2000000` | `0x200` | plain resource, file name = `Integer.toHexString(index)` |
-| `0x3000000` | `0x300` | same file, opened as a length-prefixed stream |
-| `0x21000000` | `0x21FF` | indirection through the container table (`w.b`) |
-
-`w.b(int)` parses the container header:
-
-```
-u16 flags        bit15: ids are consecutive -> one u16 base id follows
-                 bit14: offsets are 32-bit (else 16-bit)
+```text
+u16 flags
 u16 count
-count * { u16 id, u16|u32 offset }        # interleaved: id then offset
-u32 end                                   # == file length
+if flags & 0x8000
+    u16 first_id
+repeat count
+    if IDs are explicit
+        u16 id
+    u16 offset, or u32 offset when flags & 0x4000
+u32 end_offset
 ```
 
-Entry *i* occupies `offset[i] .. offset[i+1]`; `offset[0]` is the end of the
-header. This layout was checked for consistency across every container in the
-jar (`offs[0] == header_end` and `end == file_len`).
+IDs are consecutive when flag `0x8000` is set. An entry spans its offset through the next offset, with the last entry ending at `end_offset`. The current parser checks header boundaries and offsets against file lengths.
 
-### Blob families
+## Sprite and animation resources
 
-| ids | content |
-|---|---|
-| `1`, `2` | intro text + image |
-| `3`–`8` | 776-entry string bundles (locale-parallel; `4` = English, `3` = Italian) |
-| `9`–`2f` | sprite PNG atlases, ids implicit |
-| `4aa` | global sprite page table (below) |
-| `4ab`–`52f` | 133 per-map level files |
-| `43d` | animation/sprite definition table |
-| `138` | MIDI (`MThd`) |
-| `1xx` band | 16 raw PNGs + the 9 still-unresolved blobs |
+- `4aa` contains 24 page sizes, followed by 1,488 sprite references with J2ME transform codes. These resolve to 932 PNG assets in containers `9` through `20`.
+- `4ab` through `52f` contain 133 animation bundles. Their first section contains frames of `(sprite_reference, x_pixels, y_pixels)` pieces. The next section contains animation steps of `(frame_index, duration / 10)`.
+- Their final bitsets mark sprite dependencies. The two-byte field after capacity holds the number of set bits. Every stored population count matches its payload.
+- The historical `maps_report.json` filename is retained. `bundle_id` gives the actual 0–132 animation bundle index. The legacy `map_id` field holds the numeric resource filename.
 
----
+## World area resources
 
-## 2. Global sprite page table — resource `4aa`
+`i.a(1085)` reads metadata from `43d`, including 46 area records and 86 connection records. Each area record supplies a resource handle, environment flag, an unresolved field, a name handle, and a time-period index.
 
-Loaded by `n.a()` as handle `0x30004AA` (= `50332842 & 0x7FFF`).
+`u.q(int)` opens the selected area resource and reads a theme, row count, column count, a row-major tile grid, and a list of scenery placements. Tiles are 24 pixels wide and high. The files retain small trailers whose semantics require further recovery.
 
-```
-s16[24]                     page sizes, in sprites per atlas page
-1488 * { s16 spriteId, u8 paletteIndex }
+Resources previously labelled unresolved animation chunks, including `119`, `145`, `184`, `19d`, `19e`, `1aa`, `1ab`, and `12b`, are referenced directly by the recovered world table. Resource `43d` is a structured collection of length-prefixed arrays.
+
+## Reproduce
+
+```sh
+python3 tools/levelmap.py
+python3 tools/worldmap.py
 ```
 
-Measured: 4512 bytes total = 48-byte header + 1488 × 3 bytes, exact.
-Page sizes are
-
-```
-37 30 117 22 98 78 49 58 64 7 37 9 1 70 69 25 87 15 12 12 4 13 11 7
-```
-
-which sum to **932**, so sprite ids run `0..931` and the 24 atlases are
-contiguous. The 1488 entries are `(spriteId, paletteIndex)` pairs — 932
-sprites, several palette variants each.
-
----
-
-## 3. Per-map level format — resources `4ab` … `52f`
-
-Loaded by `n.a(int map)` as handle `(map + 50332843) & 0x7FFF`, i.e. file
-`4ab + map`. Map ids run **1195 … 1327**.
-
-### Grammar
-
-```
-u16 nGroups1
-repeat nGroups1:
-    u8  nElems
-    nElems * { s16, s16, s16 }          # 6-byte records
-u16 nGroups2
-repeat nGroups2:
-    u8  nElems
-    nElems * { s16, s16 }               # 4-byte records
-u8  nTilesets
-repeat nTilesets:
-    u16 bitCount
-    u8  hdr[2]                          # unconfirmed, constant per file
-    u8  bits[ceil(bitCount / 8)]
-```
-
-Every map ends exactly at the end of this sequence — no padding, no trailer.
-Alternative hypotheses for the tileset block (`ceil(n/8)`, `4+ceil(n/8)`,
-`2+n`, `n`) each fail on **all 133** files, which is what pins the header to
-2 bytes.
-
-### Record semantics
-
-* **Layer 1** (`nGroups1`, 6-byte records) — placed objects/entities. The three
-  signed 16-bit fields are x, y and a type/parameter word; the value is
-  dereferenced by `n.b(int)` as `571016496 + (tileset << 16) + tile`, i.e.
-  `(0x2209 << 16) | tile`, so the third field selects a sprite definition.
-* **Layer 2** (`nGroups2`, 4-byte records) — a second, coarser object list
-  (x, y pairs; no type word).
-* **Tileset block** — one bitmap per tileset, used as the collision/walkability
-  or tile-presence mask (`d.java`, the `BitSet` helper).
-
-### Measured totals (all 133 maps)
-
-| quantity | value |
-|---|---|
-| files | 133 (`4ab` … `52f`) |
-| total bytes | 113,096 |
-| smallest / largest | 201 / 11,308 bytes |
-| layer-1 groups / records | 1,939 / 12,474 |
-| layer-2 groups / records | 918 / 2,365 |
-| tileset bitmaps | 133 (exactly one per map) |
-
-Per-map figures are in `maps_report.json`.
-
-### Verifying
-
-```
-cd /home/nived/stranded2 && python3 tools/levelmap.py
-```
-
-Expected output: `parsed exactly: 133 / 133`.
-
----
-
-## 4. Non-level blobs
-
-Nine small blobs (`119 145 180 184 19d 19e 1aa 1ab 12b`) are **not** level
-data. They have zero literal handle references in code, fit no flat or nested
-grammar, are not PackBits or pair-RLE, carry no zlib wrapper, and are mostly
-prime-length. They are referenced *from inside other blobs* (e.g. `3aa` holds
-`0x2000119`, `43d` holds `0x3000119`), so they are payload chunks of the
-animation system rather than top-level resources.
-
-`43d` is characterised: 8,636 bytes = 16-byte header + 431 × 20-byte records,
-with `0x3000xxx` / `0x21FFxxxx` handles embedded in the records — an
-animation/sprite definition table.
+The first command validates all 133 animation bundles. The second exports the 46 world areas and generates the viewer using Pillow. It reads the supplied JAR and leaves the decompiled Java source intact.
