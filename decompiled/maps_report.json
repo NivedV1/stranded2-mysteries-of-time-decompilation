@@ -1,0 +1,1332 @@
+[
+ {
+  "map_id": 1195,
+  "file": "4ab",
+  "size": 5054,
+  "groups1": 109,
+  "records1": 694,
+  "groups2": 34,
+  "records2": 138,
+  "bitsets": 1
+ },
+ {
+  "map_id": 1196,
+  "file": "4ac",
+  "size": 3410,
+  "groups1": 65,
+  "records1": 465,
+  "groups2": 12,
+  "records2": 87,
+  "bitsets": 1
+ },
+ {
+  "map_id": 1197,
+  "file": "4ad",
+  "size": 256,
+  "groups1": 2,
+  "records1": 7,
+  "groups2": 1,
+  "records2": 4,
+  "bitsets": 1
+ },
+ {
+  "map_id": 1198,
+  "file": "4ae",
+  "size": 323,
+  "groups1": 6,
+  "records1": 15,
+  "groups2": 4,
+  "records2": 7,
+  "bitsets": 1
+ },
+ {
+  "map_id": 1199,
+  "file": "4af",
+  "size": 237,
+  "groups1": 1,
+  "records1": 6,
+  "groups2": 1,
+  "records2": 1,
+  "bitsets": 1
+ },
+ {
+  "map_id": 1200,
+  "file": "4b0",
+  "size": 231,
+  "groups1": 1,
+  "records1": 5,
+  "groups2": 1,
+  "records2": 1,
+  "bitsets": 1
+ },
+ {
+  "map_id": 1201,
+  "file": "4b1",
+  "size": 207,
+  "groups1": 1,
+  "records1": 1,
+  "groups2": 1,
+  "records2": 1,
+  "bitsets": 1
+ },
+ {
+  "map_id": 1202,
+  "file": "4b2",
+  "size": 201,
+  "groups1": 1,
+  "records1": 0,
+  "groups2": 1,
+  "records2": 1,
+  "bitsets": 1
+ },
+ {
+  "map_id": 1203,
+  "file": "4b3",
+  "size": 201,
+  "groups1": 1,
+  "records1": 0,
+  "groups2": 1,
+  "records2": 1,
+  "bitsets": 1
+ },
+ {
+  "map_id": 1204,
+  "file": "4b4",
+  "size": 213,
+  "groups1": 1,
+  "records1": 2,
+  "groups2": 1,
+  "records2": 1,
+  "bitsets": 1
+ },
+ {
+  "map_id": 1205,
+  "file": "4b5",
+  "size": 624,
+  "groups1": 9,
+  "records1": 58,
+  "groups2": 4,
+  "records2": 17,
+  "bitsets": 1
+ },
+ {
+  "map_id": 1206,
+  "file": "4b6",
+  "size": 2489,
+  "groups1": 33,
+  "records1": 327,
+  "groups2": 3,
+  "records2": 74,
+  "bitsets": 1
+ },
+ {
+  "map_id": 1207,
+  "file": "4b7",
+  "size": 11308,
+  "groups1": 122,
+  "records1": 1746,
+  "groups2": 27,
+  "records2": 122,
+  "bitsets": 1
+ },
+ {
+  "map_id": 1208,
+  "file": "4b8",
+  "size": 323,
+  "groups1": 6,
+  "records1": 15,
+  "groups2": 4,
+  "records2": 7,
+  "bitsets": 1
+ },
+ {
+  "map_id": 1209,
+  "file": "4b9",
+  "size": 233,
+  "groups1": 3,
+  "records1": 3,
+  "groups2": 1,
+  "records2": 4,
+  "bitsets": 1
+ },
+ {
+  "map_id": 1210,
+  "file": "4ba",
+  "size": 8481,
+  "groups1": 83,
+  "records1": 1294,
+  "groups2": 3,
+  "records2": 109,
+  "bitsets": 1
+ },
+ {
+  "map_id": 1211,
+  "file": "4bb",
+  "size": 219,
+  "groups1": 1,
+  "records1": 3,
+  "groups2": 1,
+  "records2": 1,
+  "bitsets": 1
+ },
+ {
+  "map_id": 1212,
+  "file": "4bc",
+  "size": 219,
+  "groups1": 1,
+  "records1": 3,
+  "groups2": 1,
+  "records2": 1,
+  "bitsets": 1
+ },
+ {
+  "map_id": 1213,
+  "file": "4bd",
+  "size": 237,
+  "groups1": 1,
+  "records1": 6,
+  "groups2": 1,
+  "records2": 1,
+  "bitsets": 1
+ },
+ {
+  "map_id": 1214,
+  "file": "4be",
+  "size": 249,
+  "groups1": 1,
+  "records1": 8,
+  "groups2": 1,
+  "records2": 1,
+  "bitsets": 1
+ },
+ {
+  "map_id": 1215,
+  "file": "4bf",
+  "size": 213,
+  "groups1": 1,
+  "records1": 2,
+  "groups2": 1,
+  "records2": 1,
+  "bitsets": 1
+ },
+ {
+  "map_id": 1216,
+  "file": "4c0",
+  "size": 213,
+  "groups1": 1,
+  "records1": 2,
+  "groups2": 1,
+  "records2": 1,
+  "bitsets": 1
+ },
+ {
+  "map_id": 1217,
+  "file": "4c1",
+  "size": 213,
+  "groups1": 1,
+  "records1": 2,
+  "groups2": 1,
+  "records2": 1,
+  "bitsets": 1
+ },
+ {
+  "map_id": 1218,
+  "file": "4c2",
+  "size": 213,
+  "groups1": 1,
+  "records1": 2,
+  "groups2": 1,
+  "records2": 1,
+  "bitsets": 1
+ },
+ {
+  "map_id": 1219,
+  "file": "4c3",
+  "size": 207,
+  "groups1": 1,
+  "records1": 1,
+  "groups2": 1,
+  "records2": 1,
+  "bitsets": 1
+ },
+ {
+  "map_id": 1220,
+  "file": "4c4",
+  "size": 207,
+  "groups1": 1,
+  "records1": 1,
+  "groups2": 1,
+  "records2": 1,
+  "bitsets": 1
+ },
+ {
+  "map_id": 1221,
+  "file": "4c5",
+  "size": 213,
+  "groups1": 1,
+  "records1": 2,
+  "groups2": 1,
+  "records2": 1,
+  "bitsets": 1
+ },
+ {
+  "map_id": 1222,
+  "file": "4c6",
+  "size": 213,
+  "groups1": 1,
+  "records1": 2,
+  "groups2": 1,
+  "records2": 1,
+  "bitsets": 1
+ },
+ {
+  "map_id": 1223,
+  "file": "4c7",
+  "size": 357,
+  "groups1": 5,
+  "records1": 22,
+  "groups2": 1,
+  "records2": 6,
+  "bitsets": 1
+ },
+ {
+  "map_id": 1224,
+  "file": "4c8",
+  "size": 254,
+  "groups1": 2,
+  "records1": 8,
+  "groups2": 1,
+  "records2": 2,
+  "bitsets": 1
+ },
+ {
+  "map_id": 1225,
+  "file": "4c9",
+  "size": 536,
+  "groups1": 4,
+  "records1": 52,
+  "groups2": 1,
+  "records2": 6,
+  "bitsets": 1
+ },
+ {
+  "map_id": 1226,
+  "file": "4ca",
+  "size": 657,
+  "groups1": 8,
+  "records1": 64,
+  "groups2": 2,
+  "records2": 17,
+  "bitsets": 1
+ },
+ {
+  "map_id": 1227,
+  "file": "4cb",
+  "size": 677,
+  "groups1": 8,
+  "records1": 72,
+  "groups2": 2,
+  "records2": 10,
+  "bitsets": 1
+ },
+ {
+  "map_id": 1228,
+  "file": "4cc",
+  "size": 541,
+  "groups1": 5,
+  "records1": 52,
+  "groups2": 1,
+  "records2": 7,
+  "bitsets": 1
+ },
+ {
+  "map_id": 1229,
+  "file": "4cd",
+  "size": 374,
+  "groups1": 4,
+  "records1": 25,
+  "groups2": 1,
+  "records2": 6,
+  "bitsets": 1
+ },
+ {
+  "map_id": 1230,
+  "file": "4ce",
+  "size": 201,
+  "groups1": 1,
+  "records1": 0,
+  "groups2": 1,
+  "records2": 1,
+  "bitsets": 1
+ },
+ {
+  "map_id": 1231,
+  "file": "4cf",
+  "size": 9549,
+  "groups1": 129,
+  "records1": 1442,
+  "groups2": 33,
+  "records2": 135,
+  "bitsets": 1
+ },
+ {
+  "map_id": 1232,
+  "file": "4d0",
+  "size": 201,
+  "groups1": 1,
+  "records1": 0,
+  "groups2": 1,
+  "records2": 1,
+  "bitsets": 1
+ },
+ {
+  "map_id": 1233,
+  "file": "4d1",
+  "size": 273,
+  "groups1": 7,
+  "records1": 7,
+  "groups2": 1,
+  "records2": 7,
+  "bitsets": 1
+ },
+ {
+  "map_id": 1234,
+  "file": "4d2",
+  "size": 438,
+  "groups1": 10,
+  "records1": 32,
+  "groups2": 1,
+  "records2": 10,
+  "bitsets": 1
+ },
+ {
+  "map_id": 1235,
+  "file": "4d3",
+  "size": 547,
+  "groups1": 9,
+  "records1": 39,
+  "groups2": 1,
+  "records2": 27,
+  "bitsets": 1
+ },
+ {
+  "map_id": 1236,
+  "file": "4d4",
+  "size": 845,
+  "groups1": 11,
+  "records1": 99,
+  "groups2": 1,
+  "records2": 11,
+  "bitsets": 1
+ },
+ {
+  "map_id": 1237,
+  "file": "4d5",
+  "size": 201,
+  "groups1": 1,
+  "records1": 0,
+  "groups2": 1,
+  "records2": 1,
+  "bitsets": 1
+ },
+ {
+  "map_id": 1238,
+  "file": "4d6",
+  "size": 800,
+  "groups1": 11,
+  "records1": 90,
+  "groups2": 2,
+  "records2": 13,
+  "bitsets": 1
+ },
+ {
+  "map_id": 1239,
+  "file": "4d7",
+  "size": 273,
+  "groups1": 1,
+  "records1": 12,
+  "groups2": 1,
+  "records2": 1,
+  "bitsets": 1
+ },
+ {
+  "map_id": 1240,
+  "file": "4d8",
+  "size": 273,
+  "groups1": 1,
+  "records1": 12,
+  "groups2": 1,
+  "records2": 1,
+  "bitsets": 1
+ },
+ {
+  "map_id": 1241,
+  "file": "4d9",
+  "size": 255,
+  "groups1": 1,
+  "records1": 9,
+  "groups2": 1,
+  "records2": 1,
+  "bitsets": 1
+ },
+ {
+  "map_id": 1242,
+  "file": "4da",
+  "size": 213,
+  "groups1": 1,
+  "records1": 2,
+  "groups2": 1,
+  "records2": 1,
+  "bitsets": 1
+ },
+ {
+  "map_id": 1243,
+  "file": "4db",
+  "size": 213,
+  "groups1": 1,
+  "records1": 2,
+  "groups2": 1,
+  "records2": 1,
+  "bitsets": 1
+ },
+ {
+  "map_id": 1244,
+  "file": "4dc",
+  "size": 219,
+  "groups1": 1,
+  "records1": 3,
+  "groups2": 1,
+  "records2": 1,
+  "bitsets": 1
+ },
+ {
+  "map_id": 1245,
+  "file": "4dd",
+  "size": 815,
+  "groups1": 13,
+  "records1": 90,
+  "groups2": 3,
+  "records2": 16,
+  "bitsets": 1
+ },
+ {
+  "map_id": 1246,
+  "file": "4de",
+  "size": 759,
+  "groups1": 14,
+  "records1": 82,
+  "groups2": 2,
+  "records2": 14,
+  "bitsets": 1
+ },
+ {
+  "map_id": 1247,
+  "file": "4df",
+  "size": 283,
+  "groups1": 3,
+  "records1": 6,
+  "groups2": 1,
+  "records2": 12,
+  "bitsets": 1
+ },
+ {
+  "map_id": 1248,
+  "file": "4e0",
+  "size": 271,
+  "groups1": 3,
+  "records1": 6,
+  "groups2": 1,
+  "records2": 9,
+  "bitsets": 1
+ },
+ {
+  "map_id": 1249,
+  "file": "4e1",
+  "size": 306,
+  "groups1": 10,
+  "records1": 10,
+  "groups2": 1,
+  "records2": 10,
+  "bitsets": 1
+ },
+ {
+  "map_id": 1250,
+  "file": "4e2",
+  "size": 218,
+  "groups1": 2,
+  "records1": 2,
+  "groups2": 1,
+  "records2": 2,
+  "bitsets": 1
+ },
+ {
+  "map_id": 1251,
+  "file": "4e3",
+  "size": 288,
+  "groups1": 4,
+  "records1": 12,
+  "groups2": 1,
+  "records2": 4,
+  "bitsets": 1
+ },
+ {
+  "map_id": 1252,
+  "file": "4e4",
+  "size": 219,
+  "groups1": 1,
+  "records1": 3,
+  "groups2": 1,
+  "records2": 1,
+  "bitsets": 1
+ },
+ {
+  "map_id": 1253,
+  "file": "4e5",
+  "size": 207,
+  "groups1": 1,
+  "records1": 1,
+  "groups2": 1,
+  "records2": 1,
+  "bitsets": 1
+ },
+ {
+  "map_id": 1254,
+  "file": "4e6",
+  "size": 269,
+  "groups1": 3,
+  "records1": 9,
+  "groups2": 1,
+  "records2": 4,
+  "bitsets": 1
+ },
+ {
+  "map_id": 1255,
+  "file": "4e7",
+  "size": 1095,
+  "groups1": 68,
+  "records1": 89,
+  "groups2": 6,
+  "records2": 73,
+  "bitsets": 1
+ },
+ {
+  "map_id": 1256,
+  "file": "4e8",
+  "size": 346,
+  "groups1": 7,
+  "records1": 19,
+  "groups2": 2,
+  "records2": 7,
+  "bitsets": 1
+ },
+ {
+  "map_id": 1257,
+  "file": "4e9",
+  "size": 218,
+  "groups1": 2,
+  "records1": 2,
+  "groups2": 1,
+  "records2": 2,
+  "bitsets": 1
+ },
+ {
+  "map_id": 1258,
+  "file": "4ea",
+  "size": 329,
+  "groups1": 5,
+  "records1": 18,
+  "groups2": 1,
+  "records2": 5,
+  "bitsets": 1
+ },
+ {
+  "map_id": 1259,
+  "file": "4eb",
+  "size": 233,
+  "groups1": 3,
+  "records1": 3,
+  "groups2": 1,
+  "records2": 4,
+  "bitsets": 1
+ },
+ {
+  "map_id": 1260,
+  "file": "4ec",
+  "size": 233,
+  "groups1": 3,
+  "records1": 3,
+  "groups2": 1,
+  "records2": 4,
+  "bitsets": 1
+ },
+ {
+  "map_id": 1261,
+  "file": "4ed",
+  "size": 233,
+  "groups1": 3,
+  "records1": 3,
+  "groups2": 1,
+  "records2": 4,
+  "bitsets": 1
+ },
+ {
+  "map_id": 1262,
+  "file": "4ee",
+  "size": 233,
+  "groups1": 3,
+  "records1": 3,
+  "groups2": 1,
+  "records2": 4,
+  "bitsets": 1
+ },
+ {
+  "map_id": 1263,
+  "file": "4ef",
+  "size": 302,
+  "groups1": 4,
+  "records1": 13,
+  "groups2": 1,
+  "records2": 6,
+  "bitsets": 1
+ },
+ {
+  "map_id": 1264,
+  "file": "4f0",
+  "size": 207,
+  "groups1": 1,
+  "records1": 1,
+  "groups2": 1,
+  "records2": 1,
+  "bitsets": 1
+ },
+ {
+  "map_id": 1265,
+  "file": "4f1",
+  "size": 225,
+  "groups1": 2,
+  "records1": 3,
+  "groups2": 2,
+  "records2": 2,
+  "bitsets": 1
+ },
+ {
+  "map_id": 1266,
+  "file": "4f2",
+  "size": 237,
+  "groups1": 2,
+  "records1": 5,
+  "groups2": 2,
+  "records2": 2,
+  "bitsets": 1
+ },
+ {
+  "map_id": 1267,
+  "file": "4f3",
+  "size": 225,
+  "groups1": 2,
+  "records1": 3,
+  "groups2": 2,
+  "records2": 2,
+  "bitsets": 1
+ },
+ {
+  "map_id": 1268,
+  "file": "4f4",
+  "size": 517,
+  "groups1": 12,
+  "records1": 29,
+  "groups2": 4,
+  "records2": 33,
+  "bitsets": 1
+ },
+ {
+  "map_id": 1269,
+  "file": "4f5",
+  "size": 231,
+  "groups1": 2,
+  "records1": 4,
+  "groups2": 2,
+  "records2": 2,
+  "bitsets": 1
+ },
+ {
+  "map_id": 1270,
+  "file": "4f6",
+  "size": 237,
+  "groups1": 1,
+  "records1": 6,
+  "groups2": 1,
+  "records2": 1,
+  "bitsets": 1
+ },
+ {
+  "map_id": 1271,
+  "file": "4f7",
+  "size": 219,
+  "groups1": 1,
+  "records1": 3,
+  "groups2": 1,
+  "records2": 1,
+  "bitsets": 1
+ },
+ {
+  "map_id": 1272,
+  "file": "4f8",
+  "size": 237,
+  "groups1": 1,
+  "records1": 6,
+  "groups2": 1,
+  "records2": 1,
+  "bitsets": 1
+ },
+ {
+  "map_id": 1273,
+  "file": "4f9",
+  "size": 225,
+  "groups1": 1,
+  "records1": 4,
+  "groups2": 1,
+  "records2": 1,
+  "bitsets": 1
+ },
+ {
+  "map_id": 1274,
+  "file": "4fa",
+  "size": 207,
+  "groups1": 1,
+  "records1": 1,
+  "groups2": 1,
+  "records2": 1,
+  "bitsets": 1
+ },
+ {
+  "map_id": 1275,
+  "file": "4fb",
+  "size": 243,
+  "groups1": 1,
+  "records1": 7,
+  "groups2": 1,
+  "records2": 1,
+  "bitsets": 1
+ },
+ {
+  "map_id": 1276,
+  "file": "4fc",
+  "size": 237,
+  "groups1": 1,
+  "records1": 6,
+  "groups2": 1,
+  "records2": 1,
+  "bitsets": 1
+ },
+ {
+  "map_id": 1277,
+  "file": "4fd",
+  "size": 731,
+  "groups1": 11,
+  "records1": 62,
+  "groups2": 5,
+  "records2": 37,
+  "bitsets": 1
+ },
+ {
+  "map_id": 1278,
+  "file": "4fe",
+  "size": 246,
+  "groups1": 3,
+  "records1": 5,
+  "groups2": 2,
+  "records2": 4,
+  "bitsets": 1
+ },
+ {
+  "map_id": 1279,
+  "file": "4ff",
+  "size": 2291,
+  "groups1": 33,
+  "records1": 294,
+  "groups2": 3,
+  "records2": 74,
+  "bitsets": 1
+ },
+ {
+  "map_id": 1280,
+  "file": "500",
+  "size": 496,
+  "groups1": 12,
+  "records1": 40,
+  "groups2": 1,
+  "records2": 12,
+  "bitsets": 1
+ },
+ {
+  "map_id": 1281,
+  "file": "501",
+  "size": 219,
+  "groups1": 1,
+  "records1": 3,
+  "groups2": 1,
+  "records2": 1,
+  "bitsets": 1
+ },
+ {
+  "map_id": 1282,
+  "file": "502",
+  "size": 759,
+  "groups1": 12,
+  "records1": 78,
+  "groups2": 4,
+  "records2": 20,
+  "bitsets": 1
+ },
+ {
+  "map_id": 1283,
+  "file": "503",
+  "size": 916,
+  "groups1": 13,
+  "records1": 104,
+  "groups2": 4,
+  "records2": 20,
+  "bitsets": 1
+ },
+ {
+  "map_id": 1284,
+  "file": "504",
+  "size": 295,
+  "groups1": 3,
+  "records1": 12,
+  "groups2": 1,
+  "records2": 6,
+  "bitsets": 1
+ },
+ {
+  "map_id": 1285,
+  "file": "505",
+  "size": 340,
+  "groups1": 4,
+  "records1": 20,
+  "groups2": 1,
+  "records2": 5,
+  "bitsets": 1
+ },
+ {
+  "map_id": 1286,
+  "file": "506",
+  "size": 970,
+  "groups1": 16,
+  "records1": 106,
+  "groups2": 3,
+  "records2": 30,
+  "bitsets": 1
+ },
+ {
+  "map_id": 1287,
+  "file": "507",
+  "size": 308,
+  "groups1": 2,
+  "records1": 14,
+  "groups2": 3,
+  "records2": 6,
+  "bitsets": 1
+ },
+ {
+  "map_id": 1288,
+  "file": "508",
+  "size": 240,
+  "groups1": 4,
+  "records1": 4,
+  "groups2": 1,
+  "records2": 4,
+  "bitsets": 1
+ },
+ {
+  "map_id": 1289,
+  "file": "509",
+  "size": 240,
+  "groups1": 4,
+  "records1": 4,
+  "groups2": 1,
+  "records2": 4,
+  "bitsets": 1
+ },
+ {
+  "map_id": 1290,
+  "file": "50a",
+  "size": 2148,
+  "groups1": 38,
+  "records1": 289,
+  "groups2": 5,
+  "records2": 44,
+  "bitsets": 1
+ },
+ {
+  "map_id": 1291,
+  "file": "50b",
+  "size": 271,
+  "groups1": 6,
+  "records1": 6,
+  "groups2": 2,
+  "records2": 8,
+  "bitsets": 1
+ },
+ {
+  "map_id": 1292,
+  "file": "50c",
+  "size": 286,
+  "groups1": 2,
+  "records1": 12,
+  "groups2": 1,
+  "records2": 4,
+  "bitsets": 1
+ },
+ {
+  "map_id": 1293,
+  "file": "50d",
+  "size": 207,
+  "groups1": 1,
+  "records1": 1,
+  "groups2": 1,
+  "records2": 1,
+  "bitsets": 1
+ },
+ {
+  "map_id": 1294,
+  "file": "50e",
+  "size": 219,
+  "groups1": 1,
+  "records1": 3,
+  "groups2": 1,
+  "records2": 1,
+  "bitsets": 1
+ },
+ {
+  "map_id": 1295,
+  "file": "50f",
+  "size": 653,
+  "groups1": 11,
+  "records1": 66,
+  "groups2": 3,
+  "records2": 12,
+  "bitsets": 1
+ },
+ {
+  "map_id": 1296,
+  "file": "510",
+  "size": 240,
+  "groups1": 4,
+  "records1": 4,
+  "groups2": 1,
+  "records2": 4,
+  "bitsets": 1
+ },
+ {
+  "map_id": 1297,
+  "file": "511",
+  "size": 240,
+  "groups1": 4,
+  "records1": 4,
+  "groups2": 1,
+  "records2": 4,
+  "bitsets": 1
+ },
+ {
+  "map_id": 1298,
+  "file": "512",
+  "size": 380,
+  "groups1": 8,
+  "records1": 24,
+  "groups2": 1,
+  "records2": 8,
+  "bitsets": 1
+ },
+ {
+  "map_id": 1299,
+  "file": "513",
+  "size": 533,
+  "groups1": 11,
+  "records1": 43,
+  "groups2": 1,
+  "records2": 17,
+  "bitsets": 1
+ },
+ {
+  "map_id": 1300,
+  "file": "514",
+  "size": 356,
+  "groups1": 2,
+  "records1": 25,
+  "groups2": 1,
+  "records2": 2,
+  "bitsets": 1
+ },
+ {
+  "map_id": 1301,
+  "file": "515",
+  "size": 290,
+  "groups1": 2,
+  "records1": 14,
+  "groups2": 1,
+  "records2": 2,
+  "bitsets": 1
+ },
+ {
+  "map_id": 1302,
+  "file": "516",
+  "size": 266,
+  "groups1": 2,
+  "records1": 10,
+  "groups2": 1,
+  "records2": 2,
+  "bitsets": 1
+ },
+ {
+  "map_id": 1303,
+  "file": "517",
+  "size": 1023,
+  "groups1": 19,
+  "records1": 122,
+  "groups2": 1,
+  "records2": 19,
+  "bitsets": 1
+ },
+ {
+  "map_id": 1304,
+  "file": "518",
+  "size": 3717,
+  "groups1": 6,
+  "records1": 581,
+  "groups2": 6,
+  "records2": 6,
+  "bitsets": 1
+ },
+ {
+  "map_id": 1305,
+  "file": "519",
+  "size": 250,
+  "groups1": 3,
+  "records1": 5,
+  "groups2": 2,
+  "records2": 5,
+  "bitsets": 1
+ },
+ {
+  "map_id": 1306,
+  "file": "51a",
+  "size": 429,
+  "groups1": 3,
+  "records1": 36,
+  "groups2": 3,
+  "records2": 3,
+  "bitsets": 1
+ },
+ {
+  "map_id": 1307,
+  "file": "51b",
+  "size": 249,
+  "groups1": 3,
+  "records1": 6,
+  "groups2": 3,
+  "records2": 3,
+  "bitsets": 1
+ },
+ {
+  "map_id": 1308,
+  "file": "51c",
+  "size": 237,
+  "groups1": 1,
+  "records1": 6,
+  "groups2": 1,
+  "records2": 1,
+  "bitsets": 1
+ },
+ {
+  "map_id": 1309,
+  "file": "51d",
+  "size": 341,
+  "groups1": 3,
+  "records1": 21,
+  "groups2": 1,
+  "records2": 4,
+  "bitsets": 1
+ },
+ {
+  "map_id": 1310,
+  "file": "51e",
+  "size": 460,
+  "groups1": 6,
+  "records1": 39,
+  "groups2": 1,
+  "records2": 6,
+  "bitsets": 1
+ },
+ {
+  "map_id": 1311,
+  "file": "51f",
+  "size": 379,
+  "groups1": 3,
+  "records1": 24,
+  "groups2": 1,
+  "records2": 9,
+  "bitsets": 1
+ },
+ {
+  "map_id": 1312,
+  "file": "520",
+  "size": 219,
+  "groups1": 1,
+  "records1": 3,
+  "groups2": 1,
+  "records2": 1,
+  "bitsets": 1
+ },
+ {
+  "map_id": 1313,
+  "file": "521",
+  "size": 511,
+  "groups1": 7,
+  "records1": 46,
+  "groups2": 1,
+  "records2": 8,
+  "bitsets": 1
+ },
+ {
+  "map_id": 1314,
+  "file": "522",
+  "size": 201,
+  "groups1": 1,
+  "records1": 0,
+  "groups2": 1,
+  "records2": 1,
+  "bitsets": 1
+ },
+ {
+  "map_id": 1315,
+  "file": "523",
+  "size": 201,
+  "groups1": 1,
+  "records1": 0,
+  "groups2": 1,
+  "records2": 1,
+  "bitsets": 1
+ },
+ {
+  "map_id": 1316,
+  "file": "524",
+  "size": 201,
+  "groups1": 1,
+  "records1": 0,
+  "groups2": 1,
+  "records2": 1,
+  "bitsets": 1
+ },
+ {
+  "map_id": 1317,
+  "file": "525",
+  "size": 227,
+  "groups1": 1,
+  "records1": 1,
+  "groups2": 5,
+  "records2": 5,
+  "bitsets": 1
+ },
+ {
+  "map_id": 1318,
+  "file": "526",
+  "size": 4332,
+  "groups1": 111,
+  "records1": 585,
+  "groups2": 64,
+  "records2": 113,
+  "bitsets": 1
+ },
+ {
+  "map_id": 1319,
+  "file": "527",
+  "size": 1874,
+  "groups1": 54,
+  "records1": 223,
+  "groups2": 43,
+  "records2": 61,
+  "bitsets": 1
+ },
+ {
+  "map_id": 1320,
+  "file": "528",
+  "size": 3259,
+  "groups1": 88,
+  "records1": 425,
+  "groups2": 58,
+  "records2": 92,
+  "bitsets": 1
+ },
+ {
+  "map_id": 1321,
+  "file": "529",
+  "size": 3370,
+  "groups1": 143,
+  "records1": 376,
+  "groups2": 88,
+  "records2": 172,
+  "bitsets": 1
+ },
+ {
+  "map_id": 1322,
+  "file": "52a",
+  "size": 3807,
+  "groups1": 132,
+  "records1": 467,
+  "groups2": 126,
+  "records2": 138,
+  "bitsets": 1
+ },
+ {
+  "map_id": 1323,
+  "file": "52b",
+  "size": 201,
+  "groups1": 1,
+  "records1": 0,
+  "groups2": 1,
+  "records2": 1,
+  "bitsets": 1
+ },
+ {
+  "map_id": 1324,
+  "file": "52c",
+  "size": 5032,
+  "groups1": 135,
+  "records1": 669,
+  "groups2": 120,
+  "records2": 142,
+  "bitsets": 1
+ },
+ {
+  "map_id": 1325,
+  "file": "52d",
+  "size": 2125,
+  "groups1": 82,
+  "records1": 239,
+  "groups2": 58,
+  "records2": 89,
+  "bitsets": 1
+ },
+ {
+  "map_id": 1326,
+  "file": "52e",
+  "size": 201,
+  "groups1": 1,
+  "records1": 0,
+  "groups2": 1,
+  "records2": 1,
+  "bitsets": 1
+ },
+ {
+  "map_id": 1327,
+  "file": "52f",
+  "size": 1702,
+  "groups1": 65,
+  "records1": 185,
+  "groups2": 64,
+  "records2": 67,
+  "bitsets": 1
+ }
+]

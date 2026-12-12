@@ -8,7 +8,20 @@ The supplied JAR's manifest identifies the game as *Mysteries of Time*. This rep
 
 The initial import includes 33 Java classes decompiled with CFR 0.152, a second decompiler output with renamed duplicate members, 280 resource files, English and Italian text dumps, and Python resource inspection tools.
 
-Source recovery and resource analysis are in progress. Recompilation and runtime behavior have yet to be verified. CFR reports incomplete control-flow recovery in `c.keyPressed(int)`, `u.b(int)`, and `u.t()`. Original obfuscated class names remain useful for comparison with the bytecode.
+Class names have since been recovered and applied: 32 classes now carry semantic
+names, proven faithful by a structural check rather than by compilation.
+
+The resource container and the level-data format are fully mapped:
+
+* All 133 per-map files (`4ab`–`52f`) parse byte-for-byte to their exact length.
+* The global sprite page table (`4aa`) is decoded: 24 pages, 932 sprites.
+
+See [`decompiled/LEVEL_FORMAT.md`](decompiled/LEVEL_FORMAT.md) for the format and
+[`decompiled/NOTES-rename.md`](decompiled/NOTES-rename.md) for per-name evidence.
+
+**The sources do not yet fully compile.** 730 errors remain in project sources,
+all inherited from CFR (not from the rename pass). They are catalogued with
+locations and counts in [`docs/TODO-compile-errors.md`](docs/TODO-compile-errors.md).
 
 ## Repository layout
 
@@ -22,14 +35,23 @@ decompiled/
   strings_it.txt           Existing Italian text dump
   resource_manifest.txt    Existing resource inspection output
   decode_report.json       Decoder classifications and entry metadata
+  final/                   Curated output with semantic class names
+  maps_report.json         Per-map parse statistics for all 133 maps
+  LEVEL_FORMAT.md          Documented container, sprite table and level format
+  NOTES-rename.md          Evidence for every class rename
   extracted/               Generated assets, ignored by Git
 tools/
   decode.py                Decode resource containers and write a report
   resdump.py               Inspect resource container entries
   hdr_probe.py             Explore candidate resource header layouts
+  levelmap.py              Parse and validate every map file (133/133)
+  rename.py                Apply curated class names to decompiled/renamed/
+  verify_rename.py         Prove the rename pass changed only class names
+  midp-stubs/              Minimal MIDP 2.0 / CLDC 1.1 surface for javac
 docs/
   provenance.md            Input identity, manifest, and import details
   workflow.md              Analysis commands and recovery priorities
+  TODO-compile-errors.md   Remaining CFR compile errors, by file and cause
 ```
 
 ## Getting started
