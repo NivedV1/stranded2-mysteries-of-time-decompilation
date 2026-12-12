@@ -1,0 +1,29 @@
+# Python caches and local environments
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+
+# Regenerated resource exports and temporary analysis
+/decompiled/extracted/
+/scratch/
+/build/
+/dist/
+*.class
+*.log
+*.tmp
+
+# Locally supplied decompilers and SDKs
+/tools/*.jar
+/sdk/
+
+# Editor and operating system files
+.idea/
+.vscode/
+.DS_Store
+*~
+
+# Local configuration
+.env
+.env.*
+!.env.example
