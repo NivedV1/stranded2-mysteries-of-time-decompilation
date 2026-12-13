@@ -1,3 +1,9 @@
+# Supplied game binary and locally built packages.
+# The original JAR is not redistributed here. Place your own copy in
+# original/ (or pass --jar) before running the verification tools.
+/original/
+*.jar
+
 # Python caches and local environments
 __pycache__/
 *.py[cod]

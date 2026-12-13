@@ -29,7 +29,7 @@ The findings distinguish original-bytecode evidence from inferred references.
 ## Repository layout
 
 ```text
-original/                  Supplied game JAR
+original/                  Supplied game JAR (not tracked; supply your own)
 decompiled/
   classes/                 Initial CFR output and its summary
   renamed/                 CFR output with duplicate members renamed
@@ -101,6 +101,8 @@ Read [the analysis workflow](docs/workflow.md) for decompiler reproduction and t
 ## Build and execution
 
 The manifest targets **MIDP 2.0 / CLDC 1.1** and names `GameMIDletSTRANDED2` as the original entry point. The recovered entry class is `Stranded2MIDlet`. Run the following checks with Python 3, Git, and a JDK supporting `--release 8`.
+
+The supplied game JAR is **not distributed with this repository**. Place your own copy at `original/` (any single `*.jar`) before running the tools, or pass `--jar` to `tools/worldmap.py`.
 
 ```sh
 python3 tools/verify_rename.py
