@@ -102,7 +102,27 @@ Read [the analysis workflow](docs/workflow.md) for decompiler reproduction and t
 
 The manifest targets **MIDP 2.0 / CLDC 1.1** and names `GameMIDletSTRANDED2` as the original entry point. The recovered entry class is `Stranded2MIDlet`. Run the following checks with Python 3, Git, and a JDK supporting `--release 8`.
 
-The supplied game JAR is **not distributed with this repository**. Place your own copy at `original/` (any single `*.jar`) before running the tools, or pass `--jar` to `tools/worldmap.py`.
+### Supplying the game JAR
+
+The game JAR is **not distributed with this repository**. All results here were produced from one specific build, so use exactly this artifact:
+
+| Field | Value |
+| --- | --- |
+| Filename | `stranded2_HTC_HTCRhodiumTouchPro2_efigs_pt_SE-X1i.jar` |
+| Variant | HTC Rhodium (Touch Pro 2) / SE-X1i, `efigs_pt` |
+| MIDlet version | 1.0.4 |
+| Vendor | Glu Mobile Ltd |
+| Size | 611,951 bytes |
+| SHA-256 | `643346a663f22d2563d4383aea9f1be32c5eafd702ed7a1e104cafcd47f3c212` |
+
+Place the file at `original/` (the tools expect exactly one JAR there), or point `tools/worldmap.py` at it with `--jar`. Confirm you have the right build before trusting any output:
+
+```sh
+sha256sum original/stranded2_HTC_HTCRhodiumTouchPro2_efigs_pt_SE-X1i.jar
+# 643346a663f22d2563d4383aea9f1be32c5eafd702ed7a1e104cafcd47f3c212
+```
+
+Class names, resource IDs, offsets and the `4ab`–`52f` grammar were all recovered from this build. A different variant (another device port, language set or game version) may reorder resources or change bytecode, so the rename map and the byte-exact parse counts would no longer be expected to hold. See [input provenance](docs/provenance.md) for the full manifest.
 
 ```sh
 python3 tools/verify_rename.py
