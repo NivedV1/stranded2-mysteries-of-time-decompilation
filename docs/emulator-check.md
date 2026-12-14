@@ -45,11 +45,13 @@ A regression comparison reproduced the right-softkey mismatch before the repair.
 
 ## Screenshots
 
-- [Recovered title screen](../analysis/emulator/recovered-title.png)
-- [Recovered island scene](../analysis/emulator/recovered-island.png)
-- [Recovered inventory](../analysis/emulator/recovered-inventory.png)
-- [Living Quarters before movement](../analysis/emulator/recovered-gameplay.png)
-- [Living Quarters after movement](../analysis/emulator/recovered-movement.png)
+Screenshots are captures of the original and recovered game, so they are game data: they are generated locally with the probe below (saved under the Git-ignored `decompiled/extracted/emulator/`) and are not tracked in this repository. The recorded result files above (`results.json`, `process-captures.json`) remain tracked. After running the probe, the captures are available locally as:
+
+- [Recovered title screen](../decompiled/extracted/emulator/recovered-title.png)
+- [Recovered island scene](../decompiled/extracted/emulator/recovered-island.png)
+- [Recovered inventory](../decompiled/extracted/emulator/recovered-inventory.png)
+- [Living Quarters before movement](../decompiled/extracted/emulator/recovered-gameplay.png)
+- [Living Quarters after movement](../decompiled/extracted/emulator/recovered-movement.png)
 
 ## Reproduce
 
@@ -83,7 +85,7 @@ snapshot gameplay
 quit
 ```
 
-Key -5 is fire/select, -6 is the left softkey, -7 is the right softkey, and -3 is left under the tested standard keypad layout. Allow the game to finish each transition before sending the next command. `tap X Y` also sends a pointer press and release. Screenshots are written to the selected session directory. The probe exits on `quit`.
+Key -5 is fire/select, -6 is the left softkey, -7 is the right softkey, and -3 is left under the tested standard keypad layout. Allow the game to finish each transition before sending the next command. `tap X Y` also sends a pointer press and release. Screenshots are written to the selected session directory; use an ignored directory such as `decompiled/extracted/emulator/` (or the `scratch/emulator-session` above), since the captures are game data and are not tracked. The probe exits on `quit`.
 
 The Java process must use `ISO_8859_1` for this FreeJ2ME-Plus release. Its MobilePlatform constructor attempts to restart the application when the process starts with an unsupported default encoding. [Pinned MobilePlatform source](https://github.com/TASEmulators/freej2me-plus/blob/52b25f75824d247c23e352625be45157bfe87620/src/org/recompile/mobile/MobilePlatform.java).
 

@@ -19,6 +19,7 @@ venv/
 /decompiled/strings_en.txt
 /decompiled/strings_it.txt
 /analysis/maps/
+/analysis/emulator/*.png
 /scratch/
 /build/
 /dist/

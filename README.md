@@ -42,7 +42,8 @@ decompiled/
   extracted/               Generated assets, ignored by Git:
                              resources/ (from the JAR), strings_en.txt,
                              strings_it.txt, container_*/ typed assets,
-                             maps/ (rendered world previews and data)
+                             maps/ (rendered world previews and data),
+                             emulator/ (local emulator screenshots)
 tools/
   extract_resources.py     Extract resources and text dumps from your JAR into decompiled/extracted/
   decode.py                Decode resource containers and write a report
@@ -65,7 +66,7 @@ docs/
   TODO-compile-errors.md   Completed compilation repairs and verification
   map-analysis.md          World area format, rendering and evidence
   easter-eggs.md           Hidden cheats, touch shortcuts, and likely references
-analysis/emulator/         Emulator check results and captures
+analysis/emulator/         Emulator check result records (screenshots generated locally, not tracked)
 ```
 
 ## Getting started
