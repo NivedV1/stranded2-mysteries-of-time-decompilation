@@ -6,7 +6,7 @@ The supplied JAR's manifest identifies the game as *Mysteries of Time*. This rep
 
 ## Current status
 
-The initial import includes 33 Java classes decompiled with CFR 0.152, a second decompiler output with renamed duplicate members, 280 resource files, English and Italian text dumps, and Python resource inspection tools.
+The initial import includes 33 Java classes decompiled with CFR 0.152, a second decompiler output with renamed duplicate members, and Python resource inspection tools. The JAR's 280 non-class resource files and its English and Italian text are game data, so they are not tracked here: `tools/extract_resources.py` regenerates them from each reader's own JAR into the Git-ignored `decompiled/extracted/`.
 
 Class names have since been recovered and applied. The curated output contains 32 named classes and one retained obfuscated class. All 33 Java source files now compile with the bundled MIDP declarations.
 
@@ -14,7 +14,7 @@ Resource analysis now covers sprite animation bundles and world area grids.
 
 * All 133 animation bundles (`4ab`–`52f`) parse to their exact length.
 * The global sprite page table (`4aa`) is decoded: 24 pages, 932 sprites.
-* The world table identifies 46 area grids, with original-artwork previews below.
+* The world table identifies 46 area grids, with original-artwork previews generated locally (see below).
 
 See [`decompiled/LEVEL_FORMAT.md`](decompiled/LEVEL_FORMAT.md) for the format and
 [`decompiled/NOTES-rename.md`](decompiled/NOTES-rename.md) for per-name evidence.
@@ -33,17 +33,18 @@ original/                  Supplied game JAR (not tracked; supply your own)
 decompiled/
   classes/                 Initial CFR output and its summary
   renamed/                 CFR output with duplicate members renamed
-  resources/               Resource files extracted from the JAR
-  strings_en.txt           Existing English text dump
-  strings_it.txt           Existing Italian text dump
   resource_manifest.txt    Existing resource inspection output
   decode_report.json       Decoder classifications and entry metadata
   final/                   Curated output with semantic class names
   maps_report.json         Parse statistics for all 133 animation bundles
   LEVEL_FORMAT.md          Documented container, sprite table and level format
   NOTES-rename.md          Evidence for every class rename
-  extracted/               Generated assets, ignored by Git
+  extracted/               Generated assets, ignored by Git:
+                             resources/ (from the JAR), strings_en.txt,
+                             strings_it.txt, container_*/ typed assets,
+                             maps/ (rendered world previews and data)
 tools/
+  extract_resources.py     Extract resources and text dumps from your JAR into decompiled/extracted/
   decode.py                Decode resource containers and write a report
   resdump.py               Inspect resource container entries
   hdr_probe.py             Explore candidate resource header layouts
@@ -64,7 +65,7 @@ docs/
   TODO-compile-errors.md   Completed compilation repairs and verification
   map-analysis.md          World area format, rendering and evidence
   easter-eggs.md           Hidden cheats, touch shortcuts, and likely references
-analysis/maps/             Decoded world data and local interactive viewer
+analysis/emulator/         Emulator check results and captures
 ```
 
 ## Getting started
@@ -74,20 +75,21 @@ Use Python 3 to inspect and decode resources. These scripts use the standard lib
 Run the following commands from the repository root.
 
 ```sh
-python3 tools/resdump.py decompiled/resources/e
-python3 tools/hdr_probe.py decompiled/resources/e
+python3 tools/extract_resources.py
+python3 tools/resdump.py decompiled/extracted/resources/e
+python3 tools/hdr_probe.py decompiled/extracted/resources/e
 python3 tools/decode.py
 ```
 
-The decoder writes typed assets into `decompiled/extracted/` and refreshes `decompiled/decode_report.json`. Review report changes before committing them. File classifications and text detection are working analysis heuristics that require confirmation against the game code.
+`extract_resources.py` unpacks the JAR you place in `original/` (or pass with `--jar`) into `decompiled/extracted/resources/` and writes the English and Italian text dumps to `decompiled/extracted/strings_en.txt` and `strings_it.txt`. The decoder writes typed assets into `decompiled/extracted/` and refreshes `decompiled/decode_report.json`. Review report changes before committing them. File classifications and text detection are working analysis heuristics that require confirmation against the game code.
 
 ## World map analysis
 
 The recovered world table contains **46 areas**, including **38 named entries**, across three time periods. The exporter resolves their tile grids, 1,173 scenery placements, and 86 stored connection records to the original sprite images.
 
-Open [the map viewer](analysis/maps/index.html) locally to browse rendered areas, switch time periods, inspect tile properties, and show exit regions. GitHub displays HTML as source, so download or clone the repository to use the viewer. [Decoded world data](analysis/maps/world.json) and [the format and evidence notes](docs/map-analysis.md) are included.
+After regenerating the previews (below), open `decompiled/extracted/maps/index.html` in a local browser to browse rendered areas, switch time periods, inspect tile properties, and show exit regions. The generated viewer, decoded world data (`decompiled/extracted/maps/world.json`), and previews are drawn from the game's sprites, so they live in the Git-ignored `decompiled/extracted/` directory alongside the resources they are rendered from. See [the format and evidence notes](docs/map-analysis.md).
 
-Regenerate the previews with Python 3 and Pillow.
+Regenerate the previews from your own JAR with Python 3 and Pillow. By default they are written to `decompiled/extracted/maps/`; pass `--output` to choose another (ignored) location.
 
 ```sh
 python3 -m pip install -r requirements-analysis.txt

@@ -15,8 +15,9 @@ import os
 import sys
 import json
 
+# Generated locally from the reader's own JAR by tools/extract_resources.py.
 RES = os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))),
-                   'decompiled', 'resources')
+                   'decompiled', 'extracted', 'resources')
 
 # Channel / index constants recovered from bytecode.
 SPRITE_PAGE_TABLE = 0x4AA          # 0x30004AA
@@ -116,6 +117,9 @@ def map_files():
 
 
 def main():
+    if not os.path.isdir(RES):
+        print('No extracted resources at %s; run tools/extract_resources.py first' % RES)
+        return 1
     files = map_files()
     print('animation bundles found: %d (expected %d)' % (len(files), MAP_COUNT))
     ok = 0

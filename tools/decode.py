@@ -21,7 +21,9 @@ import struct, os, sys, glob, hashlib, json
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
-RES = str(ROOT / 'decompiled' / 'resources')
+# Game data is generated locally from the reader's own JAR (see
+# tools/extract_resources.py) and is never tracked by Git.
+RES = str(ROOT / 'decompiled' / 'extracted' / 'resources')
 OUT = str(ROOT / 'decompiled' / 'extracted')
 
 
@@ -96,6 +98,9 @@ def sniff(b):
 
 
 def main():
+    if not os.path.isdir(RES):
+        print('No extracted resources at %s; run tools/extract_resources.py first' % RES)
+        return 1
     os.makedirs(OUT, exist_ok=True)
     report = []
     for path in sorted(glob.glob(RES + '/*')):
@@ -158,4 +163,4 @@ def _looks_text(b):
 
 
 if __name__ == '__main__':
-    main()
+    sys.exit(main() or 0)

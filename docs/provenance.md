@@ -39,8 +39,8 @@ Created-By: Metaflow
 
 - `decompiled/classes/` contains 33 Java files and a CFR 0.152 summary.
 - `decompiled/renamed/` contains 33 Java files and a CFR 0.152 summary. Generated member names distinguish duplicate identifiers.
-- `decompiled/resources/` contains 280 files.
+- The JAR contains 280 non-class resource files. They and the English and Italian text dumps are game data, so they are not tracked; `tools/extract_resources.py` regenerates them into the Git-ignored `decompiled/extracted/resources/`, `decompiled/extracted/strings_en.txt` (container `4`) and `decompiled/extracted/strings_it.txt` (container `3`) from each reader's own JAR.
 - The imported decoder report classifies 33 resources as containers and 245 as raw data. Standalone PNG and MIDI files are skipped by the decoder.
-- English and Italian text dumps and the resource manifest were imported from the workspace. Their original generation commands were unavailable.
+- The resource manifest was imported from the workspace. Its original generation command was unavailable.
 
 The Python tools were imported with repository-relative paths substituted for workstation-specific absolute paths in `decode.py` and `hdr_probe.py`.

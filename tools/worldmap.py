@@ -267,7 +267,8 @@ def main():
     candidates = sorted((ROOT / "original").glob("*.jar")) + sorted(ROOT.glob("*.jar"))
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--jar", type=Path, default=candidates[0] if candidates else None)
-    parser.add_argument("--output", type=Path, default=ROOT / "analysis" / "maps")
+    parser.add_argument("--output", type=Path,
+                        default=ROOT / "decompiled" / "extracted" / "maps")
     args = parser.parse_args()
     if args.jar is None:
         parser.error("Provide the original game JAR with --jar")

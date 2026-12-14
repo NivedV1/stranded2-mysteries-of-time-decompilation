@@ -53,12 +53,13 @@ The exact commands used for the imported source trees were unavailable. Compare 
 ## Inspect resources
 
 ```sh
-python3 tools/resdump.py decompiled/resources/e
-python3 tools/hdr_probe.py decompiled/resources/e
+python3 tools/extract_resources.py
+python3 tools/resdump.py decompiled/extracted/resources/e
+python3 tools/hdr_probe.py decompiled/extracted/resources/e
 python3 tools/decode.py
 ```
 
-`resdump.py` parses the container layout described in its module documentation and prints entry classifications. `hdr_probe.py` explores alternative header layouts. `decode.py` processes the resource directory and exports recognized entries to `decompiled/extracted/`.
+`extract_resources.py` writes the JAR's resources and text dumps to the Git-ignored `decompiled/extracted/` from your own copy of the game. `resdump.py` parses the container layout described in its module documentation and prints entry classifications. `hdr_probe.py` explores alternative header layouts. `decode.py` processes the extracted resource directory and exports recognized entries to `decompiled/extracted/`.
 
 The current container interpretation uses big-endian flags and a count, optional consecutive IDs, variable-width offsets, and a final end marker. Confirm changes against the resource-loading code in class `w` and actual resource bytes. Keep resource IDs and byte offsets in analysis notes so findings can be checked.
 

@@ -90,5 +90,5 @@ def re_is_png(d):
     return d[:8] == b'\x89PNG\r\n\x1a\n'
 
 if __name__ == '__main__':
-    args = sys.argv[1:] or glob.glob('decompiled/resources/*')
+    args = sys.argv[1:] or glob.glob('decompiled/extracted/resources/*')
     main([a for a in args if os.path.isfile(a)])

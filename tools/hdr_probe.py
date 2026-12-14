@@ -62,4 +62,4 @@ def main(paths):
                  c['hdrlen'], len(cands)))
 
 if __name__ == '__main__':
-    main(sys.argv[1:] or glob.glob(str(Path(__file__).resolve().parents[1] / 'decompiled' / 'resources' / '*')))
+    main(sys.argv[1:] or glob.glob(str(Path(__file__).resolve().parents[1] / 'decompiled' / 'extracted' / 'resources' / '*')))

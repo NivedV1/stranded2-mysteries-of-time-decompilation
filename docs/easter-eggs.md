@@ -72,7 +72,7 @@ The component and translations are observed facts; developer intent is inferred.
 Evidence read directly from the original JAR: container `4`, entries 562 and
 1171, and container `5`, the same entries. Item record 11 in resource `43d`
 uses text handle `570360370` (`0x21ff0232`, low entry ID 562).
-See `decompiled/strings_en.txt:190` and `:680`.
+See entries 562 and 1171 in the generated `decompiled/extracted/strings_en.txt` (lines 190 and 680), produced by `tools/extract_resources.py` from container `4`.
 
 ## Likely namesake: a real paleontologist
 
@@ -84,7 +84,7 @@ and [Ghent University](https://ugentmemorie.be/personen/van-straelen-victor-1889
 The matching full name and prehistoric subject matter suggest a deliberate
 namesake, although the code contains no statement confirming the inspiration.
 
-Source: `decompiled/strings_en.txt:372`; original container `4`, entry 537.
+Source: entry 537 in the generated `decompiled/extracted/strings_en.txt` (line 372); original container `4`, entry 537.
 
 ## Search boundary and false leads
 

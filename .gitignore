@@ -12,6 +12,13 @@ venv/
 
 # Regenerated resource exports and temporary analysis
 /decompiled/extracted/
+# Game data generated from the reader's own JAR; never track it here.
+# tools/extract_resources.py and tools/worldmap.py write these to
+# decompiled/extracted/ instead.
+/decompiled/resources/
+/decompiled/strings_en.txt
+/decompiled/strings_it.txt
+/analysis/maps/
 /scratch/
 /build/
 /dist/

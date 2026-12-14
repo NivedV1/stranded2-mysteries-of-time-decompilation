@@ -9,9 +9,9 @@ python3 -m pip install -r requirements-analysis.txt
 python3 tools/worldmap.py
 ```
 
-Open `analysis/maps/index.html` in a local browser. The viewer works directly from disk. It supports name and resource searches, time-period filtering, terrain and scenery views, a tile grid, tile inspection, raw flag-bit overlays, exit overlays, and links to connected areas.
+Open `decompiled/extracted/maps/index.html` in a local browser (regenerate it with `tools/worldmap.py` first; the output directory above is Git-ignored because the previews are drawn from the game's sprites). The viewer works directly from disk. It supports name and resource searches, time-period filtering, terrain and scenery views, a tile grid, tile inspection, raw flag-bit overlays, exit overlays, and links to connected areas.
 
-`analysis/maps/world.json` contains every decoded area, its full grid, tile properties, scenery placements, connection records, and uninterpreted trailer bytes. The export reads the original JAR directly. Extracted PNG directories are optional.
+`decompiled/extracted/maps/world.json` contains every decoded area, its full grid, tile properties, scenery placements, connection records, and uninterpreted trailer bytes. The export reads the original JAR directly. Extracted PNG directories are optional.
 
 ## World metadata in resource 43d
 
